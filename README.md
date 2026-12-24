@@ -1,9 +1,15 @@
 # Keyboard builds
 
-Static site for the keyboard collection. No build step.
+Live at https://keebs.xtrem21.biz.id (GitHub Pages, from `main`).
 
-- Site: https://keebs.xtrem21.biz.id (GitHub Pages from `main`, custom domain via `CNAME`)
-- **To change a build or a switch count, edit `data.js`.** Field notes are at the top of that file.
-- `boards.js` draws the layouts. `index.html` is the page.
-- To use a real photo, add it as `photos/name.jpg` and set `photo: 'photos/name.jpg'` on the build.
-- Font: Archivo (SIL Open Font License, see `archivo-LICENSE.txt`).
+- `data.js` holds everything: builds, switches, loose switches, keycaps. The notes at the top explain each field.
+- `boards.js` draws the keyboards. `app.js` runs the pages. `style.css` sets the look.
+- No build step. Push to `main` and the site updates in a minute or two.
+
+## Use your own photos
+
+Add a `photos` folder, put a picture in it, then change that board's line in `data.js`:
+
+    photo: {src: 'photos/agar.jpg', by: 'Nicholas'},
+
+Until then, photos load from the shop or maker named under each one. If one stops loading, the site shows the drawing instead.

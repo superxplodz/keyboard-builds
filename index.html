@@ -2,191 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Keyboard builds</title>
-<meta name="claude:search" content="A collection of 14 custom mechanical keyboards, each drawn to the same scale on a green cutting mat. Filter by layout, search parts, open a board for its full spec, and check loose switches on hand. A personal keyboard collection or build log.">
+<meta name="description" content="14 custom keyboards, with photos, parts, switches and keycaps.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#17574a">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3f35">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--mat:#17574a;--deep:#104237;--line:rgba(232,230,161,.17);--print:#e8e6a1;--text:#f3f7ee;--soft:#c2d6ca;--sheet:#f8faf3;--ink:#10322a;--ink2:#48655c;--rule:#d3ddd0;--gut:16px}
-*{box-sizing:border-box;min-width:0}
-html{scrollbar-gutter:stable}
-body{margin:0;background:var(--mat);color:var(--text);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:125%;font-weight:750;line-height:1.08;margin:0;text-wrap:balance}
-a{color:inherit}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-[tabindex="-1"]{outline:0!important}
-:focus-visible{outline:3px solid var(--print);outline-offset:3px;border-radius:4px}
-[hidden]{display:none!important}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
-@media(min-width:760px){:root{--gut:32px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-header{padding:28px 0 18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
-h1{font-size:clamp(34px,6.4vw,58px);letter-spacing:-.02em}
-header p{margin:8px 0 0;color:var(--soft);max-width:46ch}
-nav{display:flex;gap:24px}
-nav a{padding:10px 0;font-weight:650;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
-nav a[aria-current]{color:var(--text);border-color:var(--print)}
-
-.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-bottom:20px}
-.sizes{display:flex;flex-wrap:wrap;gap:4px 6px}
-.sizes button{min-height:44px;padding:0 13px;border:0;border-radius:6px;background:none;color:var(--soft);font-weight:600}
-.sizes button[aria-pressed=true]{background:var(--print);color:var(--ink)}
-.sizes span{font-weight:400;margin-left:5px;opacity:.75}
-#q{flex:1 1 220px;max-width:340px;height:44px;padding:0 14px;border:1px solid rgba(232,230,161,.45);border-radius:6px;background:var(--deep);font-size:16px}
-#q::placeholder{color:#a9c3b6}
-
-/* the mat: one square is one key unit, lined up with the keys */
-.mat{--w:20;position:relative;display:block;width:100%;container-type:inline-size;border:1px solid var(--print);background-color:var(--mat)}
-.mat>.grid{position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/calc(100cqw/var(--w)) calc(100cqw/var(--w)),linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100cqw/var(--w)) calc(100cqw/var(--w))}
-.board{position:relative;display:block;width:100%;height:auto}
-.s{fill:#c6c8b9}.t{fill:#f6f5ec}.mod .s{fill:#a9ad9f}.mod .t{fill:#dcded1}
-.frow .s{fill:#c08d24}.frow .t{fill:#f3c65a}.nav .s{fill:#b5553f}.nav .t{fill:#ee8a70}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:30px 24px;padding-bottom:56px}
-.card{display:block;text-decoration:none}
-.card .mat{transition:background-color .15s}
-.card:hover .mat{background-color:#1f6a5a}
-.card .name{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:11px}
-.card h2{font-size:20px}
-.card .size{color:var(--print);font-weight:650;flex:none}
-.card p{margin:3px 0 0;color:var(--soft);line-height:1.4}
-.none{padding:32px 0 80px;color:var(--soft)}
-.none button{border:0;background:none;padding:8px 0;text-decoration:underline;color:var(--print);font-weight:600}
-
-.bar{display:flex;justify-content:space-between;gap:12px;padding:14px 0}
-.bar a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--print)}
-.bar a:hover{text-decoration:underline}
-.bar div{display:flex;gap:22px}
-#build .mat{border-left:0;border-right:0;width:auto;margin:0 calc(-1*var(--gut))}
-@media(min-width:760px){#build .mat{margin:0;border:1px solid var(--print)}}
-.photo{display:block;width:100%;height:auto}
-.head{padding:24px 0 22px}
-.head h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.015em}
-.head p{margin:8px 0 0;color:var(--soft);font-size:18px}
-.head .note{color:var(--print)}
-.sheet{background:var(--sheet);color:var(--ink);padding:8px var(--gut) 24px;margin:0 calc(-1*var(--gut));display:grid;gap:0 48px}
-@media(min-width:760px){.sheet{margin:0 0 56px;padding:16px 32px 32px;grid-template-columns:1.15fr 1fr}}
-.sheet section{padding-top:22px}
-.sheet h3{font-size:18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.sheet dl{margin:0}
-.sheet dl div{display:grid;grid-template-columns:116px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
-dt{color:var(--ink2)}dd{margin:0;font-weight:600}
-.sw{list-style:none;margin:0;padding:0}
-.sw li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
-.sw b{font-size:26px;font-stretch:112%;line-height:1.05;font-variant-numeric:tabular-nums}
-.sw strong{display:block;font-weight:650;line-height:1.35}
-.sw small{display:block;font-size:15px;color:var(--ink2)}
-.sw i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:#fff;box-shadow:inset 0 0 0 1.5px #8d9a8c}
-.sw i.frow{background:#f3c65a;box-shadow:none}.sw i.nav{background:#ee8a70;box-shadow:none}
-
-.lead{font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:4px 0 24px;max-width:34ch;font-weight:500}
-#stock{list-style:none;margin:0 0 56px;padding:0;border-top:1px solid var(--print)}
-#stock li{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-#stock b{font-size:28px;font-stretch:112%;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
-#stock strong{font-weight:650}
-#stock p{margin:0;color:var(--soft);font-size:15px;line-height:1.4}
-#stock .meter{grid-column:2;height:7px;background:var(--deep)}
-#stock .meter span{display:block;height:100%;background:var(--soft)}
-#stock .full .meter span{background:var(--print)}
-#stock em{font-style:normal;color:var(--print);font-weight:600}
-@media(min-width:760px){#stock li{grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:16px 24px}#stock .meter{grid-column:3}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div><h1>Keyboard builds</h1><p id="intro"></p></div>
-    <nav aria-label="Pages"><a href="#builds" id="tab-builds">Builds</a><a href="#switches" id="tab-switches">Switches</a></nav>
-  </header>
-  <main>
-    <div id="builds-view">
-      <div class="tools"><div class="sizes" id="sizes" role="group" aria-label="Layout"></div><input id="q" type="search" placeholder="Search switches, keycaps, makers" aria-label="Search builds" autocomplete="off"></div>
-      <div id="list"></div>
-      <div class="none" id="none" hidden><p id="none-text"></p><button type="button" id="reset">Show all builds</button></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#builds">Keyboard builds</a>
+    <nav aria-label="Pages">
+      <a href="#builds" data-tab="builds"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg>Builds</a>
+      <a href="#switches" data-tab="switches"><svg viewBox="0 0 24 24"><path d="M5 12h14v7H5zM8 12l1.5-4h5L16 12M12 8V4M10 4h4"/></svg>Switches</a>
+      <a href="#keycaps" data-tab="keycaps"><svg viewBox="0 0 24 24"><path d="M6.5 5h11L21 18H3zM8.5 8h7l1.2 6H7.3z"/></svg>Keycaps</a>
+      <a href="#stats" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Compare</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="v-builds">
+    <div class="hero">
+      <a id="pick" class="pick" href="#builds"></a>
+      <div class="intro">
+        <h1>Keyboard builds</h1>
+        <dl class="tiles" id="tiles"></dl>
+        <button type="button" class="btn" id="again">Show another board</button>
+      </div>
     </div>
-    <article id="build" hidden></article>
-    <div id="switches-view" hidden><p class="lead" id="lead"></p><ul id="stock"></ul></div>
-  </main>
-</div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search switches, keycaps, makers" aria-label="Search builds" autocomplete="off">
+      <select id="sort" aria-label="Sort builds"><option value="no">Build number</option><option value="name">Name</option><option value="big">Biggest first</option><option value="small">Smallest first</option><option value="heavy">Heaviest first</option></select>
+      <div class="seg" id="look" role="group" aria-label="Pictures"><button type="button" data-v="photo">Photos</button><button type="button" data-v="scale">To scale</button></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="list"></div>
+    <div class="none" id="none" hidden><p>No build matches that.</p><button type="button" class="btn" id="reset">Show all builds</button></div>
+  </section>
+  <article id="v-build" hidden></article>
+  <section id="v-switches" hidden>
+    <h1>Switches</h1><p class="lead" id="sw-lead"></p>
+    <div class="tools"><div class="chips" id="sw-chips" role="group" aria-label="Switch type"></div>
+    <select id="sw-sort" aria-label="Sort switches"><option value="qty">Most on hand</option><option value="light">Lightest first</option><option value="heavy">Heaviest first</option><option value="name">Name</option></select></div>
+    <ul id="stock"></ul>
+  </section>
+  <section id="v-keycaps" hidden><h1>Keycaps</h1><p class="lead" id="kc-lead"></p><div class="grid" id="caps"></div></section>
+  <section id="v-stats" hidden>
+    <h1>Compare</h1>
+    <div class="pair"><select id="ca" aria-label="First board"></select><select id="cb" aria-label="Second board"></select></div>
+    <div id="versus"></div>
+    <h2 class="sec">The whole collection</h2><p class="lead small">Tap a line to see those boards.</p><div class="facets" id="facets"></div>
+  </section>
+</main>
+<footer class="wrap"><details><summary>Photos and sources</summary><p>Photos belong to the shops and makers named under each one. They load straight from their sites. Kit specs come from shop and maker pages. Shop prices are list prices, not what was paid.</p><ul id="credits"></ul></details></footer>
 <noscript><p class="wrap">Turn on JavaScript to see the builds.</p></noscript>
 <script src="data.js"></script>
 <script src="boards.js"></script>
-<script>
-{
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const sum = a => a.reduce((t, n) => t + n, 0);
-const count = b => sum(b.switches.map(s => s.n || 0));
-const mat = (b, w, h, zones) => `<span class="mat" style="--w:${w}"><span class="grid"></span>${drawBoard(b, w, h, zones)}</span>`;
-const text = b => [b.board, b.maker, b.colorway, b.size, b.material, b.plate, b.mount, b.pcb, b.mode, b.stabs, b.keycaps, b.mods, b.notes, ...b.switches.map(s => s.name)].join(' ').toLowerCase();
-
-let size = 'All', back = 0;
-const ORDER = ['TKL', '75%', '65%', '60%', 'Alice', 'Split'];
-const sizes = [...new Set(BUILDS.map(b => b.size))].sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99);
-$('intro').textContent = `${BUILDS.length} boards drawn to the same scale. One square is one key.`;
-$('sizes').innerHTML = ['All', ...sizes].map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}<span>${s === 'All' ? BUILDS.length : BUILDS.filter(b => b.size === s).length}</span></button>`).join('');
-$('list').innerHTML = BUILDS.map(b => `<a class="card" href="#${b.id}" data-id="${b.id}">${mat(b, 20, 8)}
-  <span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span>
-  <p>${esc(b.switches.map(s => s.name.replace(/^Stock (?!EC)|^Krytox 205g0 lubed /, '')).join(', '))}</p><p>${esc(b.keycaps === 'Stock' ? 'Stock keycaps' : b.keycaps)}</p></a>`).join('');
-
-function filter() {
-  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
-  let n = 0;
-  for (const b of BUILDS) {
-    const show = (size === 'All' || b.size === size) && words.every(w => text(b).includes(w));
-    document.querySelector(`[data-id="${b.id}"]`).hidden = !show; n += show;
-  }
-  for (const el of $('sizes').children) el.setAttribute('aria-pressed', el.dataset.s === size);
-  $('none').hidden = n > 0;
-  $('none-text').textContent = `No ${size === 'All' ? '' : size + ' '}build matches “${$('q').value.trim()}”.`;
-}
-$('sizes').onclick = e => { const el = e.target.closest('button'); if (el) { size = el.dataset.s; filter(); } };
-$('q').oninput = filter;
-$('reset').onclick = () => { size = 'All'; $('q').value = ''; filter(); $('q').focus(); };
-
-const group = (title, rows) => { rows = rows.filter(r => r[1]); return rows.length ? `<section><h3>${title}</h3><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : ''; };
-function showBuild(b) {
-  const i = BUILDS.indexOf(b), N = BUILDS.length, prev = BUILDS[(i + N - 1) % N], next = BUILDS[(i + 1) % N], zoned = b.switches.some(s => s.zone);
-  $('build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
-  ${b.photo ? `<img class="photo" src="${esc(b.photo)}" alt="${esc(b.board)}">` : mat(b, 20, 8, zoned)}
-  <div class="head"><h2 tabindex="-1">${esc(b.board)}</h2><p>${esc(b.maker)}, ${esc(b.colorway)}</p>${b.notes ? `<p class="note">${esc(b.notes)}</p>` : ''}</div>
-  <div class="sheet"><div><section><h3>Switches</h3><ul class="sw">${b.switches.map(s => {
-    const sp = s.spare && SUPPLY.find(x => x.name === s.spare), bits = [s.where && `On the ${s.where}`, sp && `${sp.qty}\u00a0spare`].filter(Boolean);
-    return `<li><b>${s.n || ''}</b><div><strong>${zoned ? `<i class="${s.zone || ''}"></i>` : ''}${esc(s.name)}</strong>${bits.length ? `<small>${esc(bits.join(', '))}</small>` : ''}</div></li>`; }).join('')}</ul></section>
-  ${group('Feel', [['Keycaps', b.keycaps], ['Stabilizers', b.stabs], ['Mods', b.mods]])}</div>
-  <div>${group('Case', [['Material', b.material], ['Colorway', b.colorway], ['Plate', b.plate], ['Mount', b.mount]])}
-  ${group('Electronics', [['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk]])}
-  ${group('Cost', [['Estimate', b.cost], ['Breakdown', b.costNotes]])}</div></div>`;
-}
-
-const FITS = [['TKL', 87], ['75%', 81], ['65%', 67], ['60%', 61]];
-const stock = [...SUPPLY].sort((a, b) => b.qty - a.qty), most = Math.max(...stock.map(s => s.qty));
-const full = stock.filter(s => s.qty >= 61);
-$('lead').textContent = `${sum(stock.map(s => s.qty))} loose switches. ${full.length} of the ${stock.length} kinds can fill a whole board.`;
-$('stock').innerHTML = stock.map(s => {
-  const fit = FITS.find(f => s.qty >= f[1]), used = BUILDS.filter(b => b.switches.some(x => x.spare === s.name)).map(b => `<a href="#${b.id}">${esc(b.board)}</a>`);
-  const info = [fit && `<em>Enough for a ${fit[0]}</em>`, used.length && `Spares for ${used.join(', ')}`].filter(Boolean).join('. ');
-  return `<li class="${fit ? 'full' : ''}"><b>${s.qty}</b><div><strong>${esc([s.maker, s.name].filter(Boolean).join(' '))}</strong>${s.type ? ` ${esc(s.type)}` : ''}${info ? `<p>${info}</p>` : ''}</div><div class="meter"><span style="width:${s.qty / most * 100}%"></span></div></li>`; }).join('');
-
-function route() {
-  const h = location.hash.slice(1), b = BUILDS.find(x => x.id === h), view = b ? 'build' : h === 'switches' ? 'switches' : 'builds';
-  if (!$('builds-view').hidden) back = scrollY;
-  $('builds-view').hidden = view !== 'builds'; $('build').hidden = view !== 'build'; $('switches-view').hidden = view !== 'switches';
-  document.querySelector('header').hidden = view === 'build';
-  for (const t of ['builds', 'switches']) t === view ? $('tab-' + t).setAttribute('aria-current', 'page') : $('tab-' + t).removeAttribute('aria-current');
-  document.title = b ? `${b.board}, keyboard builds` : view === 'switches' ? 'Loose switches' : 'Keyboard builds';
-  if (b) { showBuild(b); scrollTo(0, 0); $('build').querySelector('h2').focus({ preventScroll: true }); }
-  else scrollTo(0, view === 'builds' ? back : 0);
-}
-addEventListener('hashchange', route);
-filter(); route();
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>

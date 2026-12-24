@@ -28,6 +28,8 @@ const LAYOUTS = (() => {
     75: { keys: rows([[0, 1, -.25, ones(4), -.25, ones(4), -.25, ones(4)], [1.25, ...top, -.25, 1], [2.25, ...q, -.25, 1], [3.25, ...a, -.25, 1],
       [4.25, 2.25, ones(10), 1.75, 1, -.25, 1], [5.25, ...mods, ones(5), -.25, 1]]) },
     65: { keys: rows([[0, ...top, 1], [1, ...q, 1], [2, ...a, 1], [3, 2.25, ones(10), 1.75, 1, 1], [4, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
+    poly: { keys: rows([[0, 1, -.25, ...top, -.25, 1], [1, 1, -.25, ...q, -.25, 1], [2, 1, -.25, ...a, -.25, 1], [3, -1.25, 2.25, ones(10), 1.75, 1],
+      [4, -1.25, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
     60: { keys: rows([[0, ...top], [1, ...q], [2, ...a], [3, 2.25, ones(10), 2.75], [4, ...mods, ones(4).map(() => 1.25)]]) },
     hhkb: { keys: rows([[0, ones(15)], [1, ...q], [2, ...a], [3, 2.25, ones(10), 1.75, 1], [4, -1.5, 1, 1.5, 7, 1.5, 1]]), box: [0, 0, 15, 5] },
     katana: { keys: rows([[0, ones(15)], [1, 1.5, ones(5), 1, 1, ones(5), 1.5], [2, 1.75, ones(5), 1.5, ones(5), 1.75], [3, 2, ones(5), 1, ones(5), 2],
@@ -52,7 +54,7 @@ const hullOf = pts => {
 };
 
 /* The board sits on a mat of W x H squares, lined up with the grid. */
-function drawBoard(b, W, H, zones) {
+function drawBoard(b, W, H, zones, caps) {
   const L = LAYOUTS[b.layout], pts = L.box ? [[L.box[0], L.box[1]], [L.box[2], L.box[3]]] : L.keys.flatMap(corners);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
   const dx = (L.hull ? (W - w) / 2 : Math.max(1, Math.round((W - w) / 2))) - x0, dy = Math.round((H - h) / 2 * 2) / 2 - y0;
@@ -64,7 +66,9 @@ function drawBoard(b, W, H, zones) {
   const grain = b.wood ? `<g stroke="#5b3318" stroke-width=".05" fill="none" opacity=".7">${[-.28, -.12].map(y => `<path d="M-.3 ${y}q4 .12 8 0t7.6 0M-.3 ${5.2 + y * -.3}q5 -.1 9 0t6.6 0"/>`).join('')}</g>` : '';
   const keys = L.keys.map(k => {
     const kh = k.h || 1, mod = k.w !== 1 && k.w < 6, z = zones && k.z;
-    return `<g${at(k)}${z ? ` class="${z}"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/></g>`;
+    const accent = k === L.keys[0] || (k.w === 2.25 && k.x > 10);
+    const c = !z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '';
+    return `<g${at(k)}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/></g>`;
   }).join('');
   return `<svg class="board" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="translate(${f(dx)} ${f(dy)})">
     <g transform="translate(.1 .2)" opacity="${op < 1 ? .16 : .3}">${body('#04201a')}</g>
