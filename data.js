@@ -8,8 +8,9 @@
      switches   n, name, sw (a key in SWITCHES), where and zone (frow, nav) are optional
      keycaps    a key in KEYCAPS
      kit        size, front, angle, weight in grams, wnote, year, battery, price (shop price, not yours)
-     cost, costNotes, notes, mods: optional. Leave out to hide
-   SWITCHES   facts per switch. act and bottom in grams, travel in mm. Leave out what is unknown
+     notes, mods: optional. Leave out to hide
+   Prices are not here. Edit them on the site, in the Prices tab. They live in prices.json
+   SWITCHES   facts per switch. silent: true adds "Silent". act and bottom in grams, travel in mm. Leave out what is unknown
    SUPPLY     loose switches on hand
    KEYCAPS    caps: [letters, modifiers, Esc and Enter] colours for the drawings */
 const BUILDS = [
@@ -323,14 +324,14 @@ const SWITCHES = {
   "FFF": {maker: "JWK"},
   "Vintage Citrus": {maker: "HMX", type: "Linear", act: 48, bottom: 53, travel: 3, note: "Short travel."},
   "T-Rex": {maker: "HMX", type: "Linear", act: 45, bottom: 50, travel: 3.6, note: "Clacky."},
-  "Moksae": {maker: "HMX", type: "Silent", note: "Sold as silent linear and silent tactile."},
+  "Moksae": {maker: "HMX", type: "Linear", silent: true},
   "Eva": {maker: "HMX", type: "Linear", act: 42, bottom: 48, travel: 3.6, note: "Deep and light."},
   "Rose": {maker: "KTT", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "Progressive spring."},
   "Dusk Panda Blue": {maker: "BSUN", type: "Linear", bottom: 62, travel: 4, note: "Polycarbonate housing."},
   "Glacier Panda": {maker: "BSUN", type: "Linear", bottom: 67, note: "All-POM housing and stem."},
   "Type A": {maker: "Gateron", type: "Linear", act: 50, bottom: 55, travel: 4, note: "Medium weight."},
   "Black": {maker: "Gateron", type: "Linear"},
-  "Silent": {maker: "WS", type: "Silent", bottom: 63.5, travel: 3.5, note: "Sold as silent linear and silent tactile. No silicone pads."},
+  "Silent": {maker: "WS", type: "Linear", silent: true, bottom: 63.5, travel: 3.5, note: "Quiet without silicone pads."},
   "Holy Panda": {maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3},
   "Invyr Holy Panda": {maker: "Invyr", type: "Tactile", note: "Invyr Panda housing with a Halo stem."},
   "Herz": {maker: "Duhuk", type: "Hall effect", note: "Only works in Hall effect boards."},
@@ -338,7 +339,7 @@ const SWITCHES = {
   "Mad60HE stock": {maker: "Madlions", type: "Hall effect", note: "Only works in Hall effect boards."},
   "Topre 45g": {maker: "Topre", type: "Electro-capacitive", act: 45, travel: 4, note: "Rubber dome over a spring."},
   "Tangerine": {maker: "C3 Equalz", type: "Linear"},
-  "Cerulean": {maker: "Durock"},
+  "Cerulean": {maker: "Durock", type: "Tactile"},
   "Blue Balloon": {maker: "TBcats"},
   "Royal": {maker: "Hiexa"},
   "Raspberry": {maker: "NuPhy"}
@@ -366,8 +367,8 @@ const SUPPLY = [
 ];
 
 const KEYCAPS = {
-  "GMK DOTS CYL R2": {caps: ["#2a3a56", "#2a3a56", "#f0c33c"], photo: {src: "https://azaudio.vn/wp-content/uploads/2024/01/GMK_CYL_Dots_16x9-2-1900x1069.jpg", by: "AZ Audio", note: "Dark kit shown"}, note: "Coloured dots and dashes instead of letters."},
-  "PBTFans Pyga": {},
+  "GMK DOTS CYL R2": {caps: ["#f1f1ee", "#f1f1ee", "#f1f1ee"], photo: {src: "https://cdn.shopify.com/s/files/1/2772/6534/products/GMK_Dots-kits_base-light.jpg?v=1612479415&width=1000", by: "Daily Clack", note: "Render of the light kit"}, note: "White keys with coloured dots and dashes instead of letters."},
+  "PBTFans Pyga": {caps: ["#6f3036", "#6f3036", "#6f3036"], photo: {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/4_26808527-44c6-4460-86fa-fb80195c21a4.png?v=1658968069&width=960", by: "KBDfans", note: "Render, on a bigger board"}, note: "Garnet red with cream legends. Doubleshot ABS by Aiglatson Studio."},
   "PBTFans Spark Dark R2": {caps: ["#25324a", "#4a6a92", "#dfe6e4"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/19.webp?v=1704848821&width=900", by: "MechMods UK"}, note: "Navy with blue modifiers and neon accents."},
   "PBTFans Vior": {caps: ["#571f40", "#571f40", "#571f40"], photo: {src: "https://divinikey.com/cdn/shop/files/PBTfans_Vior_4.webp?v=1689193574&width=900", by: "Divinikey"}, note: "Doubleshot ABS in one deep wine colour."},
   "PBTFans Soul Blossom": {caps: ["#eceef8", "#aab8e2", "#c8243f"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/Picture3.jpg?v=1704849416&width=900", by: "MechMods UK"}, note: "White and pale blue with cherry blossom red."},
