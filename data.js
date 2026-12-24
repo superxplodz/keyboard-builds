@@ -219,7 +219,7 @@ const BUILDS = [
     layout: "alice",
     size: "Alice",
     case: ["#e0353a", 0.85],
-    photo: {src: "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lmdaothmkbkxd1", by: "Shopee Indonesia listing", note: "Another red Arisutea build", pos: "50% 19%", zoom: 1.34},
+    photo: {src: "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lmdaothmkbkxd1", by: "Shopee Indonesia listing", note: "Another red Arisutea build", pos: "50% 6%", zoom: 1.34},
     about: "An open-source Alice board. It grew out of FateNozomi's Arisu, which added arrow keys to the original Alice idea.",
     switches: [{n: 73, name: "KTT Rose", sw: "Rose"}],
     keycaps: "Aifei GMK Motif Clone",
