@@ -4,8 +4,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 const sum = a => a.reduce((t, n) => t + n, 0);
 const { mine, status, have } = PRICES;
 BUILDS.forEach((b, i) => { b.no = i + 1; b.kit ||= {}; b.total = sum(b.switches.map(s => s.n || 0)); });
-const caps = b => KEYCAPS[b.keycaps] || {};
-const capName = b => caps(b).name || b.keycaps;
+const caps = b => b.capColors ? { ...KEYCAPS[b.keycaps], caps: b.capColors } : KEYCAPS[b.keycaps] || {};
+const capName = b => b.capLine || caps(b).name || b.keycaps;
 const wired = b => b.mode === 'Wired';
 const isHE = b => b.switches.some(s => SWITCHES[s.sw]?.type === 'Hall effect');
 const grams = g => g >= 1000 ? `${+(g / 1000).toFixed(2)} kg` : `${g} g`;
@@ -22,9 +22,9 @@ addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG') 
 const credit = p => p ? `<p class="src">Photo: ${esc(p.by)}${p.note ? `. ${esc(p.note)}.` : ''}</p>` : '';
 
 /* ---------- builds list ---------- */
-const WIDTH = { TKL: 6, '75%': 5, '70%': 4.8, '65%': 4, Alice: 4.5, '60%': 3, Split: 2, Numpad: 1 };
+const WIDTH = { TKL: 6, '75%': 5, '70%': 4.8, '65%': 4, Alice: 4.5, '60%': 3, '40%': 2.5, Split: 2, Numpad: 1 };
 const FILTERS = [
-  ['All', () => true], ...['TKL', '75%', '70%', '65%', '60%', 'Alice', 'Split', 'Numpad'].map(s => [s, b => b.size === s]),
+  ['All', () => true], ...['TKL', '75%', '70%', '65%', '60%', '40%', 'Alice', 'Split', 'Numpad'].map(s => [s, b => b.size === s]),
   ['Wireless', b => !wired(b)], ['Hall effect', isHE]
 ].map(([n, t]) => [n, b => have(status(b.id)) && t(b)]).concat([['For sale', 'sale'], ['Wanted', 'want'], ['Sold', 'sold']].map(([n, s]) => [n, b => status(b.id) === s]));
 const chips = () => FILTERS.filter(f => BUILDS.some(f[1]));
@@ -58,7 +58,7 @@ const tiles = () => { $('sum').textContent = `${mine().length} boards, ${sum(min
 /* ---------- the board you can type on ---------- */
 const touch = matchMedia('(pointer: coarse)').matches, playable = () => mine().filter(b => CODES[b.layout]);
 // Small boards first on phones, so the keys are big enough to tap.
-const pool = () => touch ? playable().filter(b => ['60%', 'Split', '65%'].includes(b.size)) : playable();
+const pool = () => touch ? playable().filter(b => ['60%', '40%', 'Split', '65%'].includes(b.size)) : playable();
 let cur = Math.floor(Math.random() * 99), chars = 0, t0 = 0, last = 0;
 function pick() {
   const p = pool(), b = p[cur % p.length];

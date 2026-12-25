@@ -1,12 +1,13 @@
 /* Edit this file to change the site. Nothing else needs touching.
 
    BUILDS     one entry per board
-     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 70, neoergo, dolice, 75, akko75, 65, 60, hhkb, katana, alice, corne, poly, np21
+     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 70, neoergo, dolice, 75, akko75, 65, 60, hhkb, katana, alice, corne, poly, np21, agarmini
      size       the filter it sits under
      case       [colour, opacity]. Below 1 the mat shows through (clear cases)
      photo      src, by (credit), note. For your own photo: src: 'photos/agar.jpg', by: 'Nicholas'
      switches   n, name, sw (a key in SWITCHES), where and zone (frow, nav) are optional
      keycaps    a key in KEYCAPS
+     mix        more keys in KEYCAPS, when a board wears several sets. capLine is how the mix is named, capColors its colours in the drawing
      stab       a key in STABS
      kit        size, front, angle, weight in grams, wnote, year, battery, price (shop price, not yours)
      notes, mods: optional. Leave out to hide
@@ -563,6 +564,33 @@ const BUILDS = [
     mount: "Top mount",
     kit: {size: "358 × 134 × 32 mm", year: "2019", price: "About US$300 in aluminium"},
     notes: "Won in an auction"
+  },
+  {
+    id: "agar-mini",
+    board: "Agar Mini",
+    maker: "KBDfans",
+    colorway: "Transparent PC",
+    layout: "agarmini",
+    size: "40%",
+    case: ["#e9f1f2", 0.42],
+    photo: {src: "https://cdn.shopify.com/s/files/1/0532/0880/9633/files/Agarmini_PC2_01_fa0eda85-b35b-4fa2-9565-301a89fa6ebd.webp?v=1766710414&width=1100", by: "Yushakobo", note: "Render, with other keycaps"},
+    about: "The Agar shrunk to 40%, with the same curved case. The spacebar comes split or in one piece.",
+    switches: [{n: 43, name: "Yushakobo Fairy Silent Linear", sw: "Fairy"}],
+    keycaps: "PBTFans Vior",
+    mix: ["PBTFans Pyga"],
+    capLine: "PBTfans Vior, PBTfans Pyga and GMK Hanami Dango",
+    capColors: ["#f3efdf", "#571f40", "#6f3036"],
+    ink: "#2f5a2e",
+    stab: "stock",
+    stabs: "From the kit",
+    material: "Polycarbonate",
+    plate: "Polycarbonate",
+    mount: "Silicone blocks",
+    pcb: "1.6mm Hotswap",
+    mode: "Wired",
+    qmk: "Yes",
+    kit: {size: "259.3 × 96.9 mm", front: "16.6 mm", angle: "9°", year: "2025", price: "¥22.000 at Yushakobo"},
+    notes: "Bought from Yushakobo in Japan"
   }
 ];
 
@@ -601,7 +629,8 @@ const SWITCHES = {
   "Oil King": {shop: "US$11.70 for 18", maker: "Gateron", type: "Linear", act: 55, bottom: 65, travel: 4, photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/gateron-oil-king-linear-switches-389141.jpg?width=700", by: "Divinikey"}},
   "Black Jacket": {shop: "US$0.49 to 0.64 each", maker: "KNCKeys", type: "Tactile", bottom: 56, travel: 3.5, note: "A light tactile, made by JWK.", photo: {src: "https://us.maxgaming.com/bilder/artiklar/zoom/23047_1.jpg?m=1671028253", by: "MaxGaming"}},
   "Honey": {shop: "US$11.99 for 30", maker: "HMX", type: "Linear", act: 37, bottom: 45, travel: 3.8, note: "Pink top, dark brown base.", photo: {src: "https://weikav.com/wp-content/uploads/2025/08/04.jpg", by: "Weikav"}},
-  "Geon Black": {shop: "US$9.25 for 18", maker: "Geon", type: "Linear", bottom: 60, travel: 3.5, note: "Long stem in a grey housing. Made by Tecsee.", photo: {src: "https://divinikey.com/cdn/shop/products/geon-black-linear-switches-991214.webp?v=1676490763&width=700", by: "Divinikey"}}
+  "Geon Black": {shop: "US$9.25 for 18", maker: "Geon", type: "Linear", bottom: 60, travel: 3.5, note: "Long stem in a grey housing. Made by Tecsee.", photo: {src: "https://divinikey.com/cdn/shop/products/geon-black-linear-switches-991214.webp?v=1676490763&width=700", by: "Divinikey"}},
+  "Fairy": {shop: "¥2.275 for 35", maker: "Yushakobo", type: "Linear", silent: true, act: 35, travel: 3.7, note: "Kailh's Midnight Silent V2 with a lighter spring. Comes lubed.", photo: {src: "https://cdn.shopify.com/s/files/1/0532/0880/9633/files/FAIRLY.png?v=1791445793&width=700", by: "Yushakobo"}}
 };
 
 const SUPPLY = [

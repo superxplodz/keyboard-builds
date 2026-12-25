@@ -62,6 +62,7 @@ const LAYOUTS = (() => {
       ...rows([[0, -.43, ones(4)], [1, -.1, ones(3), 1.5], [2, -.6, 1, 1, 2.25], [3, -.3, 1, 1, 1.75, 1], [4, -3.3, 1.5]], 11),
       ...rows([[-.1, -.72, 1], [.9, -.5, 1], [1.9, -.3, 1]], -2)] },
     np21: { keys: rows([0, 1, 2, 3, 4, 5].map(y => [y, ones(4)])) },
+    agarmini: { keys: rows([[0, ones(13)], [1, 1.25, ones(10), 1.75], [2, 1.75, ones(9), 1.25, 1], [3, -1.25, 1, 1.25, 3, 3, 1.25, 1]]), box: [0, 0, 13, 4] },
     corne: { wrap: true, keys: [...corneHalf(), ...flip(corneHalf(), 16)] }
   };
 })();
@@ -84,6 +85,7 @@ const CODES = (() => {
     alice: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space MetaLeft 7 8 9 0 Y U I O H J K L N M Comma Period Space AltRight Minus Equal Backspace P BracketLeft BracketRight Backslash Semicolon Quote Enter Slash ShiftRight ArrowUp ArrowLeft ArrowDown ArrowRight Delete PageUp PageDown`),
     neoergo: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft MetaLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space 7 8 9 0 Y U I O H J K L B N M Comma Space AltRight Minus Equal Backquote Backspace P BracketLeft BracketRight Backslash Semicolon Quote Enter Period Slash ArrowUp ShiftRight ArrowLeft ArrowDown ArrowRight Delete PageUp PageDown -`),
     dolice: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space MetaLeft 7 8 9 0 Y U I O H J K L B N M Comma Space AltRight Minus Equal Backslash Backquote P BracketLeft BracketRight Backspace Semicolon Quote Enter Period Slash ShiftRight MetaRight ControlRight Delete PageUp PageDown`),
+    agarmini: w(`Escape Q W E R T Y U I O P Backslash Backspace Tab A S D F G H J K L Semicolon Enter ShiftLeft Z X C V B N M Comma Period ShiftRight ContextMenu ControlLeft AltLeft Space Space AltRight ControlRight`),
     corne: w(`Tab CapsLock ShiftLeft Q A Z W S X E D C R F V T G B MetaLeft - Space Backspace Quote Escape P Semicolon Slash O L Period I K Comma U J M Y H N AltRight - Enter`)
   };
 })();

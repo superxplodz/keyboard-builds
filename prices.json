@@ -4,7 +4,8 @@
     "date": "2026-12-24",
     "EUR": 19709.66,
     "GBP": 23542.92,
-    "USD": 18428.85
+    "USD": 18428.85,
+    "JPY": 113.79
   },
   "items": {
     "bakeneko65": {
@@ -269,6 +270,16 @@
           "amount": 0
         }
       ]
+    },
+    "agar-mini": {
+      "at": 1798211979379,
+      "lines": [
+        {
+          "what": "Kit, Yushakobo retail price",
+          "cur": "JPY",
+          "amount": 22000
+        }
+      ]
     }
   },
   "parts": {
@@ -301,12 +312,12 @@
       }
     },
     "c:hanami-hiragana": {
-      "at": 1798207701709,
+      "at": 1798211919343,
       "kind": "keycaps",
       "name": "GMK Hanami Dango Hiragana",
       "type": "Japanese letters kit",
       "on": [
-        "bakeneko65"
+        "agar-mini"
       ],
       "price": {
         "cur": "EUR",
@@ -654,6 +665,14 @@
         "cur": "IDR",
         "amount": 577650
       }
+    },
+    "sw:Fairy": {
+      "at": 1798211979379,
+      "price": {
+        "cur": "JPY",
+        "amount": 3051
+      },
+      "note": "One pack of 35 and 8 singles"
     }
   }
 }

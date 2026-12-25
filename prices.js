@@ -8,11 +8,12 @@ const PRICES = (() => {
   const REPO = 'superxplodz/keyboard-builds', FILE = `https://api.github.com/repos/${REPO}/contents/prices.json`;
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const SIGN = { IDR: 'Rp', EUR: '€', GBP: '£', USD: '$' };
+  const SIGN = { IDR: 'Rp', EUR: '€', GBP: '£', USD: '$', JPY: '¥' };
+  const RATES = { EUR: 19709.66, GBP: 23542.92, USD: 18428.85, JPY: 113.79 }, whole = cur => cur === 'IDR' || cur === 'JPY'; // no cents
   const OTHER = 'other', STATUS = { own: 'Have it', sale: 'For sale', sold: 'Sold', want: 'Wanted' };
   const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-  let items = load('kb-prices') || {}, parts = load('kb-parts') || {}, rates = load('kb-rates') || { EUR: 19709.66, GBP: 23542.92, USD: 18428.85 }, token = load('kb-gh'), redraw = () => {};
+  let items = load('kb-prices') || {}, parts = load('kb-parts') || {}, rates = { ...RATES, ...load('kb-rates') }, token = load('kb-gh'), redraw = () => {};
 
   const inRp = l => l.cur === 'IDR' ? l.amount : l.amount * (rates[l.cur] || 0);
   const lines = id => items[id]?.lines || [];
@@ -33,7 +34,7 @@ const PRICES = (() => {
   const any = () => all() > 0;
   const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
   const short = n => n >= 1e6 ? `Rp${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })}jt` : `Rp${Math.round(n / 1e3)}rb`;
-  const money = l => l.cur === 'IDR' ? rp(l.amount) : SIGN[l.cur] + l.amount.toFixed(2);
+  const money = l => whole(l.cur) ? SIGN[l.cur] + Math.round(l.amount).toLocaleString('id-ID') : SIGN[l.cur] + l.amount.toFixed(2);
 
   /* ---------- status and sale, the same fields for boards and parts ---------- */
   const saleFields = (st = 'own', s) => `<div class="sale"><div class="field"><label for="st-status">Status</label><select id="st-status">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
@@ -60,7 +61,7 @@ const PRICES = (() => {
     let t = String(v).toLowerCase().replace(/rp|idr|[€£$\s]/g, ''); if (!t) return null;
     const m = t.match(/^([\d.,]+)(k|rb|ribu|jt|juta|m)?$/); if (!m) return null;
     const mult = !m[2] ? 1 : /^(k|r)/.test(m[2]) ? 1e3 : 1e6; let n = m[1];
-    if (/^\d{1,3}([.,]\d{3})+$/.test(n) && mult === 1 && (cur === 'IDR' || n.split(/[.,]/).length > 2)) n = n.replace(/[.,]/g, '');
+    if (/^\d{1,3}([.,]\d{3})+$/.test(n) && mult === 1 && (whole(cur) || n.split(/[.,]/).length > 2)) n = n.replace(/[.,]/g, '');
     else { const i = Math.max(n.lastIndexOf('.'), n.lastIndexOf(',')); if (i >= 0) n = n.slice(0, i).replace(/[.,]/g, '') + '.' + n.slice(i + 1); }
     const x = Number(n) * mult; return Number.isFinite(x) && x >= 0 ? x : null;
   }
@@ -102,7 +103,7 @@ const PRICES = (() => {
 
   /* ---------- editor ---------- */
   let editing = null;
-  const rowHtml = (l = { what: '', cur: 'IDR', amount: '' }) => `<div class="row"><input name="what" value="${esc(l.what)}" placeholder="What" aria-label="What it was" autocomplete="off"><select name="cur" aria-label="Currency">${Object.entries(SIGN).map(([k, s]) => `<option value="${k}" ${k === l.cur ? 'selected' : ''}>${s}</option>`).join('')}</select><input name="amount" value="${esc(l.amount === '' ? '' : l.cur === 'IDR' ? Math.round(l.amount).toLocaleString('id-ID') : l.amount.toFixed(2))}" placeholder="Price" aria-label="Price" inputmode="text" autocomplete="off"><button type="button" class="x" aria-label="Remove this line">×</button></div>`;
+  const rowHtml = (l = { what: '', cur: 'IDR', amount: '' }) => `<div class="row"><input name="what" value="${esc(l.what)}" placeholder="What" aria-label="What it was" autocomplete="off"><select name="cur" aria-label="Currency">${Object.entries(SIGN).map(([k, s]) => `<option value="${k}" ${k === l.cur ? 'selected' : ''}>${s}</option>`).join('')}</select><input name="amount" value="${esc(l.amount === '' ? '' : whole(l.cur) ? Math.round(l.amount).toLocaleString('id-ID') : l.amount.toFixed(2))}" placeholder="Price" aria-label="Price" inputmode="text" autocomplete="off"><button type="button" class="x" aria-label="Remove this line">×</button></div>`;
   function open(id) {
     const b = BUILDS.find(x => x.id === id); editing = id;
     const start = lines(id).length ? lines(id) : (b ? ['Kit', 'Shipping'] : ['']).map(what => ({ what, cur: 'IDR', amount: '' }));
@@ -177,13 +178,13 @@ const PRICES = (() => {
 
   async function start(fn) {
     redraw = fn; tidy(); draw();
-    try { const f = await (await fetch('prices.json', { cache: 'no-store' })).json(); merge(f); if (!load('kb-rates') && f.rates) rates = f.rates; draw(); } catch (e) {}
+    try { const f = await (await fetch('prices.json', { cache: 'no-store' })).json(); merge(f); if (!load('kb-rates') && f.rates) rates = { ...rates, ...f.rates }; draw(); } catch (e) {}
     if (token) push();
     // Exchange rates once a day. The saved ones are used when this fails.
     if (rates.got !== new Date().toDateString()) try {
-      const q = (await (await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=IDR,USD,GBP')).json()).rates;
-      if (q.IDR && q.USD && q.GBP) { rates = { got: new Date().toDateString(), EUR: q.IDR, GBP: q.IDR / q.GBP, USD: q.IDR / q.USD }; keep('kb-rates', rates); if (any()) draw(); }
+      const q = (await (await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=IDR,USD,GBP,JPY')).json()).rates;
+      if (q.IDR && q.USD && q.GBP) { rates = { got: new Date().toDateString(), EUR: q.IDR, GBP: q.IDR / q.GBP, USD: q.IDR / q.USD, JPY: q.JPY ? q.IDR / q.JPY : rates.JPY }; keep('kb-rates', rates); if (any()) draw(); }
     } catch (e) {}
   }
-  return { start, sheet, spent, has, any, all, rp, short, parse, money, cost, SIGN, STATUS, status, sold, have, mine, gain, saleLine, saleFields, readSale, parts: () => parts, savePart, toast };
+  return { start, sheet, spent, has, any, all, rp, short, parse, money, cost, whole, SIGN, STATUS, status, sold, have, mine, gain, saleLine, saleFields, readSale, parts: () => parts, savePart, toast };
 })();
