@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261225b">
 </head>
 <body>
 <header class="top">
@@ -19,8 +19,7 @@
     <a class="brand" href="#builds">Keyboard builds</a>
     <nav aria-label="Pages">
       <a href="#builds" data-tab="builds"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg>Builds</a>
-      <a href="#switches" data-tab="switches"><svg viewBox="0 0 24 24"><path d="M5 12h14v7H5zM8 12l1.5-4h5L16 12M12 8V4M10 4h4"/></svg>Switches</a>
-      <a href="#keycaps" data-tab="keycaps"><svg viewBox="0 0 24 24"><path d="M6.5 5h11L21 18H3zM8.5 8h7l1.2 6H7.3z"/></svg>Keycaps</a>
+      <a href="#parts" data-tab="parts"><svg viewBox="0 0 24 24"><path d="M5 12h14v7H5zM8 12l1.5-4h5L16 12M12 8V4M10 4h4"/></svg>Parts</a>
       <a href="#stats" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Compare</a>
       <a href="#prices" data-tab="prices"><svg viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9zM8 8h.01"/></svg>Prices</a>
     </nav>
@@ -37,7 +36,7 @@
       </div>
     </div>
     <div class="tools">
-      <input id="q" type="search" placeholder="Search switches, keycaps, makers" aria-label="Search builds" autocomplete="off">
+      <input class="find" id="q" type="search" placeholder="Search switches, keycaps, makers" aria-label="Search builds" autocomplete="off">
       <select id="sort" aria-label="Sort builds"><option value="no">Build number</option><option value="name">Name</option><option value="big">Biggest first</option><option value="small">Smallest first</option><option value="heavy">Heaviest first</option><option value="cost">Most spent first</option></select>
       <div class="seg" id="look" role="group" aria-label="Pictures"><button type="button" data-v="photo">Photos</button><button type="button" data-v="scale">To scale</button></div>
     </div>
@@ -47,13 +46,17 @@
     <div class="none" id="none" hidden><p>No build matches that.</p><button type="button" class="btn" id="reset">Show all builds</button></div>
   </section>
   <article id="v-build" hidden></article>
-  <section id="v-switches" hidden>
-    <h1>Switches</h1><p class="lead" id="sw-lead"></p>
-    <div class="tools"><div class="chips" id="sw-chips" role="group" aria-label="Switch type"></div>
-    <select id="sw-sort" aria-label="Sort switches"><option value="qty">Most on hand</option><option value="light">Lightest first</option><option value="heavy">Heaviest first</option><option value="name">Name</option></select></div>
-    <ul id="stock"></ul>
+  <section id="v-parts" hidden>
+    <h1 class="ph1">Parts</h1>
+    <div class="kinds" id="pt-kinds" role="group" aria-label="Kind of part"></div>
+    <div class="stick"><input class="find" id="pt-q" type="search" placeholder="Search parts or boards" aria-label="Search parts" autocomplete="off">
+      <div class="seg" id="pf-view" role="group" aria-label="View"><button type="button" data-v="list" aria-label="List"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-v="grid" aria-label="Grid"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button></div></div>
+    <div class="trio"><select id="pf-show" aria-label="Show"><option value="">Show all</option><option value="board">On a board</option><option value="spare">Spares</option><option value="mine">Added by you</option><option value="noprice">No price yet</option></select>
+      <select id="pf-type" aria-label="Type"></select>
+      <select id="pf-sort" aria-label="Sort parts"><option value="name">Name</option><option value="spare">Most spare</option><option value="price">Highest price</option><option value="light">Lightest first</option><option value="heavy">Heaviest first</option></select></div>
+    <p class="count" id="pt-count" aria-live="polite"></p>
+    <div id="pt-list"></div>
   </section>
-  <section id="v-keycaps" hidden><h1>Keycaps</h1><p class="lead" id="kc-lead"></p><div class="grid" id="caps"></div></section>
   <section id="v-stats" hidden>
     <h1>Compare</h1>
     <div class="pair"><select id="ca" aria-label="First board"></select><select id="cb" aria-label="Second board"></select></div>
@@ -62,21 +65,31 @@
   </section>
   <section id="v-prices" hidden>
     <h1>Prices</h1><p class="lead" id="pr-lead"></p>
+    <div class="split" id="pr-split"></div>
+    <h2 class="sec first">By board</h2>
     <ul id="pr-list"></ul>
-    <h2 class="sec">Save to all your devices</h2>
+    <details class="fold"><summary>Save to all your devices</summary>
     <p class="lead small" id="gh-lead"></p>
     <form id="gh-form" class="gh"><label for="gh-token">GitHub token</label><div><input id="gh-token" type="password" autocomplete="off" spellcheck="false"><button class="btn">Connect</button></div>
     <p>Make a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> for the keyboard-builds repository only, with Contents set to Read and write. It stays in this browser.</p></form>
     <div id="gh-on" hidden><button type="button" class="btn" id="gh-push">Save to GitHub now</button> <button type="button" class="btn quiet" id="gh-off">Disconnect</button></div>
     <p class="count" id="gh-msg" role="status"></p>
+    </details>
   </section>
   <dialog id="pr-dialog" aria-labelledby="pr-title"><form id="pr-form" novalidate></form></dialog>
+  <dialog id="pt-dialog" aria-labelledby="pt-title"><form id="pt-form" novalidate></form></dialog>
+  <div class="fab" id="fab" hidden>
+    <div id="fab-menu" hidden><button type="button" data-new><b>New part</b><span>Stabs, lube, anything custom</span></button><button type="button" data-pricelist><b>Board price</b><span>What a board cost you</span></button></div>
+    <button type="button" class="fab-btn" id="fab-btn" aria-expanded="false" aria-controls="fab-menu" aria-label="Add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
 </main>
 <footer class="wrap"><details><summary>Photos and sources</summary><p>Photos belong to the shops and makers named under each one. They load straight from their sites. Kit specs come from shop and maker pages. Shop prices are list prices, not what was paid.</p><ul id="credits"></ul></details></footer>
 <noscript><p class="wrap">Turn on JavaScript to see the builds.</p></noscript>
-<script src="data.js"></script>
-<script src="boards.js"></script>
-<script src="prices.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=20261225b"></script>
+<script src="boards.js?v=20261225b"></script>
+<script src="prices.js?v=20261225b"></script>
+<script src="parts.js?v=20261225b"></script>
+<script src="app.js?v=20261225b"></script>
 </body>
 </html>

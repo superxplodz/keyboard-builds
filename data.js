@@ -7,9 +7,10 @@
      photo      src, by (credit), note. For your own photo: src: 'photos/agar.jpg', by: 'Nicholas'
      switches   n, name, sw (a key in SWITCHES), where and zone (frow, nav) are optional
      keycaps    a key in KEYCAPS
+     stab       a key in STABS
      kit        size, front, angle, weight in grams, wnote, year, battery, price (shop price, not yours)
      notes, mods: optional. Leave out to hide
-   Prices are not here. Edit them on the site, in the Prices tab. They live in prices.json
+   Prices, spare counts you change and parts you add on the site are not here. They live in prices.json
    SWITCHES   facts per switch. silent: true adds "Silent". act and bottom in grams, travel in mm. Leave out what is unknown
    SUPPLY     loose switches on hand
    KEYCAPS    caps: [letters, modifiers, Esc and Enter] colours for the drawings */
@@ -26,6 +27,7 @@ const BUILDS = [
     about: "KBDfans took the aluminium Tiger 80 and remade it in ABS plastic. The case is see-through, so the PCB and foam show from below.",
     switches: [{n: 64, name: "Stock Obsidian L", where: "alphas", sw: "Obsidian L"}, {n: 17, name: "Krytox 205g0 lubed Durock Anubis", where: "F row", zone: "frow", sw: "Anubis"}, {n: 10, name: "Stock JWK FFF", where: "insert row and arrow keys", zone: "nav", sw: "FFF"}],
     keycaps: "GMK DOTS CYL R2",
+    stab: "stock",
     stabs: "Stock Clip on",
     mods: "PCB + Case Foam",
     material: "ABS Plastic",
@@ -48,6 +50,7 @@ const BUILDS = [
     about: "The KBD67 Lite normally ships in plastic. This one has the aluminium case upgrade. Round 4 only changed the colours.",
     switches: [{n: 67, name: "HMX Vintage Citrus", sw: "Vintage Citrus"}],
     keycaps: "PBTFans Pyga",
+    stab: "durock",
     stabs: "Durock V2 Screw In",
     mods: "Plate and PCB Mute Silicone",
     material: "Aluminium",
@@ -70,6 +73,7 @@ const BUILDS = [
     about: "An MMD AR60 Hall effect PCB inside a Hole60, the cut-out ABS case from Infinitas.",
     switches: [{n: 61, name: "Aeboard Raeds HE", sw: "Raeds HE"}],
     keycaps: "PBTFans Spark Dark R2",
+    stab: "payson",
     stabs: "Payson Stabs",
     mods: "Plate and PCB Foam",
     material: "ABS Plastic",
@@ -91,6 +95,7 @@ const BUILDS = [
     about: "The plate rests on moulded silicone blocks around the edge of the case. It has the HHKB layout and a copper weight underneath.",
     switches: [{n: 61, name: "HMX T-Rex", sw: "T-Rex"}],
     keycaps: "PBTFans Vior",
+    stab: "tx",
     stabs: "2023 TX AP Stabilizers Screw on",
     mods: "Foam Kit",
     material: "Polycarbonate",
@@ -113,6 +118,7 @@ const BUILDS = [
     about: "The 75% board in the Hiexa V Series. The case opens without screws, using ball catches and a magnetic PCB connector.",
     switches: [{n: 81, name: "Hiexa Royal", sw: "Royal"}],
     keycaps: "PBTFans Soul Blossom",
+    stab: "stock",
     stabs: "Stock Clip on",
     mods: "Poron plate + IXPE + EPDM + PET insulating foam",
     material: "Aluminium",
@@ -158,6 +164,7 @@ const BUILDS = [
     about: "NuPhy's first custom-style TKL. Aluminium on top, a clear polycarbonate base, and matching Cosmic Mocha keycaps.",
     switches: [{n: 88, name: "NuPhy Raspberry", sw: "Raspberry"}],
     keycaps: "nSA Cosmic Mocha",
+    stab: "stock",
     stabs: "Stock",
     mods: "Stock",
     material: "Aluminium Top + PC Bottom",
@@ -202,6 +209,7 @@ const BUILDS = [
     about: "A one-piece aluminium case with a large mirror weight on the back. It can be built with an O-ring or gaskets.",
     switches: [{n: 70, name: "Invyr Holy Pandas", sw: "Invyr Holy Panda"}],
     keycaps: "GMK Avanguardia",
+    stab: "stock",
     stabs: "Stock",
     material: "Aluminium",
     plate: "Polycarbonate",
@@ -224,6 +232,7 @@ const BUILDS = [
     about: "An open-source Alice board. It grew out of FateNozomi's Arisu, which added arrow keys to the original Alice idea.",
     switches: [{n: 73, name: "KTT Rose", sw: "Rose"}],
     keycaps: "Aifei GMK Motif Clone",
+    stab: "cherry-screw",
     stabs: "Cherry Screw In Stabs",
     material: "Acrylic",
     plate: "None",
@@ -244,6 +253,7 @@ const BUILDS = [
     about: "The Hall effect PCB from a Madlions Mad60HE, moved out of its stock case and into an aluminium Tina.",
     switches: [{n: 61, name: "Duhuk Herz", sw: "Herz"}],
     keycaps: "MW Heresy",
+    stab: "payson",
     stabs: "Payson Stabs",
     material: "Aluminium",
     plate: "FR4",
@@ -266,6 +276,7 @@ const BUILDS = [
     about: "Both hands get the same stagger, mirrored down the middle. RominRonin designed it, and CandyKeys sold the PCB.",
     switches: [{n: 68, name: "Durock Anubis", sw: "Anubis"}, {n: 2, name: "C3 Tangerines", sw: "Tangerine"}],
     keycaps: "DSA Dolch",
+    stab: "stock",
     stabs: "Stock",
     material: "Wood",
     plate: "Aluminium",
@@ -286,6 +297,7 @@ const BUILDS = [
     about: "CannonKeys' aluminium take on kkatano's open-source design. A silicone O-ring around the plate holds everything in place.",
     switches: [{n: 70, name: "BSUN POM Glaciers", sw: "Glacier Panda"}],
     keycaps: "GMK Hanami Dango",
+    stab: "cherry-clip",
     stabs: "Cherry Clip-In Stabilizers",
     material: "Aluminium",
     plate: "FR4",
@@ -307,6 +319,7 @@ const BUILDS = [
     about: "A 65% with an extra column of keys on the left. The PCB comes in parts, with separate hot-swap boards for each side.",
     switches: [{n: 68, name: "HMX Moksae", sw: "Moksae"}, {n: 6, name: "Dusk Panda Blue Linear", sw: "Dusk Panda Blue"}],
     keycaps: "GMK Oblivion",
+    stab: "tx",
     stabs: "2023 TX AP Stabilizers Screw on",
     material: "Aluminium",
     plate: "Polypropylene",
@@ -381,4 +394,13 @@ const KEYCAPS = {
   "DSA Dolch": {caps: ["#85836f", "#3b3c41", "#3b3c41"], photo: {src: "https://spkeyboards.com/cdn/shop/files/dolch-dsa-2014-45252381241-o_1baf4da4-edbe-4324-b195-bfa67d5db245_1800x1800.jpg?v=1692653586", by: "Signature Plastics"}, note: "Flat, uniform DSA profile in the classic grey scheme."},
   "GMK Hanami Dango": {caps: ["#f0e7d3", "#4f7a3c", "#c9303c"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/DSC01272.jpg?v=1721853951&width=900", by: "Deskhero"}, note: "The three colours of hanami dango: red, cream, green."},
   "GMK Oblivion": {caps: ["#838d95", "#4e5359", "#4e5359"], photo: {src: "https://prototypist.net/cdn/shop/files/GMK_Oblivion_V3.1_TGR_Jane_V2_CE_001_full.png?v=1682410606&width=900", by: "ProtoTypist", note: "V3.1 shown"}, note: "Grey on grey, with legends coloured like code."}
+};
+
+const STABS = {
+  "durock": {name: "Durock V2", type: "Screw-in", photo: {src: "https://keebsforall.com/cdn/shop/products/IMG_1822.jpg?v=1703034443&width=900", by: "KeebsForAll", note: "Smokey version"}, note: "Nylon housings with gold-plated wires. The V2 hooks keep the wire from popping out."},
+  "tx": {name: "TX AP 2023", type: "Screw-in", photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/tx-ap-screw-in-stabilizers-948335.webp?v=1698385202&width=900", by: "Divinikey"}, note: "Two-layer stems: hard POM outside, a softer mix inside. Designed by kin25."},
+  "payson": {name: "Payson"},
+  "cherry-screw": {name: "Cherry screw-in", type: "Screw-in", photo: {src: "https://cdn.shopify.com/s/files/1/0607/1563/0808/files/Cherry-mx-stabilizers-stabs-pcb-screw-in-mount-mechanical-keyboards-3.png?v=1705988096&width=900", by: "Thock King"}, note: "The original design, in black with silver wires."},
+  "cherry-clip": {name: "Cherry clip-in", type: "Clip-in", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/products/cherrystabilizers2u.jpg?v=1673041817&width=900", by: "CannonKeys"}, note: "Snaps into the PCB, with no screws."},
+  "stock": {name: "Stock stabs", note: "Came with each board."}
 };

@@ -2,9 +2,11 @@
 
 Live at https://keebs.xtrem21.biz.id (GitHub Pages, from `main`).
 
-- `data.js` holds everything: builds, switches, loose switches, keycaps. The notes at the top explain each field.
+- `data.js` holds everything: builds, switches, loose switches, keycaps, stabs. The notes at the top explain each field.
 - `boards.js` draws the keyboards. `app.js` runs the pages. `style.css` sets the look.
-- `prices.json` holds your prices. The site writes it when GitHub is connected in the Prices tab. `prices.js` runs that tab.
+- `prices.json` holds your prices, changed spare counts and the parts you add. The site writes it when GitHub is connected in the Prices tab.
+- `prices.js` runs prices and saving. `parts.js` runs the Parts tab.
+- The files in `index.html` end in `?v=`. Change that when you edit a file, or browsers keep the old one for 10 minutes.
 - No build step. Push to `main` and the site updates in a minute or two.
 
 ## Use your own photos

@@ -17,7 +17,7 @@ const mat = (b, h = 8, zones) => `<span class="mat" style="--w:20"><span class="
 // A photo that fails to load is swapped for the drawing of the same board.
 const photo = (p, alt, b, eager) => p ? `<span class="ph"><img src="${esc(p.src)}" alt="${esc(alt)}" data-b="${b ? b.id : ''}" ${eager ? '' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" style="${p.pos ? `object-position:${p.pos};` : ''}${p.zoom ? `scale:${p.zoom};transform-origin:${p.pos}` : ''}"></span>` : drawn(b);
 const drawn = b => `<span class="ph draw">${mat(b, 15)}</span>`;
-addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG' || !el.dataset.b) return; const b = BUILDS.find(x => x.id === el.dataset.b), ph = el.closest('.ph'); if (b && ph) ph.outerHTML = drawn(b); }, true);
+addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG') return; if (el.dataset.p) { el.outerHTML = PARTS.icon(el.dataset.p, el.dataset.t); return; } if (!el.dataset.b) return; const b = BUILDS.find(x => x.id === el.dataset.b), ph = el.closest('.ph'); if (b && ph) ph.outerHTML = drawn(b); }, true);
 const credit = p => p ? `<p class="src">Photo: ${esc(p.by)}${p.note ? `. ${esc(p.note)}.` : ''}</p>` : '';
 
 /* ---------- builds list ---------- */
@@ -58,12 +58,10 @@ function pick() {
   $('pick').innerHTML = `${photo(b.photo, `${b.board}, ${b.colorway}`, b, true)}<span class="cap"><b>${esc(b.board)}</b><span>${esc(capName(b))}</span></span>`;
 }
 $('again').onclick = () => { cur = (cur + 1 + Math.floor(Math.random() * (N - 1))) % N; pick(); };
-const have = new Map(SUPPLY.map(s => [s.sw, s.qty]));
-const tiles = () => $('tiles').innerHTML = [['boards', N], ['switches installed', sum(BUILDS.map(b => b.total)).toLocaleString('en')], ['loose switches', sum(SUPPLY.map(s => s.qty))], PRICES.any() ? ['spent so far', PRICES.short(PRICES.all())] : ['makers', new Set(BUILDS.map(b => b.maker)).size]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+const tiles = () => $('tiles').innerHTML = [['boards', N], ['switches installed', sum(BUILDS.map(b => b.total)).toLocaleString('en')], ['loose switches', sum(PARTS.all().filter(p => p.kind === 'switches').map(p => p.qty))], PRICES.any() ? ['spent so far', PRICES.short(PRICES.all())] : ['makers', new Set(BUILDS.map(b => b.maker)).size]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 
 /* ---------- one build ---------- */
-const kind = w => w.silent ? `Silent ${w.type.toLowerCase()}` : w.type;
-const feel = w => [kind(w), w.act && `${w.act} g to press`, w.bottom && `${w.bottom} g at the bottom`, w.travel && `${mm(w.travel)} mm travel`].filter(Boolean).join(', ');
+const { feel, kind } = PARTS;
 const group = (title, rows, tip) => { rows = rows.filter(r => r[1]); return rows.length ? `<section><h2>${title}</h2><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${tip ? `<p class="tip">${esc(tip)}</p>` : ''}</section>` : ''; };
 const like = b => BUILDS.filter(x => x !== b).map(x => [x, (x.size === b.size) * 3 + (x.maker === b.maker) * 2 + (x.mount === b.mount) + (x.material === b.material) + (isHE(x) && isHE(b)) * 3]).sort((a, c) => c[1] - a[1]).slice(0, 3).map(x => x[0]);
 
@@ -75,45 +73,22 @@ function showBuild(b) {
   <div><h1 tabindex="-1">${esc(b.board)}</h1><p class="sub">${esc(b.maker)}, ${esc(b.colorway)}</p>${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}</p>` : ''}
   <dl class="key">${key.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>
   <div class="sheet"><div><section><h2>Switches</h2><ul class="sw">${b.switches.map(s => {
-    const w = SWITCHES[s.sw] || {}, bits = [feel(w), w.note, [s.where && `On the ${s.where}`, have.has(s.sw) && `${have.get(s.sw)}\u00a0spare`].filter(Boolean).join(', ')].filter(Boolean);
-    return `<li><b>${s.n || ''}</b><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}${esc(s.name)}</strong>${bits.map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul></section>
+    const w = SWITCHES[s.sw] || {}, bits = [feel(w), w.note, [s.where && `On the ${s.where}`, PARTS.spare('sw:' + s.sw) > 0 && `${PARTS.spare('sw:' + s.sw)}\u00a0spare`].filter(Boolean).join(', ')].filter(Boolean);
+    return `<li><b>${s.n || ''}</b><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${bits.map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul></section>
   <section class="draws"><h2>Drawn to scale</h2><div style="margin-top:14px">${mat(b, 8, zoned)}</div><p class="tip">${zoned ? 'Keys are coloured by switch.' : kc.caps ? 'Keys use the colours of the keycap set.' : 'One square is one key.'}</p></section>
+  ${group('Case and feel', [['Material', b.material], ['Colorway', b.colorway], ['Plate', b.plate], ['Mount', b.mount], ['Stabilizers', b.stab ? '' : b.stabs], ['Mods', b.mods]])}
   ${group('Electronics', [['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Battery', k.battery]])}
   ${group('The kit', [['Size', k.size], ['Front height', k.front], ['Shop price', k.price]], k.note)}</div>
-  <div><section class="kc"><h2>Keycaps</h2>${kc.photo ? `<div style="margin-top:14px">${photo(kc.photo, capName(b), b)}</div>` : ''}<strong>${esc(capName(b))}</strong>${kc.note ? `<p>${esc(kc.note)}</p>` : ''}${credit(kc.photo)}</section>
-  ${group('Case and feel', [['Material', b.material], ['Colorway', b.colorway], ['Plate', b.plate], ['Mount', b.mount], ['Stabilizers', b.stabs], ['Mods', b.mods]])}
+  <div><section class="kc"><h2>Keycaps</h2>${kc.photo ? `<div style="margin-top:14px">${photo(kc.photo, capName(b), b)}</div>` : ''}<strong><button type="button" class="link" data-part="${esc('kc:' + b.keycaps)}">${esc(capName(b))}</button></strong>${kc.note ? `<p>${esc(kc.note)}</p>` : ''}${credit(kc.photo)}</section>
+  ${PARTS.onBoard(b)}
   <section><h2>Price</h2>${PRICES.sheet(b.id)}</section></div></div>
   <section class="more"><h2>Similar boards</h2><div class="grid">${like(b).map(card).join('')}</div></section>`;
 }
 
-/* ---------- switches ---------- */
-const FITS = [['TKL', 87], ['75%', 81], ['65%', 67], ['60%', 61]];
-const usedIn = k => BUILDS.filter(b => b.switches.some(s => s.sw === k));
-const ALL = Object.entries(SWITCHES).map(([k, w]) => ({ k, ...w, qty: have.get(k) || 0, used: usedIn(k), full: k === 'Mad60HE stock' ? k : k.startsWith(w.maker) ? k : `${w.maker} ${k}` }));
-const TYPES = ['All', 'On hand', 'Silent', ...new Set(ALL.map(s => s.type).filter(Boolean))];
-let swf = 'On hand';
-function stock() {
-  const most = Math.max(...ALL.map(s => s.qty)), kg = s => s.bottom || s.act || 0;
-  const by = { qty: (a, b) => b.qty - a.qty, light: (a, b) => (kg(a) || 999) - (kg(b) || 999), heavy: (a, b) => kg(b) - kg(a), name: (a, b) => a.full.localeCompare(b.full) }[$('sw-sort').value];
-  const match = (s, f) => f === 'All' || (f === 'On hand' ? s.qty > 0 : f === 'Silent' ? s.silent : s.type === f);
-  $('sw-chips').innerHTML = TYPES.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === swf}">${esc(t)}<span>${ALL.filter(s => match(s, t)).length}</span></button>`).join('');
-  $('stock').innerHTML = ALL.filter(s => match(s, swf)).sort(by).map(s => {
-    const fit = FITS.find(f => s.qty >= f[1]), on = s.used.map(b => `<a href="#${b.id}">${esc(b.board)}</a>`).join(', ');
-    return `<li class="${fit ? 'full' : ''}">${s.qty ? `<b>${s.qty}</b>` : '<b class="no">none spare</b>'}<div><strong>${esc(s.full)}</strong><p>${esc(feel(s) || 'Type not noted yet')}</p>${s.note ? `<p>${esc(s.note)}</p>` : ''}${fit ? `<p><em>Enough for a ${fit[0]}</em></p>` : ''}${on ? `<p>On ${on}</p>` : ''}</div>${s.qty ? `<div class="meter"><span style="width:${s.qty / most * 100}%"></span></div>` : ''}</li>`; }).join('');
-}
-$('sw-chips').onclick = e => { const el = e.target.closest('button'); if (el) { swf = el.dataset.t; stock(); } };
-$('sw-sort').onchange = stock;
-$('sw-lead').textContent = `${sum(SUPPLY.map(s => s.qty))} loose switches of ${SUPPLY.length} kinds. ${SUPPLY.filter(s => s.qty >= 61).length} of them can fill a whole board.`;
-
-/* ---------- keycaps ---------- */
-$('kc-lead').textContent = `${Object.keys(KEYCAPS).length} sets, one on each board.`;
-$('caps').innerHTML = Object.entries(KEYCAPS).map(([k, c]) => { const b = BUILDS.find(x => x.keycaps === k); if (!b) return '';
-  return `<a class="card" href="#${b.id}">${photo(c.photo, c.name || k, b)}<span class="name"><h2>${esc(c.name || k)}</h2></span>${c.note ? `<p>${esc(c.note)}</p>` : ''}<p>On ${esc(b.board)}</p>${credit(c.photo)}</a>`; }).join('');
-
 /* ---------- compare ---------- */
 const opts = BUILDS.map(b => `<option value="${b.id}">${esc(b.board)}</option>`).join('');
 $('ca').innerHTML = $('cb').innerHTML = opts; $('ca').value = 'gem80'; $('cb').value = 'polygon-7';
-const ROWS = [['Layout', b => b.size], ['Switches', b => b.switches.map(short).join(', ')], ['Feel', b => [...new Set(b.switches.map(s => SWITCHES[s.sw]?.type && kind(SWITCHES[s.sw])).filter(Boolean))].join(', ')], ['Keycaps', capName], ['Case', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Connection', b => b.mode], ['QMK/VIA', b => b.qmk], ['Size', b => b.kit.size], ['Weight', weight], ['Typing angle', b => b.kit.angle], ['Shop price', b => b.kit.price], ['Spent', b => PRICES.has(b.id) ? PRICES.rp(PRICES.spent(b.id)) : '']];
+const ROWS = [['Layout', b => b.size], ['Switches', b => b.switches.map(short).join(', ')], ['Feel', b => [...new Set(b.switches.map(s => SWITCHES[s.sw]?.type && kind(SWITCHES[s.sw])).filter(Boolean))].join(', ')], ['Keycaps', capName], ['Stabs', b => STABS[b.stab]?.name || 'None'], ['Case', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Connection', b => b.mode], ['QMK/VIA', b => b.qmk], ['Size', b => b.kit.size], ['Weight', weight], ['Typing angle', b => b.kit.angle], ['Shop price', b => b.kit.price], ['Spent', b => PRICES.has(b.id) ? PRICES.rp(PRICES.spent(b.id)) : '']];
 function versus() {
   const a = BUILDS.find(b => b.id === $('ca').value), c = BUILDS.find(b => b.id === $('cb').value);
   $('versus').innerHTML = `<div class="two">${[a, c].map(b => `<a href="#${b.id}" aria-label="Open ${esc(b.board)}">${photo(b.photo, b.board, b)}</a>`).join('')}</div><div class="two" style="margin-top:10px">${mat(a)}${mat(c)}</div>
@@ -124,22 +99,24 @@ const FACETS = [['Makers', b => b.maker], ['Case material', b => b.material], ['
 $('facets').innerHTML = FACETS.map(([n, f], i) => { const c = {}; BUILDS.forEach(b => c[f(b)] = (c[f(b)] || 0) + 1); const e = Object.entries(c).sort((a, b) => b[1] - a[1]);
   return `<div><h3>${n}</h3>${e.map(([v, k]) => `<button type="button" data-i="${i}" data-v="${esc(v)}" style="--p:${k / e[0][1] * 100}%"><span>${esc(v)}</span><b>${k}</b></button>`).join('')}</div>`; }).join('');
 $('facets').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = { v: el.dataset.v, get: FACETS[el.dataset.i][1] }; st.f = 'All'; $('q').value = ''; st.back = -1; list(); location.hash = 'builds'; };
-$('credits').innerHTML = [...new Set([...BUILDS.map(b => b.photo?.by), ...Object.values(KEYCAPS).map(k => k.photo?.by)].filter(Boolean))].sort().map(x => `<li>${esc(x)}</li>`).join('');
+$('credits').innerHTML = [...new Set([...BUILDS.map(b => b.photo?.by), ...Object.values(KEYCAPS).map(k => k.photo?.by), ...Object.values(STABS).map(k => k.photo?.by)].filter(Boolean))].sort().map(x => `<li>${esc(x)}</li>`).join('');
 
 /* ---------- pages ---------- */
-const TABS = { builds: 'Keyboard builds', switches: 'Switches', keycaps: 'Keycaps', stats: 'Compare', prices: 'Prices' };
+const TABS = { builds: 'Keyboard builds', parts: 'Parts', stats: 'Compare', prices: 'Prices' };
 function route() {
   let h = location.hash.slice(1); if (h === 'bakaneko65') h = 'bakeneko65';
+  if (PARTS.KINDS[h]) { PARTS.show(h); h = 'parts'; }
   const b = BUILDS.find(x => x.id === h), view = b ? 'build' : TABS[h] ? h : 'builds';
   if (!$('v-builds').hidden && st.back !== -1) st.back = scrollY;
   for (const v of ['build', ...Object.keys(TABS)]) $('v-' + v).hidden = v !== view;
   for (const a of document.querySelectorAll('[data-tab]')) a.dataset.tab === (b ? 'builds' : view) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  $('fab').hidden = !['parts', 'prices'].includes(view);
   document.title = b ? `${b.board}, keyboard builds` : TABS[view];
   if (b) { showBuild(b); scrollTo(0, 0); $('v-build').querySelector('h1').focus({ preventScroll: true }); }
   else if (view === 'builds' && st.back === -1) { st.back = 0; $('chips').scrollIntoView(); }
   else scrollTo(0, view === 'builds' ? st.back : 0);
 }
 addEventListener('hashchange', route);
-PRICES.start(() => { tiles(); list(); versus(); const b = BUILDS.find(x => x.id === location.hash.slice(1)); if (b) showBuild(b); });
-pick(); stock(); route();
+PRICES.start(() => { tiles(); list(); versus(); PARTS.draw(); const b = BUILDS.find(x => x.id === location.hash.slice(1)); if (b) showBuild(b); });
+pick(); route();
 }
