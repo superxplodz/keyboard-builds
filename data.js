@@ -31,11 +31,11 @@ const BUILDS = [
     case: ["#1f8099", 0.7],
     photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Between keycap sets"},
     about: "KBDfans took the aluminium Tiger 80 and remade it in ABS plastic. The case is see-through, so the PCB and foam show from below.",
-    switches: [{n: 70, name: "Stock Obsidian L", where: "main keys, insert row and arrows", sw: "Obsidian L"}, {n: 17, name: "Krytox 205g0 lubed Durock Anubis", where: "F row", zone: "frow", sw: "Anubis"}],
+    switches: [{n: 70, name: "Lubed Obsidian L", where: "main keys, insert row and arrows", sw: "Obsidian L"}, {n: 17, name: "Krytox 205g0 lubed Durock Anubis", where: "F row", zone: "frow", sw: "Anubis"}],
     stab: "stock",
     stabs: "Stock Clip on",
     mods: "PCB + Case Foam",
-    notes: "Its GMK Dots are on the NV70 now",
+    notes: "Akiratypes lubed the Obsidians. Its GMK Dots are on the NV70 now",
     material: "ABS plastic",
     plate: "Polycarbonate",
     mount: "Gasket",
@@ -144,7 +144,7 @@ const BUILDS = [
   },
   {
     id: "hhkb-pro-2",
-    got: "2015",
+    got: "By March 2020",
     board: "HHKB Pro 2",
     maker: "PFU",
     colorway: "White",
@@ -165,7 +165,7 @@ const BUILDS = [
     mode: "Wired",
     qmk: "No",
     kit: {price: "US$241", size: "294 × 110 × 40 mm", weight: 530, wnote: "complete", year: "2006"},
-    notes: "The case has yellowed. Found in a junk shop in Japan"
+    notes: "The case has yellowed. Bought from a friend"
   },
   {
     id: "gem80",
@@ -212,7 +212,8 @@ const BUILDS = [
     mount: "Tray",
     pcb: "Corne v3",
     mode: "Wired",
-    qmk: "Yes"
+    qmk: "Yes",
+    kit: {price: "US$266, barebones"}
   },
   {
     id: "neo65",
@@ -278,7 +279,7 @@ const BUILDS = [
     pcb: "Mad60HE",
     mode: "Wired",
     qmk: "Proprietary web app",
-    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "US$129, case kit"}
+    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "Rp2.200.000, case only"}
   },
   {
     id: "katana60",
@@ -507,7 +508,8 @@ const BUILDS = [
     case: ["#f2f1ec", 1],
     photo: {src: "https://cdn.shopify.com/s/files/1/0550/0918/1757/files/n01mf5la.png?v=1739449542&width=1200", by: "Soupkeys", note: "Render of the empty case, E-White with copper"},
     about: "A budget 65% with a big weight in the base. It can be top mounted or sit on a soft O-ring.",
-    switches: [],
+    switches: [{n: 67, name: "Durock Black Lotus", sw: "Black Lotus"}],
+    keycaps: "Lelelab Hokkaido",
     mods: "PCBsnap silicones, 60A",
     material: "E-coated aluminium",
     plate: "Aluminium, with a spare stainless steel one",
@@ -531,6 +533,7 @@ const BUILDS = [
     photo: {src: "https://cdn.store-assets.com/s/402514/i/46755167.png?width=1024", by: "Rebult Keyboards", note: "Render with a silver weight. This one is chroma"},
     about: "A 65% that closes without screws. The plate hangs on springs, and the PCB slides out.",
     switches: [],
+    keycaps: "GMK Laser",
     material: "Aluminium",
     plate: "FR4",
     mount: "Spring Mount+",
@@ -544,15 +547,19 @@ const BUILDS = [
     id: "kbd8x-mkii",
     board: "KBD8X MKII",
     maker: "KBDfans × ai03",
+    colorway: "Polycarbonate",
     layout: "tkl",
     size: "TKL",
-    case: ["#6f8fb5", 1],
-    photo: {src: "https://mainsite-buildresults.pages.dev/static/f4d7f2b6ecbc74ac06eaf7f38b09ecb2/58e35/8x_02_4bd8e5e4f3.jpg", by: "ai03", note: "Render. The colour of this one is not noted yet"},
+    case: ["#d3d8da", 0.55],
+    photo: {src: "https://cdn.shopify.com/s/files/1/0463/6681/8469/products/WechatIMG88.jpg?v=1597475910&width=1000", by: "KBDfans", note: "Render of the empty kit with a brass plate"},
     about: "ai03 redrew KBDfans' TKL for its second version. A brass weight sits in the base.",
     switches: [],
-    material: "Aluminium",
+    keycaps: "MW Alfheim",
+    material: "Polycarbonate",
+    plate: "Brass",
     mount: "Top mount",
-    kit: {size: "358 × 134 × 32 mm", weight: 2370, wnote: "case only", year: "2019"}
+    kit: {size: "358 × 134 × 32 mm", year: "2019", price: "About US$300 in aluminium"},
+    notes: "Won in an auction"
   }
 ];
 
@@ -584,7 +591,7 @@ const SWITCHES = {
   "Raspberry": {maker: "NuPhy"},
   "Naevy": {shop: "US$8.10 a pack", maker: "AEBoards", type: "Tactile", photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02260.png?v=1763877546&width=700", by: "iLumKB", note: "R1.5"}},
   "Gateron X": {shop: "US$0.35 each", maker: "Gateron", type: "Linear", act: 50, bottom: 65, note: "Nylon housing, sold without lube.", photo: {src: "https://mechanicalkeyboards.com/cdn/shop/files/24079-SVHU3-Gateron-X-50g-Linear-PCB-Mount-Switch.jpg?v=1741032142&width=700", by: "MechanicalKeyboards.com"}},
-  "Black Lotus": {shop: "US$0.70 each", maker: "JWICK", type: "Linear", bottom: 63.5, photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02454.png?v=1742378324&width=700", by: "iLumKB"}},
+  "Black Lotus": {shop: "US$0.70 each", maker: "Durock", type: "Linear", bottom: 63.5, photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02454.png?v=1742378324&width=700", by: "iLumKB"}},
   "Wild": {shop: "A$9.30 a pack", maker: "TTC", type: "Linear", act: 42, bottom: 52, note: "The light version, with a cream top and green stem.", photo: {src: "https://dailyclack.com/cdn/shop/products/lTSFA3f_1800x.jpg?v=1736470045", by: "Daily Clack", note: "Both versions. Mine has the cream top"}},
   "Speed Rose Pink": {maker: "Kailh", type: "Clicky", note: "White base with a pink stem.", photo: {src: "photos/rose-pink.jpg", by: "Nicholas"}},
   "Irene": {shop: "£4.42 for 10", maker: "Gateron", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "Purple. Designed by Malvix Studio.", photo: {src: "https://www.maxgaming.com/bilder/artiklar/zoom/26921_1.jpg?m=1679923766", by: "MaxGaming"}},
@@ -614,7 +621,7 @@ const SUPPLY = [
   {sw: "Blue Balloon", qty: 3},
   {sw: "Silent", qty: 2},
   {sw: "Mad60HE stock", qty: 61},
-  {sw: "Black Lotus", qty: 100},
+  {sw: "Black Lotus", qty: 33},
   {sw: "Wild", qty: 10},
   {sw: "Speed Rose Pink", qty: 2},
   {sw: "Oil King", qty: 30},

@@ -18,8 +18,14 @@
       ]
     },
     "tiger80-lite": {
-      "at": 2,
-      "lines": []
+      "at": 1798211195231,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "EUR",
+          "amount": 100
+        }
+      ]
     },
     "arisutea-alice": {
       "at": 1798207351524,
@@ -42,7 +48,7 @@
       ]
     },
     "mmd-ar60-he": {
-      "at": 1798206418359,
+      "at": 1798211195231,
       "lines": [
         {
           "what": "Tina case",
@@ -53,6 +59,11 @@
           "what": "Shipping",
           "cur": "IDR",
           "amount": 25000
+        },
+        {
+          "what": "AR60 HE, plate, foam and CrystalX case",
+          "cur": "IDR",
+          "amount": 570000
         }
       ]
     },
@@ -160,12 +171,12 @@
       ]
     },
     "link65": {
-      "at": 1798210303250,
+      "at": 1798211195231,
       "lines": [
         {
-          "what": "Board, parts and insurance, before the refund",
+          "what": "Board and parts, after a refund",
           "cur": "IDR",
-          "amount": 2010212
+          "amount": 1778745
         }
       ]
     },
@@ -176,6 +187,46 @@
           "what": "Board, auction",
           "cur": "IDR",
           "amount": 690000
+        }
+      ]
+    },
+    "hhkb-pro-2": {
+      "at": 1798211195231,
+      "lines": [
+        {
+          "what": "Board, from a friend",
+          "cur": "IDR",
+          "amount": 1000000
+        }
+      ]
+    },
+    "katana60": {
+      "at": 1798211195231,
+      "lines": [
+        {
+          "what": "Board, about",
+          "cur": "EUR",
+          "amount": 50
+        }
+      ]
+    },
+    "corne-parallax": {
+      "at": 1798211195231,
+      "lines": [
+        {
+          "what": "Retail price, barebones",
+          "cur": "USD",
+          "amount": 265.64
+        }
+      ]
+    },
+    "zoom64": {
+      "at": 1798211195231,
+      "lines": [
+        {
+          "what": "Case, Infinitas retail price",
+          "cur": "IDR",
+          "amount": 2200000
         }
       ]
     }
@@ -527,8 +578,7 @@
       }
     },
     "kc:MW Alfheim": {
-      "qty": 1,
-      "at": 1798210303250,
+      "at": 1798211195231,
       "price": {
         "cur": "IDR",
         "amount": 420000
@@ -537,7 +587,11 @@
     "kc:GMK Modern Dolch R2": {
       "qty": 1,
       "note": "Alt and Page Down are missing. Shine on the letters",
-      "at": 1798210303250
+      "at": 1798211195231,
+      "price": {
+        "cur": "IDR",
+        "amount": 700000
+      }
     },
     "kc:PBTFans Vior": {
       "at": 1798210303250,
