@@ -148,6 +148,36 @@
       "sold": {
         "net": 982070
       }
+    },
+    "krush65": {
+      "at": 1798210303250,
+      "lines": [
+        {
+          "what": "Board, auction",
+          "cur": "IDR",
+          "amount": 770000
+        }
+      ]
+    },
+    "link65": {
+      "at": 1798210303250,
+      "lines": [
+        {
+          "what": "Board, parts and insurance, before the refund",
+          "cur": "IDR",
+          "amount": 2010212
+        }
+      ]
+    },
+    "kbd8x-mkii": {
+      "at": 1798210303250,
+      "lines": [
+        {
+          "what": "Board, auction",
+          "cur": "IDR",
+          "amount": 690000
+        }
+      ]
     }
   },
   "parts": {
@@ -442,6 +472,94 @@
       "qty": 1,
       "on": [],
       "note": "Broken. Bought in 2020 for the YMDK numpad"
+    },
+    "sw:Oil King": {
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 68500
+      }
+    },
+    "sw:Irene": {
+      "note": "Bought a pack of 70",
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 195688
+      }
+    },
+    "sw:Black Jacket": {
+      "note": "Half of one Rp333.500 order",
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 166750
+      }
+    },
+    "sw:Blue Balloon": {
+      "note": "Bought 70. Half of one Rp333.500 order",
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 166750
+      }
+    },
+    "sw:Honey": {
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 85000
+      }
+    },
+    "sw:Geon Black": {
+      "note": "Not counted yet",
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 110000
+      }
+    },
+    "sw:Type A": {
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 135000
+      }
+    },
+    "kc:MW Alfheim": {
+      "qty": 1,
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 420000
+      }
+    },
+    "kc:GMK Modern Dolch R2": {
+      "qty": 1,
+      "note": "Alt and Page Down are missing. Shine on the letters",
+      "at": 1798210303250
+    },
+    "kc:PBTFans Vior": {
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 665000
+      }
+    },
+    "kc:PBTFans Pyga": {
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 810000
+      }
+    },
+    "kc:PBTFans Spark Light": {
+      "note": "Worked out from a Rp667.975 order",
+      "at": 1798210303250,
+      "price": {
+        "cur": "IDR",
+        "amount": 577650
+      }
     }
   }
 }

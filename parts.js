@@ -15,9 +15,9 @@ const PARTS = (() => {
   /* ---------- the list ---------- */
   const uses = f => BUILDS.filter(f).map(b => b.id);
   const base = [
-    ...Object.entries(SWITCHES).map(([k, w]) => ({ id: 'sw:' + k, kind: 'switches', name: k === 'Mad60HE stock' || k.startsWith(w.maker) ? k : `${w.maker} ${k}`, type: w.type, w, line: feel(w), brief: [kind(w), (w.bottom || w.act) && `${w.bottom || w.act} g`, w.travel && `${w.travel} mm`].filter(Boolean).join(', '), about: w.note, alex: w.alex, photo: w.photo, qty: SUPPLY.find(s => s.sw === k)?.qty || 0, on: uses(b => b.switches.some(s => s.sw === k)) })),
-    ...Object.entries(KEYCAPS).map(([k, c]) => ({ id: 'kc:' + k, kind: 'keycaps', name: c.name || k, about: c.note, photo: c.photo, caps: c.caps, qty: 0, on: uses(b => b.keycaps === k), free: k === 'Stock' || c.stock })),
-    ...Object.entries(STABS).map(([k, s]) => ({ id: 'st:' + k, kind: 'stabs', name: s.name, type: s.type, line: s.type, about: s.note, alex: s.alex, photo: s.photo, qty: 0, on: uses(b => b.stab === k), free: k === 'stock' }))
+    ...Object.entries(SWITCHES).map(([k, w]) => ({ id: 'sw:' + k, kind: 'switches', name: k === 'Mad60HE stock' || k.startsWith(w.maker) ? k : `${w.maker} ${k}`, type: w.type, w, line: feel(w), brief: [kind(w), (w.bottom || w.act) && `${w.bottom || w.act} g`, w.travel && `${w.travel} mm`].filter(Boolean).join(', '), about: w.note, shop: w.shop, alex: w.alex, photo: w.photo, qty: SUPPLY.find(s => s.sw === k)?.qty || 0, on: uses(b => b.switches.some(s => s.sw === k)) })),
+    ...Object.entries(KEYCAPS).map(([k, c]) => ({ id: 'kc:' + k, kind: 'keycaps', name: c.name || k, about: c.note, shop: c.shop, photo: c.photo, caps: c.caps, qty: 0, on: uses(b => b.keycaps === k), free: k === 'Stock' || c.stock })),
+    ...Object.entries(STABS).map(([k, s]) => ({ id: 'st:' + k, kind: 'stabs', name: s.name, type: s.type, line: s.type, about: s.note, shop: s.shop, alex: s.alex, photo: s.photo, qty: 0, on: uses(b => b.stab === k), free: k === 'stock' }))
   ];
   // status and sold come from the site too. here: still owned, so it counts in totals. left: it went away with a board that was sold.
   const placed = p => {
@@ -70,7 +70,7 @@ const PARTS = (() => {
     for (const b of $('pf-view').children) b.setAttribute('aria-pressed', b.dataset.v === view());
     const kept = here.filter(p => p.here), loose = kept.reduce((n, p) => n + p.qty, 0), paid = kept.reduce((n, p) => n + cost(p), 0), shown = here.filter(p => p.status !== 'sold').length;
     $('pt-count').textContent = [hit.length === shown || show === 'sold' ? '' : `${hit.length} of ${shown} shown.`, loose && now !== 'extras' ? `${loose} ${sw ? 'loose switches' : 'spare sets'}.` : '', paid ? `${PRICES.rp(paid)} spent.` : ''].filter(Boolean).join(' ');
-    const on = p => p.live.length ? `<small>On ${esc(names(p))}</small>` : '', paidT = p => p.price ? `<small><em>${esc(PRICES.money(p.price))}</em></small>` : '', fits = p => fit(p) ? `<small><em>Enough for a ${fit(p)[0]}</em></small>` : '';
+    const on = p => p.live.length ? `<small>On ${esc(names(p))}</small>` : '', paidT = p => (p.price ? `<small><em>Paid ${esc(PRICES.money(p.price))}</em></small>` : '') + (p.shop ? `<small>${esc(shop(p))}</small>` : ''), fits = p => fit(p) ? `<small><em>Enough for a ${fit(p)[0]}</em></small>` : '';
     const tag = p => p.status && p.status !== 'own' ? `<small class="tag ${p.status}">${PRICES.STATUS[p.status]}${p.sold?.net ? ` for ${PRICES.rp(p.sold.net)}` : ''}</small>` : '';
     const text = p => `<strong>${esc(p.name)}</strong>${tag(p)}${p.brief || p.line ? `<small>${esc(p.brief || p.line)}</small>` : ''}${on(p)}${fits(p)}${paidT(p)}`;
     const own = p => p.qty ? `<button type="button" class="own" data-part="${esc(p.id)}" aria-label="${p.qty} ${UNIT[p.kind]}. Open">×${p.qty}</button>` : '', plus = p => `<button type="button" class="plus" data-inc="${esc(p.id)}" aria-label="Add one ${esc(p.name)}">+</button>`;
@@ -122,12 +122,13 @@ const PARTS = (() => {
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fab(false); });
 
+  const shop = p => p.shop ? `Shop price ${p.shop}` : '';
   const said = p => p.alex ? `<small class="says"><b>Alexotos</b> ${esc(p.alex.text)} <a href="${esc(p.alex.url)}" target="_blank" rel="noopener">Read it</a></small>` : '';
   /* ---------- on a build page ---------- */
   function onBoard(b) {
-    const row = p => `<div class="stab">${pic(p)}<div><strong><button type="button" class="link" data-part="${esc(p.id)}">${esc(p.name)}</button></strong>${[p.line, p.about, p.note].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}${said(p)}</div></div>`;
+    const row = p => `<div class="stab">${pic(p)}<div><strong><button type="button" class="link" data-part="${esc(p.id)}">${esc(p.name)}</button></strong>${[p.line, p.about, p.note, shop(p)].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}${said(p)}</div></div>`;
     const here = all().filter(p => p.on.includes(b.id) && p.kind !== 'switches' || p.own && p.on.includes(b.id));
-    const cap = p => `<div class="capset">${p.photo ? `<button type="button" class="open" data-part="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="ph wide"><img src="${esc(p.photo.src)}" alt="${esc(p.name)}" data-p="keycaps" data-t="${esc(tint(p))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></button>` : ''}<strong><button type="button" class="link" data-part="${esc(p.id)}">${esc(p.name)}</button></strong>${p.about ? `<small>${esc(p.about)}</small>` : ''}${p.photo?.by ? `<p class="src">Photo: ${esc(p.photo.by)}${p.photo.note ? `. ${esc(p.photo.note)}` : ''}.</p>` : ''}</div>`;
+    const cap = p => `<div class="capset">${p.photo ? `<button type="button" class="open" data-part="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="ph wide"><img src="${esc(p.photo.src)}" alt="${esc(p.name)}" data-p="keycaps" data-t="${esc(tint(p))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></button>` : ''}<strong><button type="button" class="link" data-part="${esc(p.id)}">${esc(p.name)}</button></strong>${[p.about, shop(p)].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}${p.photo?.by ? `<p class="src">Photo: ${esc(p.photo.by)}${p.photo.note ? `. ${esc(p.photo.note)}` : ''}.</p>` : ''}</div>`;
     const sec = (title, l, f) => l.length ? `<section><h2>${title}</h2>${l.map(f).join('')}</section>` : '';
     return sec('Keycaps', here.filter(p => p.kind === 'keycaps' && !p.own), cap) + sec('Stabs', here.filter(p => p.kind === 'stabs'), row) + sec('Also on this board', here.filter(p => p.own && p.kind !== 'stabs'), row);
   }
@@ -141,7 +142,7 @@ const PARTS = (() => {
     const text = (k, label, v, ph = '', extra = '') => `<div class="field"><label for="pt-${k}">${label}</label><input id="pt-${k}" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off" ${extra}></div>`;
     const credit = p.photo?.by ? `Photo: ${esc(p.photo.by)}${p.photo.note ? `. ${esc(p.photo.note)}` : ''}.` : '';
     $('pr-form').innerHTML = '';
-    form.innerHTML = `${id ? `<div class="pt-top">${pic(p)}<div><h2 id="pt-title">${esc(p.name)}</h2>${[p.line, p.about, credit].filter(Boolean).map((x, i, a) => `<p>${x === credit ? x : esc(x)}</p>`).join('')}</div></div>${said(p)}` : '<h2 id="pt-title">Add a part</h2><p class="hint">Anything you own. Only the name is needed.</p>'}
+    form.innerHTML = `${id ? `<div class="pt-top">${pic(p)}<div><h2 id="pt-title">${esc(p.name)}</h2>${[p.line, p.about, shop(p), credit].filter(Boolean).map((x, i, a) => `<p>${x === credit ? x : esc(x)}</p>`).join('')}</div></div>${said(p)}` : '<h2 id="pt-title">Add a part</h2><p class="hint">Anything you own. Only the name is needed.</p>'}
       ${own ? `<div class="two-f"><div class="field"><label for="pt-kind">Kind</label><select id="pt-kind">${Object.entries(ONE).map(([k, n]) => `<option value="${k}" ${k === p.kind ? 'selected' : ''}>${n}</option>`).join('')}</select></div>${text('maker', 'Maker', p.maker)}</div>${text('name', 'Name', p.name, 'Krytox 205g0')}${text('type', 'Type', p.type, 'Linear, screw-in, lube')}` : p.on.length ? `<p class="hint">On ${p.on.map(x => `<a href="#${x}" data-shut>${esc(board(x).board)}</a>`).join(', ')}</p>` : ''}
       <div class="two-f"><div class="field"><label for="pt-qty" id="pt-qty-l">${QTY[p.kind]}</label><div class="step"><button type="button" data-step="-1" aria-label="One less">−</button><input id="pt-qty" value="${p.qty}" inputmode="numeric" autocomplete="off"><button type="button" data-step="1" aria-label="One more">+</button></div><button type="button" class="link ten" data-step="10" ${p.kind === 'switches' ? '' : 'hidden'}>Add a pack of 10</button></div>
       ${p.free ? '<div class="field"><span>Price</span><p class="hint">Came with the board.</p></div>' : `<div class="field"><label for="pt-amount">Price paid in total</label><div class="money"><select id="pt-cur" aria-label="Currency">${Object.entries(PRICES.SIGN).map(([k, s]) => `<option value="${k}" ${k === (cr?.cur || 'IDR') ? 'selected' : ''}>${s}</option>`).join('')}</select><input id="pt-amount" value="${cr ? (cr.cur === 'IDR' ? Math.round(cr.amount).toLocaleString('id-ID') : cr.amount.toFixed(2)) : ''}" placeholder="850k" autocomplete="off"></div></div>`}</div>

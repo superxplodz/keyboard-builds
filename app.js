@@ -35,7 +35,7 @@ const who = b => [b.maker, b.colorway].filter(Boolean).join(', ');
 // What is on the board, said in one line: "Gateron Ink Red with GMK Dots".
 const inside = b => { const sw = b.switches.map(short).join(', ').replace(/, (?=[^,]*$)/, ' and '), kc = b.keycaps && b.keycaps !== 'Stock' ? capName(b) : ''; return sw || kc ? `<p class="parts">${esc(sw && kc ? `${sw} with ${kc}` : sw || kc)}</p>` : ''; };
 const label = b => { const s = status(b.id); return s === 'own' ? '' : `<span class="tag ${s}">${PRICES.STATUS[s]}</span>`; };
-const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, `${b.board}, ${b.colorway}`, b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${label(b)}${esc(who(b))}</p>${inside(b)}${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
+const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${label(b)}${esc(who(b))}</p>${inside(b)}${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
 
 function list() {
   if (!chips().some(f => f[0] === st.f)) st.f = 'All';
@@ -101,10 +101,10 @@ const filesOf = b => {
 function showBuild(b) {
   const row = have(status(b.id)) ? mine() : BUILDS.filter(x => !have(status(x.id))), at = row.indexOf(b), prev = row[(at + row.length - 1) % row.length], next = row[(at + 1) % row.length], gone = PRICES.sold(b.id), zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
   $('v-build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
-  <div class="show"><div>${photo(b.photo, `${b.board}, ${b.colorway}`, b, true)}${credit(b.photo)}</div>
+  <div class="show"><div>${photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b, true)}${credit(b.photo)}</div>
   <div><h1 tabindex="-1">${esc(b.board)}</h1><p class="sub">${esc(who(b))}</p>${label(b) ? `<p class="state">${label(b)}${status(b.id) === 'sold' ? esc(PRICES.saleLine(PRICES.has(b.id) ? PRICES.spent(b.id) : null, gone || {})) : ''}</p>` : ''}${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}.</p>` : ''}${says(b.alex)}</div></div>
   <div class="sheet"><div><section><h2>Switches</h2>${b.switches.length ? '' : '<p class="tip">Not noted yet.</p>'}<ul class="sw">${b.switches.map(s => {
-    const w = SWITCHES[s.sw] || {}, spare = PARTS.spare('sw:' + s.sw), bits = [feel(w), [s.where && `On the ${s.where}`, spare > 0 && `${spare}\u00a0spare`].filter(Boolean).join(', ')].filter(Boolean);
+    const w = SWITCHES[s.sw] || {}, spare = PARTS.spare('sw:' + s.sw), bits = [feel(w), [s.where && `On the ${s.where}`, spare > 0 && `${spare}\u00a0spare`].filter(Boolean).join(', '), w.shop && `Shop price ${w.shop}`].filter(Boolean);
     const p = PARTS.get('sw:' + s.sw), ph = p?.photo;
     return `<li><b>${s.n || ''}</b><button type="button" class="shot" data-part="${esc('sw:' + s.sw)}" aria-label="${esc(s.name)}">${p ? PARTS.pic(p) : ''}</button><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${[...bits, ph?.by && `Photo: ${ph.by}`].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul>
     <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}</section>
