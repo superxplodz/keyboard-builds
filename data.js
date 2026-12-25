@@ -144,7 +144,7 @@ const BUILDS = [
   },
   {
     id: "hhkb-pro-2",
-    got: "By March 2020",
+    got: "2015",
     board: "HHKB Pro 2",
     maker: "PFU",
     colorway: "White",
@@ -165,7 +165,7 @@ const BUILDS = [
     mode: "Wired",
     qmk: "No",
     kit: {price: "US$241", size: "294 × 110 × 40 mm", weight: 530, wnote: "complete", year: "2006"},
-    notes: "The case has yellowed"
+    notes: "The case has yellowed. Found in a junk shop in Japan"
   },
   {
     id: "gem80",
