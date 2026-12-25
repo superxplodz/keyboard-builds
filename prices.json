@@ -22,8 +22,14 @@
       "lines": []
     },
     "arisutea-alice": {
-      "at": 2,
-      "lines": []
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Kit",
+          "cur": "IDR",
+          "amount": 453730
+        }
+      ]
     },
     "kbd67-lite-r4": {
       "at": 2,
@@ -49,6 +55,99 @@
           "amount": 25000
         }
       ]
+    },
+    "nv70": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Group buy, three payments",
+          "cur": "IDR",
+          "amount": 2750000
+        }
+      ]
+    },
+    "neo-ergo": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Board and wrist rest",
+          "cur": "IDR",
+          "amount": 2600000
+        },
+        {
+          "what": "Shipping",
+          "cur": "IDR",
+          "amount": 38000
+        }
+      ]
+    },
+    "dolice": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Barebones",
+          "cur": "IDR",
+          "amount": 4500000
+        }
+      ]
+    },
+    "agar": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 1422150
+        }
+      ]
+    },
+    "hiexa-v76": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Kit, second hand",
+          "cur": "IDR",
+          "amount": 450000
+        },
+        {
+          "what": "Shipping",
+          "cur": "IDR",
+          "amount": 33000
+        }
+      ]
+    },
+    "gem80": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 625000
+        }
+      ],
+      "status": "sold",
+      "sold": {
+        "net": 901446
+      }
+    },
+    "bbok60": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 650000
+        },
+        {
+          "what": "Shipping",
+          "cur": "IDR",
+          "amount": 14000
+        }
+      ],
+      "status": "sold",
+      "sold": {
+        "net": 982070
+      }
     }
   },
   "parts": {
@@ -81,10 +180,10 @@
       }
     },
     "c:hanami-hiragana": {
-      "at": 1798203850016,
+      "at": 1798207701709,
       "kind": "keycaps",
       "name": "GMK Hanami Dango Hiragana",
-      "type": "Add-on kit",
+      "type": "Japanese letters kit",
       "on": [
         "bakeneko65"
       ],
@@ -93,21 +192,11 @@
         "amount": 18.75
       },
       "photo": "https://keebs.xtrem21.biz.id/photos/hiragana.jpg",
-      "note": "Some caps left over in the tray"
+      "note": "On the letters. A few caps are left in the tray"
     },
     "c:desko": {
-      "at": 1798204360586,
-      "kind": "keycaps",
-      "name": "GMK Modern Japanese Desko",
-      "type": "Base kit",
-      "qty": 1,
-      "note": "Not on a board",
-      "photo": "https://keebs.xtrem21.biz.id/photos/desko.jpg",
-      "on": [],
-      "price": {
-        "cur": "EUR",
-        "amount": 89.1
-      }
+      "at": 1798207701709,
+      "gone": true
     },
     "c:mochoco": {
       "at": 1798204360586,
@@ -209,6 +298,122 @@
       "price": {
         "cur": "IDR",
         "amount": 203050
+      }
+    },
+    "sw:Naevy": {
+      "at": 1798207351524,
+      "price": {
+        "cur": "IDR",
+        "amount": 100000
+      },
+      "note": "Bought a pack of 90"
+    },
+    "kc:GMK Analog Dreams": {
+      "at": 1798207351524,
+      "price": {
+        "cur": "IDR",
+        "amount": 1000000
+      },
+      "note": "The price includes the Gateron X switches"
+    },
+    "kc:GMK Laser": {
+      "at": 1798207351524,
+      "price": {
+        "cur": "IDR",
+        "amount": 800000
+      },
+      "note": "Slight shine"
+    },
+    "kc:Lelelab Hokkaido": {
+      "at": 1798207351524,
+      "price": {
+        "cur": "IDR",
+        "amount": 410000
+      },
+      "note": "Tray only, slight shine"
+    },
+    "sw:Black Lotus": {
+      "at": 1798207351524,
+      "price": {
+        "cur": "IDR",
+        "amount": 96500
+      }
+    },
+    "sw:Wild": {
+      "at": 1798207351524,
+      "price": {
+        "cur": "EUR",
+        "amount": 3.25
+      }
+    },
+    "c:taegeukgi": {
+      "at": 1798207351524,
+      "kind": "keycaps",
+      "name": "GMK Taegeukgi Ri and Gon kits",
+      "type": "Add-on kits",
+      "qty": 0,
+      "on": [],
+      "price": {
+        "cur": "EUR",
+        "amount": 30
+      },
+      "status": "sold",
+      "sold": {
+        "net": 750000,
+        "on": "2026-08-29"
+      }
+    },
+    "c:205g2": {
+      "at": 1798207351524,
+      "kind": "extras",
+      "name": "Krytox GPL 205g2",
+      "type": "Lube, 2.5 ml",
+      "qty": 1,
+      "on": [],
+      "price": {
+        "cur": "GBP",
+        "amount": 4.95
+      }
+    },
+    "c:nook-stand": {
+      "at": 1798207351524,
+      "kind": "extras",
+      "name": "NOOK display stand",
+      "maker": "Press Play",
+      "type": "Two levels, white",
+      "qty": 1,
+      "on": [],
+      "price": {
+        "cur": "IDR",
+        "amount": 116570
+      }
+    },
+    "c:metapulse": {
+      "at": 1798207351524,
+      "kind": "extras",
+      "name": "MetaPulse EC parts",
+      "maker": "Metakeebs",
+      "type": "MX sliders, 75 g domes, springs",
+      "qty": 1,
+      "on": [],
+      "note": "Pre-ordered October 2026 for the HHKB Pro 2",
+      "price": {
+        "cur": "USD",
+        "amount": 67.5
+      }
+    },
+    "kc:GMK Modern Japanese Desko": {
+      "at": 1798207701709,
+      "price": {
+        "cur": "EUR",
+        "amount": 99.09
+      }
+    },
+    "sw:Speed Rose Pink": {
+      "at": 1798207883509,
+      "price": {
+        "cur": "IDR",
+        "amount": 9000
       }
     }
   }

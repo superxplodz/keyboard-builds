@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261225h">
+<link rel="stylesheet" href="style.css?v=20261225j">
 </head>
 <body>
 <header class="top">
@@ -43,7 +43,7 @@
     <div class="kinds" id="pt-kinds" role="group" aria-label="Kind of part"></div>
     <div class="stick"><input class="find" id="pt-q" type="search" placeholder="Search parts or boards" aria-label="Search parts" autocomplete="off">
       <button type="button" class="btn fbtn" id="pf-btn" aria-expanded="false" aria-controls="pf-panel">Filter</button></div>
-    <div class="trio" id="pf-panel" hidden><select id="pf-show" aria-label="Show"><option value="">Show all</option><option value="board">On a board</option><option value="spare">Spares</option><option value="mine">Added by you</option><option value="noprice">No price yet</option></select>
+    <div class="trio" id="pf-panel" hidden><select id="pf-show" aria-label="Show"><option value="">Show all</option><option value="board">On a board</option><option value="spare">Spares</option><option value="mine">Added by you</option><option value="noprice">No price yet</option><option value="sale">For sale</option><option value="want">Wanted</option><option value="sold">Sold</option></select>
       <select id="pf-type" aria-label="Type"></select>
       <select id="pf-sort" aria-label="Sort parts"><option value="name">Name</option><option value="spare">Most spare</option><option value="price">Highest price</option><option value="light">Lightest first</option><option value="heavy">Heaviest first</option></select><div class="seg" id="pf-view" role="group" aria-label="View"><button type="button" data-v="list" aria-label="List"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-v="grid" aria-label="Grid"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button></div></div>
     <p class="count" id="pt-count" aria-live="polite"></p>
@@ -59,7 +59,8 @@
     <h1>Prices</h1><p class="lead" id="pr-lead"></p>
     <div class="split" id="pr-split"></div>
     <h2 class="sec first">By board</h2>
-    <ul id="pr-list"></ul>
+    <ul id="pr-list" class="pr-rows"></ul>
+    <div id="pr-sold" hidden><h2 class="sec">Sold</h2><p class="lead small" id="pr-sold-lead"></p><ul id="pr-sold-list" class="pr-rows"></ul></div>
     <details class="fold"><summary>Save to all your devices</summary>
     <p class="lead small" id="gh-lead"></p>
     <form id="gh-form" class="gh"><label for="gh-token">GitHub token</label><div><input id="gh-token" type="password" autocomplete="off" spellcheck="false"><button class="btn">Connect</button></div>
@@ -78,10 +79,10 @@
 </main>
 <footer class="wrap"><details><summary>Photos and sources</summary><p>Photos belong to the shops and makers named under each one. They load straight from their sites. Kit specs come from shop and maker pages. Shop prices are list prices, not what was paid.</p><ul id="credits"></ul></details></footer>
 <noscript><p class="wrap">Turn on JavaScript to see the builds.</p></noscript>
-<script src="data.js?v=20261225h"></script>
-<script src="boards.js?v=20261225h"></script>
-<script src="prices.js?v=20261225h"></script>
-<script src="parts.js?v=20261225h"></script>
-<script src="app.js?v=20261225h"></script>
+<script src="data.js?v=20261225j"></script>
+<script src="boards.js?v=20261225j"></script>
+<script src="prices.js?v=20261225j"></script>
+<script src="parts.js?v=20261225j"></script>
+<script src="app.js?v=20261225j"></script>
 </body>
 </html>

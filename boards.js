@@ -28,6 +28,8 @@ const LAYOUTS = (() => {
   return {
     tkl: { keys: rows(tkl([...mods, ones(4).map(() => 1.25)])) },
     tkl7: { keys: rows(tkl([1.5, 1, 1.5, 7, 1.5, 1, 1.5])) },
+    // A TKL without the F row.
+    70: { keys: rows([[0, ...top, -.35, ones(3)], [1, ...q, -.35, ones(3)], [2, ...a], [3, 2.25, ones(10), 2.75, -1.35, 1], [4, 1.5, 1, 1.5, 7, 1.5, 1, 1.5, -.35, ones(3)]]) },
     75: { keys: rows([[0, 1, -.5, ones(4), -.5, ones(4), -.5, ones(4), -.5, 1], [1.25, ...top, 1], [2.25, ...q, 1], [3.25, ...a, 1],
       [4.25, 2.25, ones(10), 1.75, 1], [5.25, 1.5, 1, 1.5, 7, 1.5, -.5, ones(3)]]) },
     akko75: { keys: [...rows([[0, 1, -.25, ones(4), -.25, ones(4), -.25, ones(4), -.25, 1], [1.25, ...top, -.25, 1], [2.25, ...q, -.25, 1], [3.25, ...a, -.25, 1],
@@ -46,6 +48,19 @@ const LAYOUTS = (() => {
       ...turn([-4, -4.5, -4.25, -3.75, -4.3].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [2.75, 1.5]]], x)), 11.62, .09, -12),
       ...rows([[0, -11.87, 1, 1, 2], [1, -11.6, ones(3), 1.5], [2, -12.1, 1, 1, 2.25], [3, -12.5, 1, 1.75, -.2, 1], [4.1, -14.45, ones(3)]]),
       ...rows([[-.27, -16, 1], [.73, -16.25, 1], [1.73, -16.45, 1]])] },
+    // Both measured from the makers' renders.
+    neoergo: { hull: true, keys: [
+      ...rows([[0, -2, ones(3)], [1, -1.9, 1.5, 1], [2, -1.8, 1.75, 1], [3, -1.67, 2.25, 1], [4, -1.4, 1.5, 1]], -2),
+      ...turn([0, -.4, -.05, .46, .66].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [1.5, 2.25]]], x)), 3.08, .05, 10),
+      ...turn([0, -.53, -.42, -.95, -.95].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [2.75, 1]]], x)), 7.76, .71, -10),
+      ...rows([[0, -1, ones(4)], [1, -.6, ones(3), 1.5], [2, -.75, 1, 1, 2.25], [3, -.55, ones(3), 1.75], [4, -1.58, ones(3)]], 11),
+      ...rows([[0, -.52, 1], [1, -.4, 1], [2, -.3, 1], [3, -.15, 1]], -2)] },
+    dolice: { hull: true, keys: [
+      ...rows([[0, -2, ones(3)], [1, -1.72, 1.5, 1], [2, -1.53, 1.75, 1], [3, -1.33, 2.25, 1], [4, -1.31, 1.5]], -2),
+      ...turn([0, -.47, -.23, .37, 0].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [1.5, 2, 1]]], x)), 3.1, .05, 12),
+      ...turn([0, -.53, -.29, -.82, -.81].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [2.75, 1.5]]], x)), 7.36, .69, -12),
+      ...rows([[0, -.43, ones(4)], [1, -.1, ones(3), 1.5], [2, -.6, 1, 1, 2.25], [3, -.3, 1, 1, 1.75, 1], [4, -3.3, 1.5]], 11),
+      ...rows([[-.1, -.72, 1], [.9, -.5, 1], [1.9, -.3, 1]], -2)] },
     corne: { wrap: true, keys: [...corneHalf(), ...flip(corneHalf(), 16)] }
   };
 })();
@@ -57,6 +72,7 @@ const CODES = (() => {
   return {
     tkl: w(`${F} F13 PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ContextMenu ControlRight ${arr}`),
     tkl7: w(`${F} F13 PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ControlRight ${arr}`),
+    70: w(`${num} Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ControlRight ${arr}`),
     75: w(`${F} PrintScreen Backquote ${n} Backspace Home ${q} Backslash Delete ${a} PageUp ${z} ArrowUp ${m} AltRight ${arr}`),
     akko75: w(`${F} Delete Backquote ${n} Backspace Home ${q} Backslash PageUp ${a} PageDown ${z} ArrowUp End ${m} AltRight - ControlRight ${arr} -`),
     65: w(`${num} Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ${arr}`),
@@ -65,6 +81,8 @@ const CODES = (() => {
     hhkb: w(`Escape ${n} Backslash Backquote ${q} Backspace ControlLeft ${a.slice(9)} ${z} - AltLeft MetaLeft Space MetaRight AltRight`),
     katana: w(`Escape 1 2 3 4 5 6 Home 7 8 9 0 Minus Equal ScrollLock Tab Q W E R T BracketLeft BracketRight Y U I O P Backslash ControlLeft A S D F G MetaLeft ControlRight H J K L Semicolon - ShiftLeft Z X C V B - Space - N M Comma Period ArrowUp Slash Delete AltRight MetaRight AltLeft Enter PrintScreen Backspace - - ArrowLeft ArrowDown ArrowRight`),
     alice: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space MetaLeft 7 8 9 0 Y U I O H J K L N M Comma Period Space AltRight Minus Equal Backspace P BracketLeft BracketRight Backslash Semicolon Quote Enter Slash ShiftRight ArrowUp ArrowLeft ArrowDown ArrowRight Delete PageUp PageDown`),
+    neoergo: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft MetaLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space 7 8 9 0 Y U I O H J K L B N M Comma Space AltRight Minus Equal Backquote Backspace P BracketLeft BracketRight Backslash Semicolon Quote Enter Period Slash ArrowUp ShiftRight ArrowLeft ArrowDown ArrowRight Delete PageUp PageDown -`),
+    dolice: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space MetaLeft 7 8 9 0 Y U I O H J K L B N M Comma Space AltRight Minus Equal Backslash Backquote P BracketLeft BracketRight Backspace Semicolon Quote Enter Period Slash ShiftRight MetaRight ControlRight Delete PageUp PageDown`),
     corne: w(`Tab CapsLock ShiftLeft Q A Z W S X E D C R F V T G B MetaLeft - Space Backspace Quote Escape P Semicolon Slash O L Period I K Comma U J M Y H N AltRight - Enter`)
   };
 })();
@@ -100,7 +118,7 @@ function drawBoard(b, W, H, zones, caps, letters) {
   // paint: a colour, then the keys that have it. @5 is the sixth key, for keys that do nothing.
   for (const [c, ks] of Object.entries(!zones && b.paint || {})) for (const k of ks.split(' ')) paint[/^[A-Z]$/.test(k) ? 'Key' + k : /^\d$/.test(k) ? 'Digit' + k : k] = c;
   const keys = L.keys.map((k, i) => {
-    const kh = k.h || 1, mod = k.w !== 1 && k.w < 6, z = zones && k.z;
+    const kh = k.h || 1, mod = k.w !== 1 && k.w < 6, z = zones && b.switches.some(s => s.zone === k.z) && k.z;
     const accent = k === L.keys[0] || (k.w === 2.25 && k.x > 10);
     const c = paint[codes[i]] || paint['@' + i] || (!z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '');
     const code = letters && codes[i] || '', ch = letters === 'print' && code ? letterOf(code) : '';

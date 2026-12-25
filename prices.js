@@ -1,5 +1,6 @@
 /* Prices: what was spent on each board, typed in on the site.
-   items: one per board, { at, lines: [{ what, cur, amount }], worth }. worth is in rupiah.
+   items: one per board, { at, lines: [{ what, cur, amount }], worth, status, sold }. worth is in rupiah.
+   status: sale, sold or want. Left out means owned. sold: { net, on }, net in rupiah after fees, on as 2026-08-29. Parts use the same two.
    parts: changes to a part, or a part added on the site, { at, price: { cur, amount }, qty, note, ... }.
    A part on two boards has its price split between them.
    Edits are kept in this browser. With a GitHub token they are also written to prices.json. */
@@ -8,7 +9,7 @@ const PRICES = (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const SIGN = { IDR: 'Rp', EUR: '€', GBP: '£', USD: '$' };
-  const OTHER = 'other';
+  const OTHER = 'other', STATUS = { own: 'Have it', sale: 'For sale', sold: 'Sold', want: 'Wanted' };
   const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   let items = load('kb-prices') || {}, parts = load('kb-parts') || {}, rates = load('kb-rates') || { EUR: 19709.66, GBP: 23542.92, USD: 18428.85 }, token = load('kb-gh'), redraw = () => {};
@@ -20,15 +21,39 @@ const PRICES = (() => {
   const cost = p => p.price ? inRp(p.price) : 0;
   const paidOn = id => PARTS.all().filter(p => p.price && p.on.includes(id));
   const spent = id => kit(id) + paidOn(id).reduce((t, p) => t + cost(p) / p.on.length, 0);
+  const status = id => items[id]?.status || 'own', sold = id => items[id]?.sold;
+  const have = o => !['sold', 'want'].includes(o); // still here, for sale or not
+  // Boards that are still here. Sold and wanted ones stay out of every count and total.
+  const mine = () => BUILDS.filter(b => have(status(b.id)));
   const has = id => lines(id).length > 0 || paidOn(id).length > 0;
-  const boards = () => [...BUILDS.map(b => b.id), OTHER];
+  const boards = () => [...mine().map(b => b.id), OTHER];
   // Rounded per group, so the total always matches the lines under it.
-  const byKind = k => Math.round(PARTS.all().filter(p => p.kind === k).reduce((t, p) => t + cost(p), 0)), kits = () => Math.round(boards().reduce((t, k) => t + kit(k), 0));
+  const byKind = k => Math.round(PARTS.all().filter(p => p.kind === k && p.here).reduce((t, p) => t + cost(p), 0)), kits = () => Math.round(boards().reduce((t, k) => t + kit(k), 0));
   const all = () => kits() + Object.keys(PARTS.KINDS).reduce((t, k) => t + byKind(k), 0);
   const any = () => all() > 0;
   const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
   const short = n => n >= 1e6 ? `Rp${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })}jt` : `Rp${Math.round(n / 1e3)}rb`;
   const money = l => l.cur === 'IDR' ? rp(l.amount) : SIGN[l.cur] + l.amount.toFixed(2);
+
+  /* ---------- status and sale, the same fields for boards and parts ---------- */
+  const saleFields = (st = 'own', s) => `<div class="sale"><div class="field"><label for="st-status">Status</label><select id="st-status">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="two-f" id="st-sold" ${st === 'sold' ? '' : 'hidden'}><div class="field"><label for="st-net">You received, in rupiah</label><input id="st-net" value="${s?.net ? Math.round(s.net).toLocaleString('id-ID') : ''}" placeholder="900k" autocomplete="off"></div><div class="field"><label for="st-on">Date sold (optional)</label><input id="st-on" type="date" value="${esc(s?.on)}"></div></div></div>`;
+  document.addEventListener('change', e => { if (e.target.id === 'st-status') $('st-sold').hidden = e.target.value !== 'sold'; });
+  // Returns { status, sold }, or null when the amount is not a price.
+  function readSale() {
+    const st = $('st-status').value, out = st === 'own' ? {} : { status: st }; if (st !== 'sold') return out;
+    const v = $('st-net').value.trim(), net = v ? parse(v, 'IDR') : 0; if (net == null) return null;
+    if (net || $('st-on').value) out.sold = { ...(net ? { net } : {}), ...($('st-on').value ? { on: $('st-on').value } : {}) };
+    return out;
+  }
+  const gain = n => `${n < 0 ? '−' : '+'}${rp(Math.abs(n))}`;
+  const day = s => s ? new Date(s + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  // Everything that was sold, newest first. cost is null when it was never noted.
+  const soldList = () => [
+    ...BUILDS.filter(b => status(b.id) === 'sold').map(b => ({ name: b.board, attr: `data-price="${b.id}"`, cost: has(b.id) ? spent(b.id) : null, ...sold(b.id) })),
+    ...PARTS.all().filter(p => p.status === 'sold').map(p => ({ name: p.name, attr: `data-part="${esc(p.id)}"`, cost: p.price ? cost(p) : null, ...p.sold }))
+  ].sort((a, b) => (b.on || '').localeCompare(a.on || ''));
+  const saleLine = (c, s) => [c != null && `Bought ${rp(c)}`, s.net ? `${c != null ? 'sold' : 'Sold for'} ${rp(s.net)}` : c == null && 'Sold', day(s.on)].filter(Boolean).join(', ');
 
   // Reads 300k, 300rb, 1,2jt, 1.250.000, 99,50 and 131.24. Returns null when it is not a price.
   function parse(v, cur) {
@@ -43,21 +68,25 @@ const PRICES = (() => {
   /* ---------- on a build page ---------- */
   function sheet(id) {
     const b = BUILDS.find(x => x.id === id), row = (k, v, c = '') => `<div class="${c}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
-    const mine = PARTS.all().filter(p => p.on.includes(id) && !p.free), w = worth(id);
+    const own = PARTS.all().filter(p => p.on.includes(id) && !p.free), w = worth(id);
     const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.on.length > 1 ? `${rp(cost(p) / p.on.length)}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
-    return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${mine.map(part).join('')}${has(id) ? row('Total', rp(spent(id)), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}</dl>
+    return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${own.map(part).join('')}${has(id) ? row('Total', rp(spent(id)), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}${sold(id)?.net ? row('Sold for', rp(sold(id).net)) + (has(id) ? row(sold(id).net < spent(id) ? 'Loss' : 'Profit', gain(sold(id).net - spent(id)), 'total') : '') : ''}</dl>
     ${has(id) ? '<p class="tip">Total uses today\'s exchange rate.</p>' : b?.kit?.price ? `<p class="tip">Shops listed the kit at ${esc(b.kit.price)}.</p>` : ''}
-    <button type="button" class="btn" data-price="${id}">${lines(id).length || w ? 'Edit board price' : 'Add board price'}</button>`;
+    <button type="button" class="btn" data-price="${id}">Edit price and status</button>`;
   }
 
   /* ---------- the Prices tab ---------- */
   function page() {
-    const n = BUILDS.filter(b => has(b.id)).length, w = boards().reduce((t, k) => t + worth(k), 0);
-    $('pr-lead').textContent = any() ? `${rp(all())} spent. ${n} of ${BUILDS.length} boards have a price.${w ? ` ${rp(w)} worth now.` : ''}` : 'Tap a board to add what you paid.';
+    const live = mine(), n = live.filter(b => has(b.id)).length, w = boards().reduce((t, k) => t + worth(k), 0);
+    $('pr-lead').textContent = any() ? `${rp(all())} spent on what is still here. ${n} of ${live.length} boards have a price.${w ? ` ${rp(w)} worth now.` : ''}` : 'Tap a board to add what you paid.';
     const by = [['Boards', kits(), '#prices'], ...Object.entries(PARTS.KINDS).map(([k, name]) => [name, byKind(k), '#' + k])], top = Math.max(1, ...by.map(x => x[1]));
     $('pr-split').innerHTML = by.map(([k, v, to]) => `<${to === '#prices' ? 'div' : `a href="${to}"`} style="--p:${v / top * 100}%"><span>${k}</span><b>${v ? rp(v) : 'None yet'}</b></${to === '#prices' ? 'div' : 'a'}>`).join('');
     const what = id => [...lines(id).map(l => l.what), ...paidOn(id).map(p => p.name)].join(', ');
-    $('pr-list').innerHTML = [...BUILDS.map(b => [b.id, b.board]), ...(has(OTHER) || worth(OTHER) ? [[OTHER, 'Everything else']] : [])].map(([id, name]) => `<li><button type="button" data-price="${id}"><strong>${esc(name)}</strong>${has(id) ? `<b>${rp(spent(id))}</b>` : `<span class="add">Add</span>`}<small>${esc(what(id) || 'No price yet')}</small><small>${worth(id) ? `Worth ${short(worth(id))}` : ''}</small></button></li>`).join('');
+    $('pr-list').innerHTML = [...live.map(b => [b.id, b.board]), ...(has(OTHER) || worth(OTHER) ? [[OTHER, 'Everything else']] : [])].map(([id, name]) => `<li><button type="button" data-price="${id}"><strong>${esc(name)}</strong>${has(id) ? `<b>${rp(spent(id))}</b>` : `<span class="add">Add</span>`}<small>${esc(what(id) || 'No price yet')}</small><small>${worth(id) ? `Worth ${short(worth(id))}` : ''}</small></button></li>`).join('');
+    const gone = soldList(), known = gone.filter(s => s.cost != null && s.net), up = known.reduce((t, s) => t + s.net - s.cost, 0);
+    $('pr-sold').hidden = !gone.length;
+    $('pr-sold-lead').textContent = `${rp(gone.reduce((t, s) => t + (s.net || 0), 0))} received.${known.length ? ` ${rp(Math.abs(up))} ${up < 0 ? 'less' : 'more'} than ${known.length === gone.length ? 'they' : 'the ones with a price'} cost.` : ''}`;
+    $('pr-sold-list').innerHTML = gone.map(s => `<li><button type="button" ${s.attr}><strong>${esc(s.name)}</strong>${s.net ? s.cost != null ? `<b class="${s.net < s.cost ? 'loss' : 'gain'}">${gain(s.net - s.cost)}</b>` : `<b>${rp(s.net)}</b>` : '<span class="add">Add</span>'}<small>${esc(saleLine(s.cost, s))}</small><small></small></button></li>`).join('');
     $('gh-form').hidden = !!token; $('gh-on').hidden = !token;
     $('gh-lead').textContent = token ? 'GitHub is connected. Each change saves to the site.' : 'New prices and parts stay in this browser until you connect GitHub. After that, anyone who opens the site can see them.';
   }
@@ -77,11 +106,12 @@ const PRICES = (() => {
   function open(id) {
     const b = BUILDS.find(x => x.id === id); editing = id;
     const start = lines(id).length ? lines(id) : (b ? ['Kit', 'Shipping'] : ['']).map(what => ({ what, cur: 'IDR', amount: '' }));
+    $('pt-form').innerHTML = ''; // both dialogs share the status fields
     $('pr-form').innerHTML = `<h2 id="pr-title">${esc(b ? b.board : 'Everything else')}</h2><p class="hint">${b ? 'Only the board itself. Switches, keycaps and stabs have their own price in Parts. ' : ''}You can type 850k or 1,2jt.</p><div id="rows">${start.map(rowHtml).join('')}</div>
       <button type="button" class="btn" id="more">Add a line</button>
       <div class="worth"><label for="worth">Worth now, in rupiah (optional)</label><input id="worth" value="${worth(id) ? Math.round(worth(id)).toLocaleString('id-ID') : ''}" autocomplete="off"></div>
-      <p class="sum" id="sum"></p><p class="err" id="err" role="alert" hidden></p>
-      <div class="acts"><button type="button" class="btn quiet" id="cancel">Cancel</button><button class="btn go">Save prices</button></div>`;
+      ${b ? saleFields(status(id), sold(id)) : ''}<p class="sum" id="sum"></p><p class="err" id="err" role="alert" hidden></p>
+      <div class="acts"><button type="button" class="btn quiet" id="cancel">Cancel</button><button class="btn go">Save</button></div>`;
     total(); $('pr-dialog').showModal();
   }
   const read = () => [...$('rows').children].map(r => { const [w, c, a] = ['what', 'cur', 'amount'].map(n => r.querySelector(`[name=${n}]`)); return { el: a, raw: a.value.trim(), what: w.value.trim() || 'Other', cur: c.value, amount: parse(a.value, c.value) }; });
@@ -97,12 +127,13 @@ const PRICES = (() => {
     e.preventDefault();
     const got = read(), bad = got.filter(l => l.raw && l.amount == null).map(l => l.el), w = $('worth'), wv = w.value.trim() ? parse(w.value, 'IDR') : 0;
     if (wv == null) bad.push(w);
+    const sale = $('st-status') ? readSale() : {}; if (!sale) bad.push($('st-net'));
     if (bad.length) { bad.forEach(x => x.classList.add('bad')); $('err').textContent = 'Use a number, like 850k or 1.200.000.'; $('err').hidden = false; bad[0].focus(); return; }
     const id = editing, was = items[id];
-    items[id] = { at: Date.now(), lines: got.filter(l => l.amount != null).map(({ what, cur, amount }) => ({ what, cur, amount })), ...(wv ? { worth: wv } : {}) };
+    items[id] = { at: Date.now(), lines: got.filter(l => l.amount != null).map(({ what, cur, amount }) => ({ what, cur, amount })), ...(wv ? { worth: wv } : {}), ...sale };
     if (!keep('kb-prices', items)) { $('err').textContent = 'This browser blocked saving. Turn off private browsing and try again.'; $('err').hidden = false; return; }
     dlg.close(); draw(); later();
-    toast('Prices saved', () => { items[id] = { ...(was || { lines: [] }), at: Date.now() }; keep('kb-prices', items); draw(); later(); });
+    toast('Saved', () => { items[id] = { ...(was || { lines: [] }), at: Date.now() }; keep('kb-prices', items); draw(); later(); });
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   function savePart(id, v) {
@@ -154,5 +185,5 @@ const PRICES = (() => {
       if (q.IDR && q.USD && q.GBP) { rates = { got: new Date().toDateString(), EUR: q.IDR, GBP: q.IDR / q.GBP, USD: q.IDR / q.USD }; keep('kb-rates', rates); if (any()) draw(); }
     } catch (e) {}
   }
-  return { start, sheet, spent, has, any, all, rp, short, parse, money, cost, SIGN, parts: () => parts, savePart, toast };
+  return { start, sheet, spent, has, any, all, rp, short, parse, money, cost, SIGN, STATUS, status, sold, have, mine, gain, saleLine, saleFields, readSale, parts: () => parts, savePart, toast };
 })();
