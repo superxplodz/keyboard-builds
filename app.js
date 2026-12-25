@@ -14,6 +14,7 @@ const mm = n => Number.isInteger(n) ? n + '.0' : n;
 
 /* ---------- pictures ---------- */
 const mat = (b, h = 8, zones) => `<span class="mat" style="--w:20"><span class="g"></span>${drawBoard(b, 20, h, zones, caps(b).caps)}</span>`;
+const says = x => x ? `<p class="says"><b>Alexotos</b> ${esc(x.text)} <a href="${esc(x.url)}" target="_blank" rel="noopener">Read it</a></p>` : '';
 // A photo that fails to load is swapped for the drawing of the same board.
 const photo = (p, alt, b, eager) => p ? `<span class="ph"><img src="${esc(p.src)}" alt="${esc(alt)}" data-b="${b ? b.id : ''}" ${eager ? '' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" style="${p.pos ? `object-position:${p.pos};` : ''}${p.zoom ? `scale:${p.zoom};transform-origin:${p.pos}` : ''}"></span>` : drawn(b);
 const drawn = b => `<span class="ph draw">${mat(b, 15)}</span>`;
@@ -24,15 +25,12 @@ const credit = p => p ? `<p class="src">Photo: ${esc(p.by)}${p.note ? `. ${esc(p
 const WIDTH = { TKL: 6, '75%': 5, '65%': 4, Alice: 4.5, '60%': 3, Split: 2 };
 const FILTERS = [
   ['All', () => true], ...['TKL', '75%', '65%', '60%', 'Alice', 'Split'].map(s => [s, b => b.size === s]),
-  ['Wireless', b => !wired(b)], ['Hall effect', isHE], ['Aluminium', b => /^Aluminium/.test(b.material)], ['Clear case', b => b.case[1] < 1]
+  ['Wireless', b => !wired(b)], ['Hall effect', isHE]
 ].filter(f => BUILDS.some(f[1]));
-const st = { f: 'All', facet: null, look: 'photo', back: 0 };
-try { st.look = localStorage.getItem('kb-look') || 'photo'; } catch (e) {}
+const st = { f: 'All', facet: null, back: 0 };
 const words = b => [b.board, b.maker, b.colorway, b.size, b.material, b.plate, b.mount, b.pcb, b.mode, b.stabs, capName(b), b.mods, b.notes, ...b.switches.flatMap(s => [s.name, SWITCHES[s.sw]?.type, SWITCHES[s.sw]?.silent && 'silent'])].join(' ').toLowerCase();
 const short = s => s.name.replace(/^Stock (?!EC)|^Krytox 205g0 lubed /, '');
-const card = b => `<a class="card" href="#${b.id}">${st.look === 'photo' ? photo(b.photo, `${b.board}, ${b.colorway}`, b) : `<span class="ph draw" style="aspect-ratio:20/9">${mat(b, 9)}</span>`}
-  <span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span>
-  <p>${esc(b.maker)}, ${esc(b.colorway)}</p><p>${esc(b.switches.map(short).join(', '))}</p>${PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
+const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, `${b.board}, ${b.colorway}`, b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${esc(b.maker)}, ${esc(b.colorway)}</p>${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
 
 function list() {
   const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), test = FILTERS.find(f => f[0] === st.f)[1];
@@ -40,25 +38,47 @@ function list() {
   const by = { no: (a, b) => a.no - b.no, name: (a, b) => a.board.localeCompare(b.board), big: (a, b) => WIDTH[b.size] - WIDTH[a.size], small: (a, b) => WIDTH[a.size] - WIDTH[b.size], heavy: (a, b) => (b.kit.weight || 0) - (a.kit.weight || 0), cost: (a, b) => PRICES.spent(b.id) - PRICES.spent(a.id) };
   $('list').innerHTML = hit.sort(by[$('sort').value]).map(card).join('');
   $('chips').innerHTML = (st.facet ? `<button type="button" data-x aria-pressed="true">${esc(st.facet.v)} ×</button>` : '') + FILTERS.map(([n, t]) => `<button type="button" data-f="${n}" aria-pressed="${n === st.f && !st.facet}">${n}<span>${BUILDS.filter(t).length}</span></button>`).join('');
-  $('count').textContent = hit.length === N ? `All ${N} boards` : `${hit.length} of ${N} boards`;
-  if ($('sort').value === 'heavy') $('count').textContent += '. Boards with no listed weight come last.';
-  if ($('sort').value === 'cost') $('count').textContent += '. Boards with no price come last.';
+  $('count').textContent = hit.length === N ? '' : `${hit.length} of ${N} boards`;
+  if ($('sort').value === 'heavy') $('count').textContent = 'Boards with no listed weight come last.';
+  if ($('sort').value === 'cost') $('count').textContent = 'Boards with no price come last.';
   $('none').hidden = hit.length > 0;
-  for (const el of $('look').children) el.setAttribute('aria-pressed', el.dataset.v === st.look);
 }
 $('q').oninput = $('sort').onchange = list;
 $('chips').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = null; if (el.dataset.f) st.f = el.dataset.f; const x = $('chips').scrollLeft; list(); $('chips').scrollLeft = x; };
-$('look').onclick = e => { const v = e.target.dataset.v; if (!v) return; st.look = v; try { localStorage.setItem('kb-look', v); } catch (e) {} list(); };
 $('reset').onclick = () => { st.f = 'All'; st.facet = null; $('q').value = ''; list(); };
 
-let cur = Math.floor(Math.random() * N);
+const tiles = () => { $('sum').textContent = `${N} boards, ${sum(BUILDS.map(b => b.total)).toLocaleString('en')} switches installed and ${sum(PARTS.all().filter(p => p.kind === 'switches').map(p => p.qty))} loose.${PRICES.any() ? ` ${PRICES.short(PRICES.all())} spent so far.` : ''}`; };
+
+/* ---------- the board you can type on ---------- */
+const touch = matchMedia('(pointer: coarse)').matches, playable = BUILDS.filter(b => CODES[b.layout]);
+// Small boards first on phones, so the keys are big enough to tap.
+const pool = touch ? playable.filter(b => ['60%', 'Split', '65%'].includes(b.size)) : playable;
+let cur = Math.floor(Math.random() * pool.length), chars = 0, t0 = 0, last = 0;
 function pick() {
-  const b = BUILDS[cur];
-  $('pick').href = '#' + b.id;
-  $('pick').innerHTML = `${photo(b.photo, `${b.board}, ${b.colorway}`, b, true)}<span class="cap"><b>${esc(b.board)}</b><span>${esc(capName(b))}</span></span>`;
+  const b = pool[cur];
+  $('live').innerHTML = drawBoard(b, 0, 0, false, caps(b).caps, caps(b).blank ? 'blank' : 'print');
+  $('live-name').href = '#' + b.id; $('live-name').textContent = b.board; $('live-hint').textContent = touch ? 'Tap the keys' : 'Type on your keyboard'; $('wpm').textContent = 0; chars = 0; t0 = 0;
 }
-$('again').onclick = () => { cur = (cur + 1 + Math.floor(Math.random() * (N - 1))) % N; pick(); };
-const tiles = () => $('tiles').innerHTML = [['boards', N], ['switches installed', sum(BUILDS.map(b => b.total)).toLocaleString('en')], ['loose switches', sum(PARTS.all().filter(p => p.kind === 'switches').map(p => p.qty))], PRICES.any() ? ['spent so far', PRICES.short(PRICES.all())] : ['makers', new Set(BUILDS.map(b => b.maker)).size]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+$('again').onclick = () => { cur = (cur + 1) % pool.length; pick(); };
+const press = (el, on) => el.classList.toggle('down', on);
+function count(code) {
+  const now = performance.now(); if (!t0 || now - last > 3000) { chars = 0; t0 = now; } last = now;
+  if (code === 'Backspace') chars = Math.max(0, chars - 1); else if (letterOf(code) || code === 'Space') chars++;
+  const min = (now - t0) / 60000; $('wpm').textContent = chars > 3 && min > 0 ? Math.round((chars - 1) / 5 / min) : 0;
+}
+const typing = e => !$('v-builds').hidden && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+const inView = () => { const r = $('live').getBoundingClientRect(); return r.bottom > 40 && r.top < innerHeight; };
+const same = code => [...$('live').querySelectorAll(`[data-k="${code}"]`)].concat(code === 'Backquote' && !$('live').querySelector('[data-k="Backquote"]') ? [...$('live').querySelectorAll('[data-k="Escape"]')] : []);
+addEventListener('keydown', e => {
+  if (!typing(e) || !inView()) return;
+  const hit = same(e.code); hit.forEach(k => press(k, true));
+  // Space would scroll the page away from the board.
+  if (e.code === 'Space' && !/BUTTON|A|SUMMARY/.test(e.target.tagName)) e.preventDefault();
+  if (!e.repeat) count(e.code);
+});
+addEventListener('keyup', e => same(e.code).forEach(k => press(k, false)));
+addEventListener('blur', () => $('live').querySelectorAll('.down').forEach(k => press(k, false)));
+$('live').addEventListener('pointerdown', e => { const k = e.target.closest('[data-k]'); if (!k) return; press(k, true); count(k.dataset.k); setTimeout(() => press(k, false), 130); });
 
 /* ---------- one build ---------- */
 const { feel, kind } = PARTS;
@@ -66,22 +86,17 @@ const group = (title, rows, tip) => { rows = rows.filter(r => r[1]); return rows
 const like = b => BUILDS.filter(x => x !== b).map(x => [x, (x.size === b.size) * 3 + (x.maker === b.maker) * 2 + (x.mount === b.mount) + (x.material === b.material) + (isHE(x) && isHE(b)) * 3]).sort((a, c) => c[1] - a[1]).slice(0, 3).map(x => x[0]);
 
 function showBuild(b) {
-  const prev = BUILDS[(b.no + N - 2) % N], next = BUILDS[b.no % N], zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b);
-  const key = [['Layout', b.size], ['Switches', b.total || ''], ['Connection', wired(b) ? 'Wired' : 'Bluetooth, 2.4GHz, wired'], ['Weight', weight(b)], ['Typing angle', k.angle], ['Released', k.year], ['Spent', PRICES.has(b.id) ? PRICES.rp(PRICES.spent(b.id)) : '']].filter(r => r[1]);
+  const prev = BUILDS[(b.no + N - 2) % N], next = BUILDS[b.no % N], zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
   $('v-build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
   <div class="show"><div>${photo(b.photo, `${b.board}, ${b.colorway}`, b, true)}${credit(b.photo)}</div>
-  <div><h1 tabindex="-1">${esc(b.board)}</h1><p class="sub">${esc(b.maker)}, ${esc(b.colorway)}</p>${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}</p>` : ''}
-  <dl class="key">${key.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>
+  <div><h1 tabindex="-1">${esc(b.board)}</h1><p class="sub">${esc(b.maker)}, ${esc(b.colorway)}</p>${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}.</p>` : ''}${says(b.alex)}</div></div>
   <div class="sheet"><div><section><h2>Switches</h2><ul class="sw">${b.switches.map(s => {
-    const w = SWITCHES[s.sw] || {}, bits = [feel(w), w.note, [s.where && `On the ${s.where}`, PARTS.spare('sw:' + s.sw) > 0 && `${PARTS.spare('sw:' + s.sw)}\u00a0spare`].filter(Boolean).join(', ')].filter(Boolean);
-    return `<li><b>${s.n || ''}</b><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${bits.map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul></section>
-  <section class="draws"><h2>Drawn to scale</h2><div style="margin-top:14px">${mat(b, 8, zoned)}</div><p class="tip">${zoned ? 'Keys are coloured by switch.' : kc.caps ? 'Keys use the colours of the keycap set.' : 'One square is one key.'}</p></section>
-  ${group('Case and feel', [['Material', b.material], ['Colorway', b.colorway], ['Plate', b.plate], ['Mount', b.mount], ['Stabilizers', b.stab ? '' : b.stabs], ['Mods', b.mods]])}
-  ${group('Electronics', [['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Battery', k.battery]])}
-  ${group('The kit', [['Size', k.size], ['Front height', k.front], ['Shop price', k.price]], k.note)}</div>
-  <div><section class="kc"><h2>Keycaps</h2>${kc.photo ? `<div style="margin-top:14px">${photo(kc.photo, capName(b), b)}</div>` : ''}<strong><button type="button" class="link" data-part="${esc('kc:' + b.keycaps)}">${esc(capName(b))}</button></strong>${kc.note ? `<p>${esc(kc.note)}</p>` : ''}${credit(kc.photo)}</section>
-  ${PARTS.onBoard(b)}
-  <section><h2>Price</h2>${PRICES.sheet(b.id)}</section></div></div>
+    const w = SWITCHES[s.sw] || {}, spare = PARTS.spare('sw:' + s.sw), bits = [feel(w), [s.where && `On the ${s.where}`, spare > 0 && `${spare}\u00a0spare`].filter(Boolean).join(', ')].filter(Boolean);
+    return `<li><b>${s.n || ''}</b><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${bits.map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul>
+    <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}</section>
+  ${PARTS.onBoard(b)}</div>
+  <div>${group('Specs', [['Layout', b.size], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Shop price', k.price]], k.note)}</div></div>
+  <details class="fold"${open ? ' open' : ''}><summary>Price${PRICES.has(b.id) ? `<span>${PRICES.rp(PRICES.spent(b.id))}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
   <section class="more"><h2>Similar boards</h2><div class="grid">${like(b).map(card).join('')}</div></section>`;
 }
 
@@ -97,7 +112,7 @@ function versus() {
 $('ca').onchange = $('cb').onchange = versus;
 const FACETS = [['Makers', b => b.maker], ['Case material', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Layout', b => b.size], ['Connection', b => wired(b) ? 'Wired' : 'Wireless and wired']];
 $('facets').innerHTML = FACETS.map(([n, f], i) => { const c = {}; BUILDS.forEach(b => c[f(b)] = (c[f(b)] || 0) + 1); const e = Object.entries(c).sort((a, b) => b[1] - a[1]);
-  return `<div><h3>${n}</h3>${e.map(([v, k]) => `<button type="button" data-i="${i}" data-v="${esc(v)}" style="--p:${k / e[0][1] * 100}%"><span>${esc(v)}</span><b>${k}</b></button>`).join('')}</div>`; }).join('');
+  return `<details class="fold"><summary>${n}<span>${e.length}</span></summary>${e.map(([v, k]) => `<button type="button" data-i="${i}" data-v="${esc(v)}" style="--p:${k / e[0][1] * 100}%"><span>${esc(v)}</span><b>${k}</b></button>`).join('')}</details>`; }).join('');
 $('facets').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = { v: el.dataset.v, get: FACETS[el.dataset.i][1] }; st.f = 'All'; $('q').value = ''; st.back = -1; list(); location.hash = 'builds'; };
 $('credits').innerHTML = [...new Set([...BUILDS.map(b => b.photo?.by), ...Object.values(KEYCAPS).map(k => k.photo?.by), ...Object.values(STABS).map(k => k.photo?.by)].filter(Boolean))].sort().map(x => `<li>${esc(x)}</li>`).join('');
 

@@ -22,7 +22,9 @@ const PRICES = (() => {
   const spent = id => kit(id) + paidOn(id).reduce((t, p) => t + cost(p) / p.on.length, 0);
   const has = id => lines(id).length > 0 || paidOn(id).length > 0;
   const boards = () => [...BUILDS.map(b => b.id), OTHER];
-  const all = () => boards().reduce((t, k) => t + kit(k), 0) + PARTS.all().reduce((t, p) => t + cost(p), 0);
+  // Rounded per group, so the total always matches the lines under it.
+  const byKind = k => Math.round(PARTS.all().filter(p => p.kind === k).reduce((t, p) => t + cost(p), 0)), kits = () => Math.round(boards().reduce((t, k) => t + kit(k), 0));
+  const all = () => kits() + Object.keys(PARTS.KINDS).reduce((t, k) => t + byKind(k), 0);
   const any = () => all() > 0;
   const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
   const short = n => n >= 1e6 ? `Rp${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })}jt` : `Rp${Math.round(n / 1e3)}rb`;
@@ -52,7 +54,7 @@ const PRICES = (() => {
   function page() {
     const n = BUILDS.filter(b => has(b.id)).length, w = boards().reduce((t, k) => t + worth(k), 0);
     $('pr-lead').textContent = any() ? `${rp(all())} spent. ${n} of ${BUILDS.length} boards have a price.${w ? ` ${rp(w)} worth now.` : ''}` : 'Tap a board to add what you paid.';
-    const by = [['Boards', boards().reduce((t, k) => t + kit(k), 0), '#prices'], ...Object.entries(PARTS.KINDS).map(([k, name]) => [name, PARTS.all().filter(p => p.kind === k).reduce((t, p) => t + cost(p), 0), '#' + k])], top = Math.max(1, ...by.map(x => x[1]));
+    const by = [['Boards', kits(), '#prices'], ...Object.entries(PARTS.KINDS).map(([k, name]) => [name, byKind(k), '#' + k])], top = Math.max(1, ...by.map(x => x[1]));
     $('pr-split').innerHTML = by.map(([k, v, to]) => `<${to === '#prices' ? 'div' : `a href="${to}"`} style="--p:${v / top * 100}%"><span>${k}</span><b>${v ? rp(v) : 'None yet'}</b></${to === '#prices' ? 'div' : 'a'}>`).join('');
     const what = id => [...lines(id).map(l => l.what), ...paidOn(id).map(p => p.name)].join(', ');
     $('pr-list').innerHTML = [...BUILDS.map(b => [b.id, b.board]), ...(has(OTHER) || worth(OTHER) ? [[OTHER, 'Everything else']] : [])].map(([id, name]) => `<li><button type="button" data-price="${id}"><strong>${esc(name)}</strong>${has(id) ? `<b>${rp(spent(id))}</b>` : `<span class="add">Add</span>`}<small>${esc(what(id) || 'No price yet')}</small><small>${worth(id) ? `Worth ${short(worth(id))}` : ''}</small></button></li>`).join('');

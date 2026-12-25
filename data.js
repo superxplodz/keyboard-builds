@@ -10,6 +10,7 @@
      stab       a key in STABS
      kit        size, front, angle, weight in grams, wnote, year, battery, price (shop price, not yours)
      notes, mods: optional. Leave out to hide
+     alex       what Alexotos says about it, and the link. Also works in SWITCHES and STABS
    Prices, spare counts you change and parts you add on the site are not here. They live in prices.json
    SWITCHES   facts per switch. silent: true adds "Silent". act and bottom in grams, travel in mm. Leave out what is unknown
    SUPPLY     loose switches on hand
@@ -17,8 +18,9 @@
 const BUILDS = [
   {
     id: "tiger80-lite",
-    board: "Tiger80Lite",
-    maker: "KBDFans",
+    alex: {text: "Calls it a huge hit when it came out.", url: "https://www.alexotos.com/classic-tkl-review/"},
+    board: "Tiger80 Lite",
+    maker: "KBDfans",
     colorway: "Transparent Blue",
     layout: "tkl",
     size: "TKL",
@@ -30,9 +32,9 @@ const BUILDS = [
     stab: "stock",
     stabs: "Stock Clip on",
     mods: "PCB + Case Foam",
-    material: "ABS Plastic",
+    material: "ABS plastic",
     plate: "Polycarbonate",
-    mount: "Gasket Mount",
+    mount: "Gasket",
     pcb: "1.2mm Flex Cut Hotswap",
     mode: "Wired",
     qmk: "Yes",
@@ -41,7 +43,7 @@ const BUILDS = [
   {
     id: "kbd67-lite-r4",
     board: "KBD67 Lite R4",
-    maker: "KBDFans",
+    maker: "KBDfans",
     colorway: "Anodized Black",
     layout: "65",
     size: "65%",
@@ -55,7 +57,7 @@ const BUILDS = [
     mods: "Plate and PCB Mute Silicone",
     material: "Aluminium",
     plate: "Polycarbonate",
-    mount: "Gasket Mount",
+    mount: "Gasket",
     pcb: "1.2mm Non-Flex Cut Hotswap",
     mode: "Wired",
     qmk: "Yes",
@@ -63,7 +65,7 @@ const BUILDS = [
   },
   {
     id: "mmd-ar60-he",
-    board: "MMD AR60 HE Hole60",
+    board: "MMD AR60 HE",
     maker: "KP Republic",
     colorway: "Black",
     layout: "60",
@@ -76,9 +78,9 @@ const BUILDS = [
     stab: "payson",
     stabs: "Payson Stabs",
     mods: "Plate and PCB Foam",
-    material: "ABS Plastic",
+    material: "ABS plastic",
     plate: "FR4",
-    mount: "Tray Mount",
+    mount: "Tray",
     pcb: "1.2mm HE Hotswap",
     mode: "Wired",
     qmk: "Proprietary web app"
@@ -86,7 +88,7 @@ const BUILDS = [
   {
     id: "agar",
     board: "Agar",
-    maker: "KBDFans",
+    maker: "KBDfans",
     colorway: "Transparent PC",
     layout: "hhkb",
     size: "60%",
@@ -100,7 +102,7 @@ const BUILDS = [
     mods: "Foam Kit",
     material: "Polycarbonate",
     plate: "Aluminium",
-    mount: "Silicone Block Mount",
+    mount: "Silicone blocks",
     pcb: "1.2mm Hotswap",
     mode: "Wired",
     qmk: "Yes",
@@ -109,7 +111,7 @@ const BUILDS = [
   {
     id: "hiexa-v76",
     board: "Hiexa V76",
-    maker: "Hiexa Keyboard",
+    maker: "Hiexa",
     colorway: "Ice Blue",
     layout: "75",
     size: "75%",
@@ -123,9 +125,9 @@ const BUILDS = [
     mods: "Poron plate + IXPE + EPDM + PET insulating foam",
     material: "Aluminium",
     plate: "POM",
-    mount: "PCB Gasket Mount",
+    mount: "PCB gasket",
     pcb: "1.6mm Wireless 3 mode",
-    mode: "Bluetooth + 2.4GHz + Wired",
+    mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
     kit: {angle: "6.5°", year: "2024", battery: "2200 mAh", price: "US$140 to 160", note: "Shops list this board as the V75."}
   },
@@ -143,17 +145,18 @@ const BUILDS = [
     keycaps: "Stock",
     stabs: "None, EC Board",
     mods: "Stock",
-    material: "ABS Plastic",
+    material: "ABS plastic",
     plate: "Integrated",
-    mount: "Integrated Plate Mount EC",
+    mount: "Integrated plate",
     pcb: "Stock EC",
     mode: "Wired",
     qmk: "No",
     kit: {size: "294 × 110 × 40 mm", weight: 530, wnote: "complete", year: "2006"},
-    notes: "Yellowed case"
+    notes: "The case has yellowed"
   },
   {
     id: "gem80",
+    alex: {text: "Likes it overall. It sounds soft, so he suggests long-pole switches and the silicone strip gaskets. Not a fan of the plate-mounted stabs.", url: "https://www.alexotos.com/gem80-review/"},
     board: "Gem80",
     maker: "NuPhy",
     colorway: "Cosmic Mocha",
@@ -167,19 +170,19 @@ const BUILDS = [
     stab: "stock",
     stabs: "Stock",
     mods: "Stock",
-    material: "Aluminium Top + PC Bottom",
+    material: "Aluminium top, PC bottom",
     plate: "FR4",
-    mount: "Gasket Mount",
+    mount: "Gasket",
     pcb: "Wireless 3 mode",
-    mode: "Bluetooth + 2.4GHz + Wired",
+    mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
-    kit: {size: "358 × 141 × 37 mm", weight: 1120, wnote: "as listed", angle: "6°"},
-    notes: "2.4GHz wireless receiver is missing, only BT + wired"
+    kit: {size: "358 × 141 × 37 mm", weight: 1120, wnote: "as listed", price: "US$170, wireless", angle: "6°"},
+    notes: "The 2.4GHz receiver is missing, so Bluetooth and wired only"
   },
   {
     id: "corne-parallax",
-    board: "Parallax",
-    maker: "Corne",
+    board: "Corne Parallax",
+    maker: "Parallax",
     colorway: "Anodized Red",
     layout: "corne",
     size: "Split",
@@ -192,7 +195,7 @@ const BUILDS = [
     mods: "PCB Dampening",
     material: "Aluminium",
     plate: "G10",
-    mount: "Tray Mount",
+    mount: "Tray",
     pcb: "Corne v3",
     mode: "Wired",
     qmk: "Yes"
@@ -200,7 +203,7 @@ const BUILDS = [
   {
     id: "neo65",
     board: "Neo65",
-    maker: "NEO",
+    maker: "Neo Studio",
     colorway: "Purple",
     layout: "65",
     size: "65%",
@@ -213,12 +216,12 @@ const BUILDS = [
     stabs: "Stock",
     material: "Aluminium",
     plate: "Polycarbonate",
-    mount: "Gummy O-Ring",
+    mount: "Gummy O-ring",
     pcb: "Wireless 3 mode",
-    mode: "Bluetooth + 2.4GHz + Wired",
+    mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
     kit: {size: "310 × 108 mm", front: "17 mm", weight: 1320, wnote: "built", angle: "8°", battery: "2 × 2200 mAh", price: "US$135"},
-    notes: "Dusk Mirror Weight"
+    notes: "Dusk mirror weight"
   },
   {
     id: "arisutea-alice",
@@ -236,14 +239,14 @@ const BUILDS = [
     stabs: "Cherry Screw In Stabs",
     material: "Acrylic",
     plate: "None",
-    mount: "Gasket Mount",
+    mount: "Gasket",
     pcb: "Arisutea Hotswap",
     mode: "Wired",
     qmk: "Yes"
   },
   {
     id: "mad60he",
-    board: "Mad60HE Tina Case",
+    board: "Mad60HE Tina",
     maker: "Madlions",
     colorway: "Black",
     layout: "60",
@@ -257,16 +260,16 @@ const BUILDS = [
     stabs: "Payson Stabs",
     material: "Aluminium",
     plate: "FR4",
-    mount: "Tray Mount",
+    mount: "Tray",
     pcb: "Mad60HE",
     mode: "Wired",
     qmk: "Proprietary web app",
-    notes: "Tina B alu case"
+    notes: "Tina B aluminium case"
   },
   {
     id: "katana60",
     board: "Katana60 v1",
-    maker: "Rominronin",
+    maker: "RominRonin",
     colorway: "Brown",
     layout: "katana",
     size: "60%",
@@ -280,15 +283,16 @@ const BUILDS = [
     stabs: "Stock",
     material: "Wood",
     plate: "Aluminium",
-    mount: "Tray Mount",
+    mount: "Tray",
     pcb: "Solder Katana60v1",
     mode: "Wired",
     qmk: "QMK only"
   },
   {
     id: "bakeneko65",
+    alex: {text: "His example of an O-ring board: soft to type on, and on the clacky side.", url: "https://www.alexotos.com/introduction-into-keyboards/"},
     board: "Bakeneko65",
-    maker: "Cannonkeys",
+    maker: "CannonKeys",
     colorway: "Black",
     layout: "65",
     size: "65%",
@@ -301,7 +305,7 @@ const BUILDS = [
     stabs: "Cherry Clip-In Stabilizers",
     material: "Aluminium",
     plate: "FR4",
-    mount: "Gummy O-Ring",
+    mount: "Gummy O-ring",
     pcb: "Bakeneko65",
     mode: "Wired",
     qmk: "Yes",
@@ -323,9 +327,9 @@ const BUILDS = [
     stabs: "2023 TX AP Stabilizers Screw on",
     material: "Aluminium",
     plate: "Polypropylene",
-    mount: "PCB Gasket Mount",
+    mount: "PCB gasket",
     pcb: "1.5mm Wireless 3 mode",
-    mode: "Bluetooth + 2.4GHz + Wired",
+    mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
     kit: {size: "360 × 114 × 33 mm", weight: 1800, wnote: "built", angle: "9°", battery: "2 × 2000 mAh", price: "Rp2.650.000"}
   }
@@ -339,13 +343,13 @@ const SWITCHES = {
   "T-Rex": {maker: "HMX", type: "Linear", act: 45, bottom: 50, travel: 3.6, note: "Clacky."},
   "Moksae": {maker: "HMX", type: "Linear", silent: true},
   "Eva": {maker: "HMX", type: "Linear", act: 42, bottom: 48, travel: 3.6, note: "Deep and light."},
-  "Rose": {maker: "KTT", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "Progressive spring."},
+  "Rose": {maker: "KTT", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "Progressive spring.", alex: {text: "One of two linears he suggests trying first.", url: "https://www.alexotos.com/introduction-into-keyboards/"}},
   "Dusk Panda Blue": {maker: "BSUN", type: "Linear", bottom: 62, travel: 4, note: "Polycarbonate housing."},
   "Glacier Panda": {maker: "BSUN", type: "Linear", bottom: 67, note: "All-POM housing and stem."},
   "Type A": {maker: "Gateron", type: "Linear", act: 50, bottom: 55, travel: 4, note: "Medium weight."},
   "Black": {maker: "Gateron", type: "Linear"},
   "Silent": {maker: "WS", type: "Linear", silent: true, bottom: 63.5, travel: 3.5, note: "Quiet without silicone pads."},
-  "Holy Panda": {maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3},
+  "Holy Panda": {maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3, alex: {text: "Holy Pandas are the tactile he suggests.", url: "https://www.alexotos.com/introduction-into-keyboards/"}},
   "Invyr Holy Panda": {maker: "Invyr", type: "Tactile", note: "Invyr Panda housing with a Halo stem."},
   "Herz": {maker: "Duhuk", type: "Hall effect", note: "Only works in Hall effect boards."},
   "Raeds HE": {maker: "Aeboard", type: "Hall effect", note: "Only works in Hall effect boards."},
@@ -380,16 +384,16 @@ const SUPPLY = [
 ];
 
 const KEYCAPS = {
-  "GMK DOTS CYL R2": {caps: ["#f1f1ee", "#f1f1ee", "#f1f1ee"], photo: {src: "https://cdn.shopify.com/s/files/1/2772/6534/products/GMK_Dots-kits_base-light.jpg?v=1612479415&width=1000", by: "Daily Clack", note: "Render of the light kit"}, note: "White keys with coloured dots and dashes instead of letters."},
-  "PBTFans Pyga": {caps: ["#6f3036", "#6f3036", "#6f3036"], photo: {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/4_26808527-44c6-4460-86fa-fb80195c21a4.png?v=1658968069&width=960", by: "KBDfans", note: "Render, on a bigger board"}, note: "Garnet red with cream legends. Doubleshot ABS by Aiglatson Studio."},
-  "PBTFans Spark Dark R2": {caps: ["#25324a", "#4a6a92", "#dfe6e4"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/19.webp?v=1704848821&width=900", by: "MechMods UK"}, note: "Navy with blue modifiers and neon accents."},
-  "PBTFans Vior": {caps: ["#571f40", "#571f40", "#571f40"], photo: {src: "https://divinikey.com/cdn/shop/files/PBTfans_Vior_4.webp?v=1689193574&width=900", by: "Divinikey"}, note: "Doubleshot ABS in one deep wine colour."},
-  "PBTFans Soul Blossom": {caps: ["#eceef8", "#aab8e2", "#c8243f"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/Picture3.jpg?v=1704849416&width=900", by: "MechMods UK"}, note: "White and pale blue with cherry blossom red."},
+  "GMK DOTS CYL R2": {name: "GMK CYL Dots R2", caps: ["#f1f1ee", "#f1f1ee", "#f1f1ee"], photo: {src: "https://cdn.shopify.com/s/files/1/2772/6534/products/GMK_Dots-kits_base-light.jpg?v=1612479415&width=1000", by: "Daily Clack", note: "Render of the light kit"}, blank: true, note: "White keys with coloured dots and dashes instead of letters."},
+  "PBTFans Pyga": {name: "PBTfans Pyga", caps: ["#6f3036", "#6f3036", "#6f3036"], photo: {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/4_26808527-44c6-4460-86fa-fb80195c21a4.png?v=1658968069&width=960", by: "KBDfans", note: "Render, on a bigger board"}, note: "Garnet red with cream legends. Doubleshot ABS by Aiglatson Studio."},
+  "PBTFans Spark Dark R2": {name: "PBTfans Spark Dark R2", caps: ["#25324a", "#4a6a92", "#dfe6e4"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/19.webp?v=1704848821&width=900", by: "MechMods UK"}, note: "Navy with blue modifiers and neon accents."},
+  "PBTFans Vior": {name: "PBTfans Vior", caps: ["#571f40", "#571f40", "#571f40"], photo: {src: "https://divinikey.com/cdn/shop/files/PBTfans_Vior_4.webp?v=1689193574&width=900", by: "Divinikey"}, note: "Doubleshot ABS in one deep wine colour."},
+  "PBTFans Soul Blossom": {name: "PBTfans Soul Blossom", caps: ["#eceef8", "#aab8e2", "#c8243f"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/Picture3.jpg?v=1704849416&width=900", by: "MechMods UK"}, note: "White and pale blue with cherry blossom red."},
   "Stock": {name: "HHKB stock", caps: ["#ddd6c4", "#a8a8ae", "#a8a8ae"]},
   "nSA Cosmic Mocha": {caps: ["#d3c8bb", "#d3c8bb", "#7a4e39"], photo: {src: "https://image.ceneostatic.pl/data/products/166084697/i-klawiatura-nuphy-gem80-qmk-via-cosmic-mocha-raspberry-gem80cmrby.jpg", by: "NuPhy via Ceneo"}, note: "Low, rounded profile with a brown Enter and Esc."},
   "Deadline Doys Dat.1": {caps: ["#e6e4dd", "#e6e4dd", "#e6e4dd"], photo: {src: "https://deadline.space/cdn/shop/files/Dat1-kb1_123bb771-5675-447e-9ca9-f775bf939da9.png?v=1751776563&width=900", by: "Deadline Studio"}, note: "Round tops on square bases. Pad printed."},
   "GMK Avanguardia": {caps: ["#24232f", "#24232f", "#7a60e0"], photo: {src: "https://www.deskhero.ca/cdn/shop/products/GMK-Avanguardia-Base-Love-Darkness-Novelties-Alpine65_1920x1080_e6c3ae95-ecf0-4a9f-9a91-d5946ccb59d6.jpg?v=1660861874&width=900", by: "Deskhero"}, note: "Near-black with violet legends."},
-  "Aifei GMK Motif Clone": {caps: ["#f0ddca", "#3c5bb0", "#d9393f"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/GMK_CYL_Motif_Classic_TGR_Alice_Wide.webp?v=1738993177&width=900", by: "Deskhero", note: "The GMK original, not the Aifei version"}, note: "Cream letters with bright patterned modifiers."},
+  "Aifei GMK Motif Clone": {name: "Aifei Motif", caps: ["#f0ddca", "#3c5bb0", "#d9393f"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/GMK_CYL_Motif_Classic_TGR_Alice_Wide.webp?v=1738993177&width=900", by: "Deskhero", note: "The GMK original, not the Aifei version"}, note: "Cream letters with bright patterned modifiers."},
   "MW Heresy": {caps: ["#1d1a1b", "#1d1a1b", "#d9262b"], photo: {src: "https://novelkeys.com/cdn/shop/files/MW_Heresy_16x9-TILE_1200x.jpg?v=1701283034", by: "NovelKeys"}, note: "Black with red legends, by Milkyway."},
   "DSA Dolch": {caps: ["#85836f", "#3b3c41", "#3b3c41"], photo: {src: "https://spkeyboards.com/cdn/shop/files/dolch-dsa-2014-45252381241-o_1baf4da4-edbe-4324-b195-bfa67d5db245_1800x1800.jpg?v=1692653586", by: "Signature Plastics"}, note: "Flat, uniform DSA profile in the classic grey scheme."},
   "GMK Hanami Dango": {caps: ["#f0e7d3", "#4f7a3c", "#c9303c"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/DSC01272.jpg?v=1721853951&width=900", by: "Deskhero"}, note: "The three colours of hanami dango: red, cream, green."},
@@ -397,10 +401,10 @@ const KEYCAPS = {
 };
 
 const STABS = {
-  "durock": {name: "Durock V2", type: "Screw-in", photo: {src: "https://keebsforall.com/cdn/shop/products/IMG_1822.jpg?v=1703034443&width=900", by: "KeebsForAll", note: "Smokey version"}, note: "Nylon housings with gold-plated wires. The V2 hooks keep the wire from popping out."},
-  "tx": {name: "TX AP 2023", type: "Screw-in", photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/tx-ap-screw-in-stabilizers-948335.webp?v=1698385202&width=900", by: "Divinikey"}, note: "Two-layer stems: hard POM outside, a softer mix inside. Designed by kin25."},
+  "durock": {name: "Durock V2", type: "Screw-in", photo: {src: "https://keebsforall.com/cdn/shop/products/IMG_1822.jpg?v=1703034443&width=900", by: "KeebsForAll", note: "Smokey version"}, note: "Nylon housings with gold-plated wires. The V2 hooks keep the wire from popping out.", alex: {text: "Ranks these 9th of 17, with 15.5/20.", url: "https://www.alexotos.com/the-best-mechanical-keyboard-stabilizers/#durock-stabilizers"}},
+  "tx": {name: "TX AP 2023", type: "Screw-in", photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/tx-ap-screw-in-stabilizers-948335.webp?v=1698385202&width=900", by: "Divinikey"}, note: "Two-layer stems: hard POM outside, a softer mix inside. Designed by kin25.", alex: {text: "Ranks the Rev 4 version 11th of 17, with 15/20.", url: "https://www.alexotos.com/the-best-mechanical-keyboard-stabilizers/#tx-ap-rev-4-stabilizers"}},
   "payson": {name: "Payson"},
   "cherry-screw": {name: "Cherry screw-in", type: "Screw-in", photo: {src: "https://cdn.shopify.com/s/files/1/0607/1563/0808/files/Cherry-mx-stabilizers-stabs-pcb-screw-in-mount-mechanical-keyboards-3.png?v=1705988096&width=900", by: "Thock King"}, note: "The original design, in black with silver wires."},
-  "cherry-clip": {name: "Cherry clip-in", type: "Clip-in", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/products/cherrystabilizers2u.jpg?v=1673041817&width=900", by: "CannonKeys"}, note: "Snaps into the PCB, with no screws."},
+  "cherry-clip": {name: "Cherry clip-in", type: "Clip-in", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/products/cherrystabilizers2u.jpg?v=1673041817&width=900", by: "CannonKeys"}, note: "Snaps into the PCB, with no screws.", alex: {text: "Ranks these 1st of 17, with 18/20. Cheap, easy, and they fit almost any PCB.", url: "https://www.alexotos.com/the-best-mechanical-keyboard-stabilizers/#cherry-clip-in-stabilizers"}},
   "stock": {name: "Stock stabs", note: "Came with each board."}
 };

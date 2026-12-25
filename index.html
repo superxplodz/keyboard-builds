@@ -7,11 +7,11 @@
 <meta name="description" content="14 custom keyboards, with photos, parts, switches and keycaps.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0f3f35">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261225b">
+<link rel="stylesheet" href="style.css?v=20261225c">
 </head>
 <body>
 <header class="top">
@@ -27,19 +27,11 @@
 </header>
 <main class="wrap">
   <section id="v-builds">
-    <div class="hero">
-      <a id="pick" class="pick" href="#builds"></a>
-      <div class="intro">
-        <h1>Keyboard builds</h1>
-        <dl class="tiles" id="tiles"></dl>
-        <button type="button" class="btn" id="again">Show another board</button>
-      </div>
-    </div>
-    <div class="tools">
-      <input class="find" id="q" type="search" placeholder="Search switches, keycaps, makers" aria-label="Search builds" autocomplete="off">
-      <select id="sort" aria-label="Sort builds"><option value="no">Build number</option><option value="name">Name</option><option value="big">Biggest first</option><option value="small">Smallest first</option><option value="heavy">Heaviest first</option><option value="cost">Most spent first</option></select>
-      <div class="seg" id="look" role="group" aria-label="Pictures"><button type="button" data-v="photo">Photos</button><button type="button" data-v="scale">To scale</button></div>
-    </div>
+    <div class="intro"><h1>Keyboard builds</h1><p class="lead" id="sum"></p></div>
+    <div class="live" id="live"></div>
+    <div class="live-bar"><p><b id="wpm">0</b> WPM</p><p id="live-hint"></p><p><a id="live-name" href="#builds"></a> <button type="button" class="link" id="again">Next board</button></p></div>
+    <div class="tools"><input class="find" id="q" type="search" placeholder="Search" aria-label="Search builds" autocomplete="off">
+      <select id="sort" aria-label="Sort builds"><option value="no">Build number</option><option value="name">Name</option><option value="big">Biggest first</option><option value="small">Smallest first</option><option value="heavy">Heaviest first</option><option value="cost">Most spent first</option></select></div>
     <div class="chips" id="chips" role="group" aria-label="Filter"></div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="list"></div>
@@ -50,10 +42,10 @@
     <h1 class="ph1">Parts</h1>
     <div class="kinds" id="pt-kinds" role="group" aria-label="Kind of part"></div>
     <div class="stick"><input class="find" id="pt-q" type="search" placeholder="Search parts or boards" aria-label="Search parts" autocomplete="off">
-      <div class="seg" id="pf-view" role="group" aria-label="View"><button type="button" data-v="list" aria-label="List"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-v="grid" aria-label="Grid"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button></div></div>
-    <div class="trio"><select id="pf-show" aria-label="Show"><option value="">Show all</option><option value="board">On a board</option><option value="spare">Spares</option><option value="mine">Added by you</option><option value="noprice">No price yet</option></select>
+      <button type="button" class="btn fbtn" id="pf-btn" aria-expanded="false" aria-controls="pf-panel">Filter</button></div>
+    <div class="trio" id="pf-panel" hidden><select id="pf-show" aria-label="Show"><option value="">Show all</option><option value="board">On a board</option><option value="spare">Spares</option><option value="mine">Added by you</option><option value="noprice">No price yet</option></select>
       <select id="pf-type" aria-label="Type"></select>
-      <select id="pf-sort" aria-label="Sort parts"><option value="name">Name</option><option value="spare">Most spare</option><option value="price">Highest price</option><option value="light">Lightest first</option><option value="heavy">Heaviest first</option></select></div>
+      <select id="pf-sort" aria-label="Sort parts"><option value="name">Name</option><option value="spare">Most spare</option><option value="price">Highest price</option><option value="light">Lightest first</option><option value="heavy">Heaviest first</option></select><div class="seg" id="pf-view" role="group" aria-label="View"><button type="button" data-v="list" aria-label="List"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" data-v="grid" aria-label="Grid"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button></div></div>
     <p class="count" id="pt-count" aria-live="polite"></p>
     <div id="pt-list"></div>
   </section>
@@ -61,7 +53,7 @@
     <h1>Compare</h1>
     <div class="pair"><select id="ca" aria-label="First board"></select><select id="cb" aria-label="Second board"></select></div>
     <div id="versus"></div>
-    <h2 class="sec">The whole collection</h2><p class="lead small">Tap a line to see those boards.</p><div class="facets" id="facets"></div>
+    <h2 class="sec">The whole collection</h2><div class="facets" id="facets"></div>
   </section>
   <section id="v-prices" hidden>
     <h1>Prices</h1><p class="lead" id="pr-lead"></p>
@@ -86,10 +78,10 @@
 </main>
 <footer class="wrap"><details><summary>Photos and sources</summary><p>Photos belong to the shops and makers named under each one. They load straight from their sites. Kit specs come from shop and maker pages. Shop prices are list prices, not what was paid.</p><ul id="credits"></ul></details></footer>
 <noscript><p class="wrap">Turn on JavaScript to see the builds.</p></noscript>
-<script src="data.js?v=20261225b"></script>
-<script src="boards.js?v=20261225b"></script>
-<script src="prices.js?v=20261225b"></script>
-<script src="parts.js?v=20261225b"></script>
-<script src="app.js?v=20261225b"></script>
+<script src="data.js?v=20261225c"></script>
+<script src="boards.js?v=20261225c"></script>
+<script src="prices.js?v=20261225c"></script>
+<script src="parts.js?v=20261225c"></script>
+<script src="app.js?v=20261225c"></script>
 </body>
 </html>

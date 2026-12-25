@@ -42,6 +42,25 @@ const LAYOUTS = (() => {
   };
 })();
 
+/* The computer key behind each drawn key, in drawing order. An empty string does nothing. */
+const CODES = (() => {
+  const w = s => s.split(' ').map(x => x === '-' ? '' : /^[A-Z]$/.test(x) ? 'Key' + x : /^\d$/.test(x) ? 'Digit' + x : x);
+  const n = '1 2 3 4 5 6 7 8 9 0 Minus Equal', num = `Escape ${n} Backspace`, q = 'Tab Q W E R T Y U I O P BracketLeft BracketRight', a = 'CapsLock A S D F G H J K L Semicolon Quote Enter', z = 'ShiftLeft Z X C V B N M Comma Period Slash ShiftRight', m = 'ControlLeft MetaLeft AltLeft Space', F = 'Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12', arr = 'ArrowLeft ArrowDown ArrowRight';
+  return {
+    tkl: w(`${F} PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ContextMenu ControlRight ${arr}`),
+    75: w(`${F} Backquote ${n} Backspace Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ControlRight ${arr}`),
+    65: w(`${num} Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ${arr}`),
+    poly: w(`- ${num} Delete - ${q} Backslash Home - ${a} PageUp ${z} ArrowUp ${m} AltRight - ${arr}`),
+    60: w(`${num} ${q} Backslash ${a} ${z} ${m} AltRight MetaRight ContextMenu ControlRight`),
+    hhkb: w(`Escape ${n} Backslash Backquote ${q} Backspace ControlLeft ${a.slice(9)} ${z} - AltLeft MetaLeft Space MetaRight AltRight`),
+    katana: w(`Escape 1 2 3 4 5 - - - 6 7 8 9 0 Backspace Tab Q W E R T - - Y U I O P BracketLeft CapsLock A S D F G - H J K L Semicolon Enter ShiftLeft Z X C V B - N M Comma Period Slash ShiftRight ControlLeft MetaLeft AltLeft Space - - - Space AltRight MetaRight ControlRight`),
+    corne: w(`Tab CapsLock ShiftLeft Q A Z W S X E D C R F V T G B MetaLeft - Space Backspace Quote Escape P Semicolon Slash O L Period I K Comma U J M Y H N AltRight - Enter`)
+  };
+})();
+const LETTER = { Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/' };
+const letterOf = c => c.startsWith('Key') ? c[3] : c.startsWith('Digit') ? c[5] : LETTER[c] || '';
+const dark = hex => { const v = parseInt(hex.slice(1), 16); return ((v >> 16) * 3 + (v >> 8 & 255) * 6 + (v & 255)) / 10 < 135; };
+
 const corners = k => {
   const h = k.h || 1, t = (k.r || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), ox = k.ox || 0, oy = k.oy || 0;
   return [[k.x, k.y], [k.x + k.w, k.y], [k.x + k.w, k.y + h], [k.x, k.y + h]].map(([x, y]) => [ox + x * c - y * s, oy + x * s + y * c]);
@@ -53,22 +72,26 @@ const hullOf = pts => {
   return [...half(pts), ...half(pts.reverse())];
 };
 
-/* The board sits on a mat of W x H squares, lined up with the grid. */
-function drawBoard(b, W, H, zones, caps) {
+/* The board sits on a mat of W x H squares, lined up with the grid. With letters, W and H are worked out from the board and keys carry their code so they can be typed on. */
+function drawBoard(b, W, H, zones, caps, letters) {
   const L = LAYOUTS[b.layout], pts = L.box ? [[L.box[0], L.box[1]], [L.box[2], L.box[3]]] : L.keys.flatMap(corners);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
-  const dx = (L.hull ? (W - w) / 2 : Math.max(1, Math.round((W - w) / 2))) - x0, dy = Math.round((H - h) / 2 * 2) / 2 - y0;
+  const pad = L.hull ? 2 : 1.2; // letters: the board fills the drawing, off the grid
+  if (letters) { W = w + pad; H = h + pad + .2; }
+  const dx = letters ? pad / 2 - x0 : (L.hull ? (W - w) / 2 : Math.max(1, Math.round((W - w) / 2))) - x0, dy = letters ? pad / 2 - y0 : Math.round((H - h) / 2 * 2) / 2 - y0;
   const [col, op] = b.case, f = n => +n.toFixed(3), P = .42;
   const at = k => k.r ? ` transform="translate(${f(k.ox)} ${f(k.oy)}) rotate(${k.r})"` : '';
   const shape = () => L.wrap ? L.keys.map(k => `<rect x="${f(k.x)}" y="${f(k.y)}" width="${k.w}" height="${k.h || 1}"${at(k)}/>`).join('')
     : L.hull ? `<path d="M${hullOf(pts).map(p => p.map(f).join(' ')).join('L')}Z"/>` : `<rect x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}"/>`;
   const body = (fill, extra = '') => `<g fill="${fill}" stroke="${fill}" stroke-width="${P * 2}" stroke-linejoin="round" ${extra}>${shape()}</g>`;
   const grain = b.wood ? `<g stroke="#5b3318" stroke-width=".05" fill="none" opacity=".7">${[-.28, -.12].map(y => `<path d="M-.3 ${y}q4 .12 8 0t7.6 0M-.3 ${5.2 + y * -.3}q5 -.1 9 0t6.6 0"/>`).join('')}</g>` : '';
-  const keys = L.keys.map(k => {
+  const codes = letters && CODES[b.layout] || [];
+  const keys = L.keys.map((k, i) => {
     const kh = k.h || 1, mod = k.w !== 1 && k.w < 6, z = zones && k.z;
     const accent = k === L.keys[0] || (k.w === 2.25 && k.x > 10);
     const c = !z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '';
-    return `<g${at(k)}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/></g>`;
+    const code = codes[i] || '', ch = letters === 'print' && code ? letterOf(code) : '';
+    return `<g${at(k)}${code ? ` data-k="${code}"` : ''}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/>${ch ? `<text x="${f(k.x + .26)}" y="${f(k.y + .43)}" fill="${c && dark(c) ? '#fff' : '#1b2a25'}">${ch === '<' ? '&lt;' : ch}</text>` : ''}</g>`;
   }).join('');
   return `<svg class="board" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="translate(${f(dx)} ${f(dy)})">
     <g transform="translate(.1 .2)" opacity="${op < 1 ? .16 : .3}">${body('#04201a')}</g>
