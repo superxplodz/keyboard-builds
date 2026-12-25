@@ -112,21 +112,6 @@
         }
       ]
     },
-    "hiexa-v76": {
-      "at": 1798207351524,
-      "lines": [
-        {
-          "what": "Kit, second hand",
-          "cur": "IDR",
-          "amount": 450000
-        },
-        {
-          "what": "Shipping",
-          "cur": "IDR",
-          "amount": 33000
-        }
-      ]
-    },
     "gem80": {
       "at": 1798207351524,
       "lines": [
@@ -139,25 +124,6 @@
       "status": "sold",
       "sold": {
         "net": 901446
-      }
-    },
-    "bbok60": {
-      "at": 1798207351524,
-      "lines": [
-        {
-          "what": "Board",
-          "cur": "IDR",
-          "amount": 650000
-        },
-        {
-          "what": "Shipping",
-          "cur": "IDR",
-          "amount": 14000
-        }
-      ],
-      "status": "sold",
-      "sold": {
-        "net": 982070
       }
     },
     "krush65": {
@@ -211,22 +177,96 @@
       ]
     },
     "corne-parallax": {
-      "at": 1798211195231,
+      "at": 1798211648856,
       "lines": [
         {
-          "what": "Retail price, barebones",
-          "cur": "USD",
-          "amount": 265.64
+          "what": "Everything but the switches, about",
+          "cur": "IDR",
+          "amount": 1796950
         }
       ]
     },
     "zoom64": {
-      "at": 1798211195231,
+      "at": 1798211648856,
       "lines": [
         {
-          "what": "Case, Infinitas retail price",
+          "what": "Case",
           "cur": "IDR",
-          "amount": 2200000
+          "amount": 2335410
+        }
+      ]
+    },
+    "hiexa-v75": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Kit, second hand",
+          "cur": "IDR",
+          "amount": 450000
+        },
+        {
+          "what": "Shipping",
+          "cur": "IDR",
+          "amount": 33000
+        }
+      ]
+    },
+    "bbox60": {
+      "at": 1798207351524,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 650000
+        },
+        {
+          "what": "Shipping",
+          "cur": "IDR",
+          "amount": 14000
+        }
+      ],
+      "status": "sold",
+      "sold": {
+        "net": 982070
+      }
+    },
+    "neo65": {
+      "at": 1798211648856,
+      "lines": [
+        {
+          "what": "Board, about",
+          "cur": "EUR",
+          "amount": 150
+        }
+      ]
+    },
+    "polygon-7": {
+      "at": 1798211648856,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 1850000
+        }
+      ]
+    },
+    "acrylic-hhkb": {
+      "at": 1798211648856,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 300000
+        }
+      ]
+    },
+    "akko-5075b": {
+      "at": 1798211648856,
+      "lines": [
+        {
+          "what": "Won in a giveaway",
+          "cur": "IDR",
+          "amount": 0
         }
       ]
     }

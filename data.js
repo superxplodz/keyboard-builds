@@ -117,15 +117,15 @@ const BUILDS = [
     kit: {size: "297 × 123 mm", front: "15.2 mm", angle: "9°", price: "US$145 to 155"}
   },
   {
-    id: "hiexa-v76",
+    id: "hiexa-v75",
     files: [{src: "files/hiexa-v75-via.json", name: "VIA file"}],
-    board: "Hiexa V76",
+    board: "Hiexa V75",
     maker: "Hiexa",
     colorway: "Ice Blue",
     layout: "75",
     size: "75%",
     case: ["#a9cfe4", 1],
-    photo: {src: "photos/hiexa-v76.jpg", by: "Nicholas"},
+    photo: {src: "photos/hiexa-v75.jpg", by: "Nicholas"},
     ink: "#cf3a50",
     paint: {"#aab8e2": "F5 F6 F7 F8 PrintScreen Home Delete PageUp MetaLeft", "#c8243f": "ArrowUp ArrowLeft ArrowDown ArrowRight", "#eceef8": "Backslash"},
     about: "The 75% board in the Hiexa V Series. The case opens without screws, using ball catches and a magnetic PCB connector.",
@@ -140,7 +140,7 @@ const BUILDS = [
     pcb: "1.6mm Wireless 3 mode",
     mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
-    kit: {angle: "6.5°", year: "2024", battery: "2200 mAh", price: "US$140 to 160", note: "Shops list this board as the V75."}
+    kit: {angle: "6.5°", year: "2024", battery: "2200 mAh", price: "US$140 to 160"}
   },
   {
     id: "hhkb-pro-2",
@@ -263,9 +263,10 @@ const BUILDS = [
   },
   {
     id: "zoom64",
+    got: "July 2026",
     board: "Zoom64",
     maker: "Meletrix",
-    colorway: "Black",
+    colorway: "Midnight Ink Glow",
     layout: "60",
     size: "60%",
     case: ["#17181a", 1],
@@ -273,13 +274,13 @@ const BUILDS = [
     ink: "#e2453f",
     paint: {"#2b2527": "Escape"},
     about: "Meletrix's 60% case, with a scroll wheel at the back and a pattern cut into the front. The Mad60HE PCB inside makes it Hall effect.",
-    switches: [{n: 61, name: "Aeboard Raeds HE", sw: "Raeds HE"}],
+    switches: [{n: 61, name: "AEBoards Raeds HE", sw: "Raeds HE"}],
     keycaps: "MW Heresy",
     material: "Aluminium",
     pcb: "Mad60HE",
     mode: "Wired",
     qmk: "Proprietary web app",
-    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "Rp2.200.000, case only"}
+    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "Rp2.650.000, case only"}
   },
   {
     id: "katana60",
@@ -351,7 +352,7 @@ const BUILDS = [
     pcb: "1.6mm Wireless 3 mode",
     mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
-    kit: {size: "360 × 114 × 33 mm", weight: 1800, wnote: "built", angle: "9°", battery: "2 × 2000 mAh", price: "Rp2.650.000"}
+    kit: {size: "360 × 114 × 33 mm", weight: 1800, wnote: "built", angle: "9°", battery: "2 × 2000 mAh", price: "Rp2.350.000 on pre-order, Rp2.650.000 in stock"}
   },
   {
     id: "acrylic-hhkb",
@@ -412,7 +413,7 @@ const BUILDS = [
     mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Akko software",
     kit: {size: "335 × 146 × 42 mm", weight: 1500, wnote: "as listed", battery: "3000 mAh", price: "€86"},
-    notes: "New in its box, all stock"
+    notes: "Won in a giveaway. New in its box, all stock"
   },
   {
     id: "nv70",
@@ -485,16 +486,18 @@ const BUILDS = [
     notes: "Bought used. The brass plate has a patina"
   },
   {
-    id: "bbok60",
+    id: "bbox60",
     got: "May 2026",
-    board: "BBOK60",
+    board: "BBOX60",
+    maker: "Büger Work",
     colorway: "Purple",
     layout: "60",
     size: "60%",
     case: ["#7a56b5", 1],
     about: "A purple 60% with a hot-swap Lele60 PCB.",
     switches: [],
-    pcb: "Lelelab Lele60 Hotswap"
+    pcb: "Lelelab Lele60 Hotswap",
+    kit: {price: "About £32.50, case only"}
   },
   {
     id: "krush65",
@@ -580,7 +583,7 @@ const SWITCHES = {
   "Holy Panda": {maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3, alex: {text: "Holy Pandas are the tactile he suggests.", url: "https://www.alexotos.com/introduction-into-keyboards/"}},
   "Invyr Holy Panda": {maker: "Invyr", type: "Tactile", note: "Invyr Panda housing with a Halo stem.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/holy-panda/holy_panda_4_lldcd8/w1600", by: "Milktooth"}},
   "Herz": {maker: "Duhuk", type: "Hall effect", note: "Only works in Hall effect boards."},
-  "Raeds HE": {shop: "US$11.70 a pack", maker: "Aeboard", type: "Hall effect", note: "Only works in Hall effect boards.", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/files/raed.png?v=1784151850&width=700", by: "CannonKeys"}},
+  "Raeds HE": {shop: "US$11.70 a pack", maker: "AEBoards", type: "Hall effect", note: "Only works in Hall effect boards.", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/files/raed.png?v=1784151850&width=700", by: "CannonKeys"}},
   "Mad60HE stock": {maker: "Madlions", type: "Hall effect", note: "Only works in Hall effect boards."},
   "Topre 45g": {maker: "Topre", type: "Electro-capacitive", act: 45, travel: 4, note: "Rubber dome over a spring."},
   "Tangerine": {shop: "US$11.70 for 18", maker: "C3 Equalz", type: "Linear", photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02205_e087dd7a-e780-424f-88d1-8e977f6789ba.png?v=1713943935&width=700", by: "iLumKB"}},

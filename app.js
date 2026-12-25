@@ -133,7 +133,7 @@ $('credits').innerHTML = [...new Set([...BUILDS.map(b => b.photo?.by), ...Object
 /* ---------- pages ---------- */
 const TABS = { builds: 'Keyboard builds', parts: 'Parts', stats: 'Compare', prices: 'Prices' };
 function route() {
-  let h = location.hash.slice(1); h = { bakaneko65: 'bakeneko65', mad60he: 'zoom64' }[h] || h; // old links
+  const old = location.hash.slice(1); let h = { bakaneko65: 'bakeneko65', mad60he: 'zoom64', 'hiexa-v76': 'hiexa-v75', bbok60: 'bbox60' }[old] || old; if (h !== old) history.replaceState(null, '', '#' + h); // old links
   if (PARTS.KINDS[h]) { PARTS.show(h); h = 'parts'; }
   const b = BUILDS.find(x => x.id === h), view = b ? 'build' : TABS[h] ? h : 'builds';
   if (!$('v-builds').hidden && st.back !== -1) st.back = scrollY;
