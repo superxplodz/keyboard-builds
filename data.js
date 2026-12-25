@@ -67,7 +67,7 @@ const BUILDS = [
   {
     id: "mmd-ar60-he",
     board: "AR60 HE Tina",
-    maker: "KP Republic",
+    maker: "KBDfans",
     colorway: "Black",
     layout: "60",
     size: "60%",
@@ -83,7 +83,8 @@ const BUILDS = [
     pcb: "1.2mm HE Hotswap",
     mode: "Wired",
     qmk: "Proprietary web app",
-    notes: "Tina B aluminium case"
+    notes: "The case was silver before it was powder coated black",
+    kit: {size: "292 × 112 × 43 mm", weight: 1300, wnote: "assembled, as listed"}
   },
   {
     id: "agar",
@@ -387,7 +388,7 @@ const SWITCHES = {
   "Glacier Panda": {maker: "BSUN", type: "Linear", bottom: 67, note: "All-POM housing and stem."},
   "Type A": {maker: "Gateron", type: "Linear", act: 50, bottom: 55, travel: 4, note: "Medium weight."},
   "Black": {maker: "Gateron", type: "Linear"},
-  "Silent": {maker: "WS", type: "Linear", silent: true, bottom: 63.5, travel: 3.5, note: "Quiet without silicone pads."},
+  "Silent": {maker: "WS", type: "Tactile", silent: true, bottom: 63.5, travel: 3.5, note: "Quiet without silicone pads."},
   "Holy Panda": {maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3, alex: {text: "Holy Pandas are the tactile he suggests.", url: "https://www.alexotos.com/introduction-into-keyboards/"}},
   "Invyr Holy Panda": {maker: "Invyr", type: "Tactile", note: "Invyr Panda housing with a Halo stem."},
   "Herz": {maker: "Duhuk", type: "Hall effect", note: "Only works in Hall effect boards."},

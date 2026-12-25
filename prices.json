@@ -34,6 +34,21 @@
           "amount": 63.5
         }
       ]
+    },
+    "mmd-ar60-he": {
+      "at": 1798206418359,
+      "lines": [
+        {
+          "what": "Tina case",
+          "cur": "IDR",
+          "amount": 800000
+        },
+        {
+          "what": "Shipping",
+          "cur": "IDR",
+          "amount": 25000
+        }
+      ]
     }
   },
   "parts": {
@@ -180,6 +195,20 @@
       "price": {
         "cur": "EUR",
         "amount": 3.25
+      }
+    },
+    "kc:MW Heresy": {
+      "at": 1798206418359,
+      "price": {
+        "cur": "IDR",
+        "amount": 750000
+      }
+    },
+    "sw:Silent": {
+      "at": 1798206418359,
+      "price": {
+        "cur": "IDR",
+        "amount": 203050
       }
     }
   }
