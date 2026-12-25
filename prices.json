@@ -1,5 +1,66 @@
 {
   "v": 1,
-  "rates": { "date": "2026-12-24", "EUR": 19709.66, "GBP": 23542.92, "USD": 18428.85 },
-  "items": {}
+  "rates": {
+    "date": "2026-12-24",
+    "EUR": 19709.66,
+    "GBP": 23542.92,
+    "USD": 18428.85
+  },
+  "items": {
+    "bakeneko65": {
+      "at": 1,
+      "lines": [
+        {
+          "what": "Kit",
+          "cur": "GBP",
+          "amount": 131.24
+        },
+        {
+          "what": "Hanami Dango Hiragana add-on",
+          "cur": "EUR",
+          "amount": 18.75
+        }
+      ]
+    },
+    "tiger80-lite": {
+      "at": 1,
+      "lines": [
+        {
+          "what": "GMK Dots R2 Light",
+          "cur": "EUR",
+          "amount": 99
+        },
+        {
+          "what": "30 JWK FFF switches",
+          "cur": "EUR",
+          "amount": 7.43
+        }
+      ]
+    },
+    "arisutea-alice": {
+      "at": 1,
+      "lines": [
+        {
+          "what": "70 KTT Rose switches",
+          "cur": "GBP",
+          "amount": 17.85
+        }
+      ]
+    },
+    "kbd67-lite-r4": {
+      "at": 1,
+      "lines": [
+        {
+          "what": "Lavender kit",
+          "cur": "EUR",
+          "amount": 63.5
+        },
+        {
+          "what": "Durock V2 stabs",
+          "cur": "GBP",
+          "amount": 14.75
+        }
+      ]
+    }
+  }
 }
