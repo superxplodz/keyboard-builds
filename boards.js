@@ -30,6 +30,8 @@ const LAYOUTS = (() => {
     tkl7: { keys: rows(tkl([1.5, 1, 1.5, 7, 1.5, 1, 1.5])) },
     75: { keys: rows([[0, 1, -.5, ones(4), -.5, ones(4), -.5, ones(4), -.5, 1], [1.25, ...top, 1], [2.25, ...q, 1], [3.25, ...a, 1],
       [4.25, 2.25, ones(10), 1.75, 1], [5.25, 1.5, 1, 1.5, 7, 1.5, -.5, ones(3)]]) },
+    akko75: { keys: [...rows([[0, 1, -.25, ones(4), -.25, ones(4), -.25, ones(4), -.25, 1], [1.25, ...top, -.25, 1], [2.25, ...q, -.25, 1], [3.25, ...a, -.25, 1],
+      [4.25, 2.25, ones(10), 1.75, -.25, 1, 1], [5.25, ...mods, ones(3), -.25, ones(3)]]), { x: 15.25, y: 0, w: 1, knob: true }] },
     65: { keys: rows([[0, ...top, 1], [1, ...q, 1], [2, ...a, 1], [3, 2.25, ones(10), 1.75, 1, 1], [4, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
     poly: { keys: rows([[0, 1, -.25, ...top, -.25, 1], [1, 1, -.25, ...q, -.25, 1], [2, 1, -.25, ...a, -.25, 1], [3, -1.25, 2.25, ones(10), 1.75, 1],
       [4, -1.25, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
@@ -56,6 +58,7 @@ const CODES = (() => {
     tkl: w(`${F} F13 PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ContextMenu ControlRight ${arr}`),
     tkl7: w(`${F} F13 PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ControlRight ${arr}`),
     75: w(`${F} PrintScreen Backquote ${n} Backspace Home ${q} Backslash Delete ${a} PageUp ${z} ArrowUp ${m} AltRight ${arr}`),
+    akko75: w(`${F} Delete Backquote ${n} Backspace Home ${q} Backslash PageUp ${a} PageDown ${z} ArrowUp End ${m} AltRight - ControlRight ${arr} -`),
     65: w(`${num} Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ${arr}`),
     poly: w(`- ${num} Delete - ${q} Backslash Home - ${a} PageUp ${z} ArrowUp ${m} AltRight - ${arr}`),
     60: w(`${num} ${q} Backslash ${a} ${z} ${m} AltRight MetaRight ContextMenu ControlRight`),
@@ -101,7 +104,7 @@ function drawBoard(b, W, H, zones, caps, letters) {
     const accent = k === L.keys[0] || (k.w === 2.25 && k.x > 10);
     const c = paint[codes[i]] || paint['@' + i] || (!z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '');
     const code = letters && codes[i] || '', ch = letters === 'print' && code ? letterOf(code) : '';
-    return `<g${at(k)}${code ? ` data-k="${code}"` : ''}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/>${ch ? `<text x="${f(k.x + .26)}" y="${f(k.y + .43)}" fill="${b.ink || (c && dark(c) ? '#fff' : '#1b2a25')}">${ch === '<' ? '&lt;' : ch}</text>` : ''}</g>`;
+    return `<g${at(k)}${code ? ` data-k="${code}"` : ''}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx="${k.knob ? .46 : .13}"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx="${k.knob ? .35 : .11}"/>${ch ? `<text x="${f(k.x + .26)}" y="${f(k.y + .43)}" fill="${b.ink || (c && dark(c) ? '#fff' : '#1b2a25')}">${ch === '<' ? '&lt;' : ch}</text>` : ''}</g>`;
   }).join('');
   return `<svg class="board" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="translate(${f(dx)} ${f(dy)})">
     <g transform="translate(.1 .2)" opacity="${op < 1 ? .16 : .3}">${body('#04201a')}</g>

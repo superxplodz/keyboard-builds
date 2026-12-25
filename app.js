@@ -83,14 +83,14 @@ $('live').addEventListener('pointerdown', e => { const k = e.target.closest('[da
 /* ---------- one build ---------- */
 const { feel, kind } = PARTS;
 const group = (title, rows, tip) => { rows = rows.filter(r => r[1]); return rows.length ? `<section><h2>${title}</h2><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${tip ? `<p class="tip">${esc(tip)}</p>` : ''}</section>` : ''; };
-const like = b => BUILDS.filter(x => x !== b).map(x => [x, (x.size === b.size) * 3 + (x.maker === b.maker) * 2 + (x.mount === b.mount) + (x.material === b.material) + (isHE(x) && isHE(b)) * 3]).sort((a, c) => c[1] - a[1]).slice(0, 3).map(x => x[0]);
+const like = b => BUILDS.filter(x => x !== b).map(x => [x, (x.size === b.size) * 3 + (x.maker === b.maker) * 2 + (!!x.mount && x.mount === b.mount) + (x.material === b.material) + (isHE(x) && isHE(b)) * 3]).sort((a, c) => c[1] - a[1]).slice(0, 3).map(x => x[0]);
 
 function showBuild(b) {
   const prev = BUILDS[(b.no + N - 2) % N], next = BUILDS[b.no % N], zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
   $('v-build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
   <div class="show"><div>${photo(b.photo, `${b.board}, ${b.colorway}`, b, true)}${credit(b.photo)}</div>
   <div><h1 tabindex="-1">${esc(b.board)}</h1><p class="sub">${esc(b.maker)}, ${esc(b.colorway)}</p>${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}.</p>` : ''}${says(b.alex)}</div></div>
-  <div class="sheet"><div><section><h2>Switches</h2><ul class="sw">${b.switches.map(s => {
+  <div class="sheet"><div><section><h2>Switches</h2>${b.switches.length ? '' : '<p class="tip">Not noted yet. The box label says which.</p>'}<ul class="sw">${b.switches.map(s => {
     const w = SWITCHES[s.sw] || {}, spare = PARTS.spare('sw:' + s.sw), bits = [feel(w), [s.where && `On the ${s.where}`, spare > 0 && `${spare}\u00a0spare`].filter(Boolean).join(', ')].filter(Boolean);
     return `<li><b>${s.n || ''}</b><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${bits.map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul>
     <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}</section>
@@ -103,14 +103,14 @@ function showBuild(b) {
 /* ---------- compare ---------- */
 const opts = BUILDS.map(b => `<option value="${b.id}">${esc(b.board)}</option>`).join('');
 $('ca').innerHTML = $('cb').innerHTML = opts; $('ca').value = 'gem80'; $('cb').value = 'polygon-7';
-const ROWS = [['Layout', b => b.size], ['Switches', b => b.switches.map(short).join(', ')], ['Feel', b => [...new Set(b.switches.map(s => SWITCHES[s.sw]?.type && kind(SWITCHES[s.sw])).filter(Boolean))].join(', ')], ['Keycaps', capName], ['Stabs', b => STABS[b.stab]?.name || 'None'], ['Case', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Connection', b => b.mode], ['QMK/VIA', b => b.qmk], ['Size', b => b.kit.size], ['Weight', weight], ['Typing angle', b => b.kit.angle], ['Shop price', b => b.kit.price], ['Spent', b => PRICES.has(b.id) ? PRICES.rp(PRICES.spent(b.id)) : '']];
+const ROWS = [['Layout', b => b.size], ['Switches', b => b.switches.map(short).join(', ')], ['Feel', b => [...new Set(b.switches.map(s => SWITCHES[s.sw]?.type && kind(SWITCHES[s.sw])).filter(Boolean))].join(', ')], ['Keycaps', capName], ['Stabs', b => STABS[b.stab]?.name || b.stabs], ['Case', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Connection', b => b.mode], ['QMK/VIA', b => b.qmk], ['Size', b => b.kit.size], ['Weight', weight], ['Typing angle', b => b.kit.angle], ['Shop price', b => b.kit.price], ['Spent', b => PRICES.has(b.id) ? PRICES.rp(PRICES.spent(b.id)) : '']];
 function versus() {
   const a = BUILDS.find(b => b.id === $('ca').value), c = BUILDS.find(b => b.id === $('cb').value);
   $('versus').innerHTML = `<div class="two">${[a, c].map(b => `<a href="#${b.id}" aria-label="Open ${esc(b.board)}">${photo(b.photo, b.board, b)}</a>`).join('')}</div><div class="two" style="margin-top:10px">${mat(a)}${mat(c)}</div>
   <table class="vs"><tbody>${ROWS.map(([n, f]) => [n, f(a), f(c)]).filter(r => r[1] || r[2]).map(([n, x, y]) => `<tr><th colspan="2" scope="rowgroup">${n}</th></tr><tr class="${x === y ? 'same' : ''}"><td>${esc(x || 'Not listed')}</td><td>${esc(y || 'Not listed')}</td></tr>`).join('')}</tbody></table>`;
 }
 $('ca').onchange = $('cb').onchange = versus;
-const FACETS = [['Makers', b => b.maker], ['Case material', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Layout', b => b.size], ['Connection', b => wired(b) ? 'Wired' : 'Wireless and wired']];
+const FACETS = [['Makers', b => b.maker], ['Case material', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Layout', b => b.size], ['Connection', b => wired(b) ? 'Wired' : 'Wireless and wired']].map(([n, f]) => [n, b => f(b) || 'Not listed']);
 $('facets').innerHTML = FACETS.map(([n, f], i) => { const c = {}; BUILDS.forEach(b => c[f(b)] = (c[f(b)] || 0) + 1); const e = Object.entries(c).sort((a, b) => b[1] - a[1]);
   return `<details class="fold"><summary>${n}<span>${e.length}</span></summary>${e.map(([v, k]) => `<button type="button" data-i="${i}" data-v="${esc(v)}" style="--p:${k / e[0][1] * 100}%"><span>${esc(v)}</span><b>${k}</b></button>`).join('')}</details>`; }).join('');
 $('facets').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = { v: el.dataset.v, get: FACETS[el.dataset.i][1] }; st.f = 'All'; $('q').value = ''; st.back = -1; list(); location.hash = 'builds'; };
@@ -119,7 +119,7 @@ $('credits').innerHTML = [...new Set([...BUILDS.map(b => b.photo?.by), ...Object
 /* ---------- pages ---------- */
 const TABS = { builds: 'Keyboard builds', parts: 'Parts', stats: 'Compare', prices: 'Prices' };
 function route() {
-  let h = location.hash.slice(1); if (h === 'bakaneko65') h = 'bakeneko65';
+  let h = location.hash.slice(1); h = { bakaneko65: 'bakeneko65', mad60he: 'zoom64' }[h] || h; // old links
   if (PARTS.KINDS[h]) { PARTS.show(h); h = 'parts'; }
   const b = BUILDS.find(x => x.id === h), view = b ? 'build' : TABS[h] ? h : 'builds';
   if (!$('v-builds').hidden && st.back !== -1) st.back = scrollY;

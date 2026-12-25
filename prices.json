@@ -81,17 +81,21 @@
       "note": "Some caps left over in the tray"
     },
     "c:desko": {
-      "at": 1798203850016,
+      "at": 1798204360586,
       "kind": "keycaps",
       "name": "GMK Modern Japanese Desko",
       "type": "Base kit",
       "qty": 1,
       "note": "Not on a board",
       "photo": "https://keebs.xtrem21.biz.id/photos/desko.jpg",
-      "on": []
+      "on": [],
+      "price": {
+        "cur": "EUR",
+        "amount": 89.1
+      }
     },
     "c:mochoco": {
-      "at": 1798203850016,
+      "at": 1798204360586,
       "kind": "keycaps",
       "name": "SA Mo Choco R2",
       "maker": "MaxKey",
@@ -99,10 +103,14 @@
       "qty": 1,
       "note": "Not on a board",
       "photo": "https://keebs.xtrem21.biz.id/photos/mochoco.jpg",
-      "on": []
+      "on": [],
+      "price": {
+        "cur": "EUR",
+        "amount": 12.5
+      }
     },
     "c:lavender": {
-      "at": 1798203850016,
+      "at": 1798204360586,
       "kind": "keycaps",
       "name": "Blank Lavender",
       "maker": "Keyreative",
@@ -110,7 +118,11 @@
       "qty": 1,
       "note": "Not on a board",
       "photo": "https://keebs.xtrem21.biz.id/photos/lavender.jpg",
-      "on": []
+      "on": [],
+      "price": {
+        "cur": "EUR",
+        "amount": 7.5
+      }
     },
     "c:poly-plates": {
       "at": 1798203850016,
@@ -135,26 +147,40 @@
       ]
     },
     "c:coiled-cable": {
-      "at": 1798203850016,
+      "at": 1798204360586,
       "kind": "extras",
       "name": "Black coiled cable",
       "type": "Cable",
       "qty": 2,
       "on": [
-        "mad60he",
+        "zoom64",
         "katana60"
       ]
     },
     "c:artisan-esc": {
-      "at": 1798203850016,
+      "at": 1798204360586,
       "kind": "extras",
       "name": "Artisan Esc keycaps",
       "type": "Artisan",
       "qty": 2,
       "on": [
-        "mad60he",
+        "zoom64",
         "katana60"
       ]
+    },
+    "sw:Ink Red": {
+      "at": 1798204360586,
+      "price": {
+        "cur": "EUR",
+        "amount": 7.5
+      }
+    },
+    "sw:Cerulean": {
+      "at": 1798204360586,
+      "price": {
+        "cur": "EUR",
+        "amount": 3.25
+      }
     }
   }
 }

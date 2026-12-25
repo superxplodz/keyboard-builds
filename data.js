@@ -1,7 +1,7 @@
 /* Edit this file to change the site. Nothing else needs touching.
 
    BUILDS     one entry per board
-     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 75, 65, 60, hhkb, katana, alice, corne, poly
+     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 75, akko75, 65, 60, hhkb, katana, alice, corne, poly
      size       the filter it sits under
      case       [colour, opacity]. Below 1 the mat shows through (clear cases)
      photo      src, by (credit), note. For your own photo: src: 'photos/agar.jpg', by: 'Nicholas'
@@ -66,25 +66,24 @@ const BUILDS = [
   },
   {
     id: "mmd-ar60-he",
-    board: "MMD AR60 HE",
+    board: "AR60 HE Tina",
     maker: "KP Republic",
     colorway: "Black",
     layout: "60",
     size: "60%",
-    case: ["#26282a", 1],
-    photo: {src: "https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/51cb2f97e55843e0bdbb3ed2d20c4a05~.jpeg", by: "Infinitas on Tokopedia", note: "The Hole60 case on its own"},
-    about: "An MMD AR60 Hall effect PCB inside a Hole60, the cut-out ABS case from Infinitas.",
-    switches: [{n: 61, name: "Aeboard Raeds HE", sw: "Raeds HE"}],
+    case: ["#1b1c1e", 1],
+    about: "An MMD AR60 Hall effect PCB, now in the aluminium Tina case. Before this it sat in a plastic Hole60.",
+    switches: [{n: 61, name: "Duhuk Herz", sw: "Herz"}],
     keycaps: "PBTFans Spark Dark R2",
     stab: "payson",
     stabs: "Payson Stabs",
-    mods: "Plate and PCB Foam",
-    material: "ABS plastic",
+    material: "Aluminium",
     plate: "FR4",
     mount: "Tray",
     pcb: "1.2mm HE Hotswap",
     mode: "Wired",
-    qmk: "Proprietary web app"
+    qmk: "Proprietary web app",
+    notes: "Tina B aluminium case"
   },
   {
     id: "agar",
@@ -249,28 +248,24 @@ const BUILDS = [
     qmk: "Yes"
   },
   {
-    id: "mad60he",
-    board: "Mad60HE Tina",
-    maker: "Madlions",
+    id: "zoom64",
+    board: "Zoom64",
+    maker: "Meletrix",
     colorway: "Black",
     layout: "60",
     size: "60%",
     case: ["#17181a", 1],
-    photo: {src: "photos/mad60he.jpg", by: "Nicholas"},
+    photo: {src: "photos/zoom64.jpg", by: "Nicholas"},
     ink: "#e2453f",
     paint: {"#2b2527": "Escape"},
-    about: "The Hall effect PCB from a Madlions Mad60HE, moved out of its stock case and into an aluminium Tina.",
-    switches: [{n: 61, name: "Duhuk Herz", sw: "Herz"}],
+    about: "Meletrix's 60% case, with a scroll wheel at the back and a pattern cut into the front. The Mad60HE PCB inside makes it Hall effect.",
+    switches: [{n: 61, name: "Aeboard Raeds HE", sw: "Raeds HE"}],
     keycaps: "MW Heresy",
-    stab: "payson",
-    stabs: "Payson Stabs",
     material: "Aluminium",
-    plate: "FR4",
-    mount: "Tray",
     pcb: "Mad60HE",
     mode: "Wired",
     qmk: "Proprietary web app",
-    notes: "Tina B aluminium case"
+    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "US$129, case kit"}
   },
   {
     id: "katana60",
@@ -339,6 +334,43 @@ const BUILDS = [
     mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
     kit: {size: "360 × 114 × 33 mm", weight: 1800, wnote: "built", angle: "9°", battery: "2 × 2000 mAh", price: "Rp2.650.000"}
+  },
+  {
+    id: "acrylic-hhkb",
+    board: "Acrylic HHKB",
+    maker: "Custom",
+    colorway: "Red",
+    layout: "hhkb",
+    size: "60%",
+    case: ["#d22f22", 1],
+    photo: {src: "photos/acrylic-hhkb.jpg", by: "Nicholas", note: "No keycaps on it yet"},
+    about: "A one-off red acrylic case in the HHKB layout. The switches are soldered to an old GH60 PCB with a mini USB port.",
+    switches: [{n: 60, name: "BSUN Dusk Panda Blue", sw: "Dusk Panda Blue"}],
+    material: "Acrylic",
+    pcb: "GH60, soldered, mini USB",
+    mode: "Wired"
+  },
+  {
+    id: "akko-5075b",
+    board: "Akko 5075B Plus",
+    maker: "Akko",
+    colorway: "Dracula Castle",
+    layout: "akko75",
+    size: "75%",
+    case: ["#2c2c2f", 1],
+    photo: {src: "photos/akko-5075b.jpg", by: "Nicholas"},
+    paint: {"#ebe6ee": "Backslash", "#2a2a2d": "F5 F6 F7 F8 Delete Home PageUp PageDown End ArrowUp ArrowLeft ArrowDown ArrowRight AltRight @77 ControlRight @82"},
+    about: "A ready-made 75% with a volume knob. The theme is Dracula's castle, with a dark red Enter and Esc.",
+    switches: [],
+    keycaps: "Akko Dracula Castle",
+    stab: "stock",
+    mods: "Stock",
+    plate: "Polycarbonate",
+    mount: "Gasket",
+    mode: "Bluetooth, 2.4GHz, wired",
+    qmk: "Akko software",
+    kit: {size: "335 × 146 × 42 mm", weight: 1500, wnote: "as listed", battery: "3000 mAh", price: "€86"},
+    notes: "New in its box, all stock"
   }
 ];
 
@@ -400,12 +432,13 @@ const KEYCAPS = {
   "PBTFans Soul Blossom": {name: "PBTfans Soul Blossom", caps: ["#eceef8", "#aab8e2", "#c8243f"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/Picture3.jpg?v=1704849416&width=900", by: "MechMods UK"}, note: "White and pale blue with cherry blossom red."},
   "Stock": {name: "HHKB stock", caps: ["#ddd6c4", "#a8a8ae", "#a8a8ae"]},
   "nSA Cosmic Mocha": {caps: ["#d3c8bb", "#d3c8bb", "#7a4e39"], photo: {src: "https://cdn01.pinkoi.com/product/5jLXTPRq/0/800x0.jpg", by: "NuPhy Taiwan via Pinkoi"}, note: "Low, rounded profile with a brown Enter and Esc."},
-  "Deadline Doys Dat.1": {caps: ["#e6e4dd", "#e6e4dd", "#e6e4dd"], photo: {src: "https://deadline.space/cdn/shop/files/Dat1-kb1_123bb771-5675-447e-9ca9-f775bf939da9.png?v=1751776563&width=900", by: "Deadline Studio"}, note: "Round tops on square bases. Pad printed."},
+  "Deadline Doys Dat.1": {name: "Deadline Doys R2", caps: ["#e6e4dd", "#e6e4dd", "#e6e4dd"], photo: {src: "photos/doys.jpg", by: "Nicholas", note: "The caps that were left over"}, note: "Round tops on square bases. The Corne only uses some of the set."},
   "GMK Avanguardia": {caps: ["#24232f", "#24232f", "#7a60e0"], photo: {src: "https://www.deskhero.ca/cdn/shop/products/GMK-Avanguardia-Base-Love-Darkness-Novelties-Alpine65_1920x1080_e6c3ae95-ecf0-4a9f-9a91-d5946ccb59d6.jpg?v=1660861874&width=900", by: "Deskhero"}, note: "Near-black with violet legends."},
   "Aifei GMK Motif Clone": {name: "Aifei Motif", caps: ["#f0ddca", "#3c5bb0", "#d9393f"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/GMK_CYL_Motif_Classic_TGR_Alice_Wide.webp?v=1738993177&width=900", by: "Deskhero", note: "The GMK original, not the Aifei version"}, note: "Cream letters with bright patterned modifiers."},
   "MW Heresy": {caps: ["#1d1a1b", "#1d1a1b", "#d9262b"], photo: {src: "https://novelkeys.com/cdn/shop/files/MW_Heresy_16x9-TILE_1200x.jpg?v=1701283034", by: "NovelKeys"}, note: "Black with red legends, by Milkyway."},
   "DSA Dolch": {caps: ["#85836f", "#3b3c41", "#3b3c41"], photo: {src: "https://spkeyboards.com/cdn/shop/files/dolch-dsa-2014-45252381241-o_1baf4da4-edbe-4324-b195-bfa67d5db245_1800x1800.jpg?v=1692653586", by: "Signature Plastics"}, note: "Flat, uniform DSA profile in the classic grey scheme."},
   "GMK Hanami Dango": {caps: ["#f0e7d3", "#4f7a3c", "#c9303c"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/DSC01272.jpg?v=1721853951&width=900", by: "Deskhero"}, note: "The three colours of hanami dango: red, cream, green."},
+  "Akko Dracula Castle": {stock: true, caps: ["#ebe6ee", "#2a2a2d", "#8a2433"], note: "Came with the board. ASA profile, doubleshot PBT."},
   "GMK Oblivion": {caps: ["#838d95", "#4e5359", "#4e5359"], photo: {src: "https://prototypist.net/cdn/shop/files/GMK_Oblivion_V3.1_TGR_Jane_V2_CE_001_full.png?v=1682410606&width=900", by: "ProtoTypist", note: "V3.1 shown"}, note: "Grey on grey, with legends coloured like code."}
 };
 
