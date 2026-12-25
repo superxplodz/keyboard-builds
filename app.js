@@ -30,7 +30,9 @@ const FILTERS = [
 const st = { f: 'All', facet: null, back: 0 };
 const words = b => [b.board, b.maker, b.colorway, b.size, b.material, b.plate, b.mount, b.pcb, b.mode, b.stabs, capName(b), b.mods, b.notes, ...b.switches.flatMap(s => [s.name, SWITCHES[s.sw]?.type, SWITCHES[s.sw]?.silent && 'silent'])].join(' ').toLowerCase();
 const short = s => s.name.replace(/^Stock (?!EC)|^Krytox 205g0 lubed /, '');
-const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, `${b.board}, ${b.colorway}`, b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${esc(b.maker)}, ${esc(b.colorway)}</p>${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
+// What is on the board, said in one line: "Gateron Ink Red with GMK Dots".
+const inside = b => { const sw = b.switches.map(short).join(', ').replace(/, (?=[^,]*$)/, ' and '), kc = b.keycaps && b.keycaps !== 'Stock' ? capName(b) : ''; return sw || kc ? `<p class="parts">${esc(sw && kc ? `${sw} with ${kc}` : sw || kc)}</p>` : ''; };
+const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, `${b.board}, ${b.colorway}`, b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${esc(b.maker)}, ${esc(b.colorway)}</p>${inside(b)}${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
 
 function list() {
   const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), test = FILTERS.find(f => f[0] === st.f)[1];

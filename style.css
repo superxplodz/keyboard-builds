@@ -66,6 +66,7 @@ select{height:46px;padding:0 34px 0 12px;border:1px solid var(--edge);border-rad
 .card h2,.card h3{font-size:18px}
 .card .size{color:var(--soft);font-size:15px;flex:none}
 .card p{margin:2px 0 0;color:var(--soft);font-size:15px;line-height:1.35}
+.card .parts{margin-top:6px;color:var(--text)}
 .none{padding:24px 0 80px}
 
 /* one build */
