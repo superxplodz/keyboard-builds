@@ -415,6 +415,33 @@
         "cur": "IDR",
         "amount": 9000
       }
+    },
+    "c:bubble-cat": {
+      "at": 1798208898054,
+      "kind": "extras",
+      "name": "Bubble Cat",
+      "maker": "Hammer",
+      "type": "Artisan, Topre stem",
+      "qty": 1,
+      "on": [
+        "hhkb-pro-2"
+      ],
+      "note": "Black and yellow, on Esc",
+      "photo": "https://cdn.shopify.com/s/files/1/2711/4238/products/HAMMER-BUBBLE-CAT-ARTISAN-KEYCAP-Compatible-with-Cherry-MX-Topre-HHKB-switches-and-clones-black-yellow.jpg?v=1604408183",
+      "price": {
+        "cur": "USD",
+        "amount": 25.9
+      }
+    },
+    "c:hydro-tiger": {
+      "at": 1798208898054,
+      "kind": "extras",
+      "name": "Hydro Tiger",
+      "maker": "KachaKeys",
+      "type": "Artisan",
+      "qty": 1,
+      "on": [],
+      "note": "Broken. Bought in 2020 for the YMDK numpad"
     }
   }
 }

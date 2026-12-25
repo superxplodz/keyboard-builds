@@ -22,9 +22,9 @@ addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG') 
 const credit = p => p ? `<p class="src">Photo: ${esc(p.by)}${p.note ? `. ${esc(p.note)}.` : ''}</p>` : '';
 
 /* ---------- builds list ---------- */
-const WIDTH = { TKL: 6, '75%': 5, '70%': 4.8, '65%': 4, Alice: 4.5, '60%': 3, Split: 2 };
+const WIDTH = { TKL: 6, '75%': 5, '70%': 4.8, '65%': 4, Alice: 4.5, '60%': 3, Split: 2, Numpad: 1 };
 const FILTERS = [
-  ['All', () => true], ...['TKL', '75%', '70%', '65%', '60%', 'Alice', 'Split'].map(s => [s, b => b.size === s]),
+  ['All', () => true], ...['TKL', '75%', '70%', '65%', '60%', 'Alice', 'Split', 'Numpad'].map(s => [s, b => b.size === s]),
   ['Wireless', b => !wired(b)], ['Hall effect', isHE]
 ].map(([n, t]) => [n, b => have(status(b.id)) && t(b)]).concat([['For sale', 'sale'], ['Wanted', 'want'], ['Sold', 'sold']].map(([n, s]) => [n, b => status(b.id) === s]));
 const chips = () => FILTERS.filter(f => BUILDS.some(f[1]));
@@ -91,6 +91,13 @@ const { feel, kind } = PARTS;
 const group = (title, rows, tip) => { rows = rows.filter(r => r[1]); return rows.length ? `<section><h2>${title}</h2><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${tip ? `<p class="tip">${esc(tip)}</p>` : ''}</section>` : ''; };
 const like = b => mine().filter(x => x !== b).map(x => [x, (x.size === b.size) * 3 + (x.maker === b.maker) * 2 + (!!x.mount && x.mount === b.mount) + (x.material === b.material) + (isHE(x) && isHE(b)) * 3]).sort((a, c) => c[1] - a[1]).slice(0, 3).map(x => x[0]);
 
+const filesOf = b => {
+  if (!b.files) return '';
+  const via = b.files.some(f => /VIA/.test(f.name + f.note)), qmk = b.files.some(f => /QMK/.test(f.note));
+  const go = (u, n) => `<a href="https://${u}" target="_blank" rel="noopener">${n}</a>`;
+  return `<section class="files"><h2>Keymap files</h2><ul>${b.files.map(f => `<li><a href="${esc(f.src)}" download>${esc(f.name)}</a>${f.note ? `<small>${esc(f.note)}</small>` : ''}</li>`).join('')}</ul>${via || qmk ? `<p class="tip">Open ${via ? 'VIA' : 'QMK'} files in ${via ? go('usevia.app', 'VIA') : go('config.qmk.fm', 'QMK Configurator')}.</p>` : ''}</section>`;
+};
+
 function showBuild(b) {
   const row = have(status(b.id)) ? mine() : BUILDS.filter(x => !have(status(x.id))), at = row.indexOf(b), prev = row[(at + row.length - 1) % row.length], next = row[(at + 1) % row.length], gone = PRICES.sold(b.id), zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
   $('v-build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
@@ -102,7 +109,7 @@ function showBuild(b) {
     return `<li><b>${s.n || ''}</b><button type="button" class="shot" data-part="${esc('sw:' + s.sw)}" aria-label="${esc(s.name)}">${p ? PARTS.pic(p) : ''}</button><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${[...bits, ph?.by && `Photo: ${ph.by}`].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul>
     <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}</section>
   ${PARTS.onBoard(b)}</div>
-  <div>${group('Specs', [['Layout', b.size], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Got it', b.got], ['Shop price', k.price]], k.note)}</div></div>
+  <div>${group('Specs', [['Layout', b.size], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Got it', b.got], ['Shop price', k.price]], k.note)}${filesOf(b)}</div></div>
   <details class="fold"${open ? ' open' : ''}><summary>Price${PRICES.has(b.id) ? `<span>${PRICES.rp(PRICES.spent(b.id))}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
   <section class="more"><h2>Similar boards</h2><div class="grid">${like(b).map(card).join('')}</div></section>`;
 }

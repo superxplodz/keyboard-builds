@@ -1,7 +1,7 @@
 /* Edit this file to change the site. Nothing else needs touching.
 
    BUILDS     one entry per board
-     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 70, neoergo, dolice, 75, akko75, 65, 60, hhkb, katana, alice, corne, poly
+     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 70, neoergo, dolice, 75, akko75, 65, 60, hhkb, katana, alice, corne, poly, np21
      size       the filter it sits under
      case       [colour, opacity]. Below 1 the mat shows through (clear cases)
      photo      src, by (credit), note. For your own photo: src: 'photos/agar.jpg', by: 'Nicholas'
@@ -10,6 +10,7 @@
      stab       a key in STABS
      kit        size, front, angle, weight in grams, wnote, year, battery, price (shop price, not yours)
      notes, mods: optional. Leave out to hide
+     files      keymap and firmware files to download: src, name, note
      paint, ink optional. Keys with their own colour in the drawing, and the colour of the letters
      alex       what Alexotos says about it, and the link. Also works in SWITCHES and STABS
    Prices, status (for sale, sold, wanted), spare counts you change and parts you add on the site are not here. They live in prices.json
@@ -27,13 +28,13 @@ const BUILDS = [
     layout: "tkl7",
     size: "TKL",
     case: ["#1f8099", 0.7],
-    photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Shown without its keycaps"},
+    photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Between keycap sets"},
     about: "KBDfans took the aluminium Tiger 80 and remade it in ABS plastic. The case is see-through, so the PCB and foam show from below.",
     switches: [{n: 70, name: "Stock Obsidian L", where: "main keys, insert row and arrows", sw: "Obsidian L"}, {n: 17, name: "Krytox 205g0 lubed Durock Anubis", where: "F row", zone: "frow", sw: "Anubis"}],
-    keycaps: "GMK DOTS CYL R2",
     stab: "stock",
     stabs: "Stock Clip on",
     mods: "PCB + Case Foam",
+    notes: "Its GMK Dots are on the NV70 now",
     material: "ABS plastic",
     plate: "Polycarbonate",
     mount: "Gasket",
@@ -44,6 +45,7 @@ const BUILDS = [
   },
   {
     id: "kbd67-lite-r4",
+    files: [{src: "files/kbd67-layout.json", name: "Saved layout", note: "For VIA, January 2026"}],
     board: "KBD67 Lite R4",
     maker: "KBDfans",
     colorway: "Anodized Black",
@@ -76,7 +78,7 @@ const BUILDS = [
     case: ["#1b1c1e", 1],
     about: "An MMD AR60 Hall effect PCB, now in the aluminium Tina case. Before this it sat in a plastic Hole60.",
     switches: [{n: 61, name: "Duhuk Herz", sw: "Herz"}],
-    keycaps: "PBTFans Spark Light",
+    keycaps: "PBTFans Spark Dark R2",
     stab: "payson",
     stabs: "Payson Stabs",
     material: "Aluminium",
@@ -90,6 +92,7 @@ const BUILDS = [
   },
   {
     id: "agar",
+    files: [{src: "files/agar-via.json", name: "VIA file"}],
     got: "January 2026",
     board: "Agar",
     maker: "KBDfans",
@@ -114,6 +117,7 @@ const BUILDS = [
   },
   {
     id: "hiexa-v76",
+    files: [{src: "files/hiexa-v75-via.json", name: "VIA file"}],
     board: "Hiexa V76",
     maker: "Hiexa",
     colorway: "Ice Blue",
@@ -147,6 +151,7 @@ const BUILDS = [
     size: "60%",
     case: ["#ded8c3", 1],
     photo: {src: "https://static.insales-cdn.com/r/ZFThfkCKlVc/rs:fit:1200:0:1/plain/images/products/1/4306/864530642/IMG_7961__1_.png@png", by: "Geekboards", note: "White model with blank keycaps"},
+    paint: {"#1b1b1d": "Escape"},
     about: "A Japanese classic with Topre switches and only 60 keys. Control sits where Caps Lock normally goes.",
     switches: [{name: "Stock EC", sw: "Topre 45g"}],
     keycaps: "Stock",
@@ -188,6 +193,7 @@ const BUILDS = [
   },
   {
     id: "corne-parallax",
+    files: [{src: "files/corne-layout.json", name: "Saved layout", note: "For VIA, November 2026"}, {src: "files/corne-luna-bongo-v2.zip", name: "Firmware with Luna and Bongo Cat", note: "Pro Micro, with the source"}],
     board: "Corne Parallax",
     maker: "Parallax",
     colorway: "Anodized Red",
@@ -324,6 +330,7 @@ const BUILDS = [
   },
   {
     id: "polygon-7",
+    files: [{src: "files/polygon-7-via.json", name: "VIA file"}],
     board: "Polygon-7",
     maker: "Daring Run",
     colorway: "Anodized Grey",
@@ -346,6 +353,7 @@ const BUILDS = [
   },
   {
     id: "acrylic-hhkb",
+    files: [{src: "files/gh60-hhkb-keymap.json", name: "Keymap", note: "For QMK, December 2025"}, {src: "files/gh60-hhkb.hex", name: "Firmware", note: "Ready to flash"}],
     board: "Acrylic HHKB",
     maker: "Custom",
     colorway: "Red",
@@ -356,8 +364,31 @@ const BUILDS = [
     about: "A one-off red acrylic case in the HHKB layout. The switches are soldered to an old GH60 PCB with a mini USB port.",
     switches: [{n: 60, name: "BSUN Dusk Panda Blue", sw: "Dusk Panda Blue"}],
     material: "Acrylic",
-    pcb: "GH60, soldered, mini USB",
+    pcb: "GH60 Satan, soldered, mini USB",
+    qmk: "QMK only",
     mode: "Wired"
+  },
+
+  {
+    id: "ymdk-np21",
+    files: [{src: "files/np21-keymap.json", name: "Keymap", note: "For QMK, December 2025"}, {src: "files/np21.hex", name: "Firmware", note: "Ready to flash"}],
+    got: "By August 2020",
+    board: "YMDK NP21",
+    maker: "YMDK",
+    colorway: "Clear",
+    layout: "np21",
+    size: "Numpad",
+    case: ["#c9d3d6", 0.55],
+    photo: {src: "https://ae01.alicdn.com/kf/HTB1d.txfHsTMeJjSszhq6AGCFXaF.jpg", by: "YMDK", note: "With black keycaps"},
+    about: "A number pad in an acrylic case, with room for 24 single keys. The top row changes the track and the volume.",
+    switches: [{n: 24, name: "C3 Tangerines", sw: "Tangerine"}],
+    keycaps: "Deadline Doys Clear",
+    stabs: "None",
+    material: "Acrylic",
+    pcb: "NP21, soldered",
+    mode: "Wired",
+    qmk: "Yes",
+    notes: "First solder build, in 2020. It had Gateron Blacks then"
   },
   {
     id: "akko-5075b",
@@ -383,6 +414,7 @@ const BUILDS = [
   },
   {
     id: "nv70",
+    files: [{src: "files/nv70-via.json", name: "VIA file"}],
     board: "NV70",
     maker: "GDK Lab",
     colorway: "Light Pink",
@@ -392,6 +424,7 @@ const BUILDS = [
     photo: {src: "https://prototypist.net/cdn/shop/files/NV70_Pink.webp?v=1769419339&width=1296", by: "ProtoTypist", note: "Render, with other keycaps"},
     about: "A TKL without the F row. The arrows sit on a raised block with a light strip, and the weight on the back is machined.",
     switches: [],
+    keycaps: "GMK DOTS CYL R2",
     stab: "gdk",
     stabs: "GDK, PCB mount",
     material: "Aluminium",
@@ -414,6 +447,7 @@ const BUILDS = [
     photo: {src: "https://prototypist.net/cdn/shop/files/champagnefront.png?v=1716202942&width=1280", by: "ProtoTypist", note: "Render, in champagne. This one is black"},
     about: "An Alice that rises in the middle, so each hand rests at a slight tilt. The case opens without screws, on ball catches.",
     switches: [{n: 69, name: "AEBoards Naevy", sw: "Naevy"}],
+    keycaps: "PBTFans Spark Light",
     stab: "cherry",
     stabs: "Cherry",
     material: "Aluminium",
@@ -533,6 +567,7 @@ const KEYCAPS = {
   "PBTFans Soul Blossom": {name: "PBTfans Soul Blossom", caps: ["#eceef8", "#aab8e2", "#c8243f"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/Picture3.jpg?v=1704849416&width=900", by: "MechMods UK"}, note: "White and pale blue with cherry blossom red."},
   "Stock": {name: "HHKB stock", caps: ["#ddd6c4", "#a8a8ae", "#a8a8ae"]},
   "nSA Cosmic Mocha": {caps: ["#d3c8bb", "#d3c8bb", "#7a4e39"], photo: {src: "https://cdn01.pinkoi.com/product/5jLXTPRq/0/800x0.jpg", by: "NuPhy Taiwan via Pinkoi"}, note: "Low, rounded profile with a brown Enter and Esc."},
+  "Deadline Doys Clear": {name: "Deadline Doys Clear", caps: ["#edf1f1", "#edf1f1", "#edf1f1"], blank: true, photo: {src: "https://keebsforall.com/cdn/shop/files/01White_transparent_-PC.webp?v=1704231575&width=900", by: "KeebsForAll", note: "Render"}, note: "See-through polycarbonate with no letters. Round tops on square bases."},
   "Deadline Doys Dat.1": {name: "Deadline Doys R2", caps: ["#e6e4dd", "#e6e4dd", "#e6e4dd"], photo: {src: "photos/doys.jpg", by: "Nicholas", note: "The caps that were left over"}, note: "Round tops on square bases. The Corne only uses some of the set."},
   "GMK Avanguardia": {caps: ["#24232f", "#24232f", "#7a60e0"], photo: {src: "https://www.deskhero.ca/cdn/shop/products/GMK-Avanguardia-Base-Love-Darkness-Novelties-Alpine65_1920x1080_e6c3ae95-ecf0-4a9f-9a91-d5946ccb59d6.jpg?v=1660861874&width=900", by: "Deskhero"}, note: "Near-black with violet legends."},
   "Aifei GMK Motif Clone": {name: "Aifei Motif", caps: ["#f0ddca", "#3c5bb0", "#d9393f"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/GMK_CYL_Motif_Classic_TGR_Alice_Wide.webp?v=1738993177&width=900", by: "Deskhero", note: "The GMK original, not the Aifei version"}, note: "Cream letters with bright patterned modifiers."},

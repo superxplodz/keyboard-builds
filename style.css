@@ -235,3 +235,5 @@ footer p{max-width:64ch;margin:0 0 10px}footer ul{margin:0;padding-left:18px;col
   .sheet{grid-template-columns:1fr 1fr}
   .two{gap:24px}
 }
+
+.files ul{list-style:none;margin:0;padding:0}.files li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;border-bottom:1px solid var(--line)}.files li small{color:var(--soft,inherit);text-align:right}.files li a{padding-block:12px}
