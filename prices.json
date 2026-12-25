@@ -66,7 +66,7 @@
       }
     },
     "c:hanami-hiragana": {
-      "at": 1,
+      "at": 1798203850016,
       "kind": "keycaps",
       "name": "GMK Hanami Dango Hiragana",
       "type": "Add-on kit",
@@ -76,7 +76,85 @@
       "price": {
         "cur": "EUR",
         "amount": 18.75
-      }
+      },
+      "photo": "https://keebs.xtrem21.biz.id/photos/hiragana.jpg",
+      "note": "Some caps left over in the tray"
+    },
+    "c:desko": {
+      "at": 1798203850016,
+      "kind": "keycaps",
+      "name": "GMK Modern Japanese Desko",
+      "type": "Base kit",
+      "qty": 1,
+      "note": "Not on a board",
+      "photo": "https://keebs.xtrem21.biz.id/photos/desko.jpg",
+      "on": []
+    },
+    "c:mochoco": {
+      "at": 1798203850016,
+      "kind": "keycaps",
+      "name": "SA Mo Choco R2",
+      "maker": "MaxKey",
+      "type": "Base kit",
+      "qty": 1,
+      "note": "Not on a board",
+      "photo": "https://keebs.xtrem21.biz.id/photos/mochoco.jpg",
+      "on": []
+    },
+    "c:lavender": {
+      "at": 1798203850016,
+      "kind": "keycaps",
+      "name": "Blank Lavender",
+      "maker": "Keyreative",
+      "type": "Blank set",
+      "qty": 1,
+      "note": "Not on a board",
+      "photo": "https://keebs.xtrem21.biz.id/photos/lavender.jpg",
+      "on": []
+    },
+    "c:poly-plates": {
+      "at": 1798203850016,
+      "kind": "extras",
+      "name": "Polygon-7 spare plates",
+      "maker": "Daring Run",
+      "type": "FR4 and aluminium",
+      "qty": 2,
+      "on": [
+        "polygon-7"
+      ]
+    },
+    "c:carry-case": {
+      "at": 1798203850016,
+      "kind": "extras",
+      "name": "Grey carrying case",
+      "type": "Zip case",
+      "qty": 2,
+      "on": [
+        "tiger80-lite",
+        "katana60"
+      ]
+    },
+    "c:coiled-cable": {
+      "at": 1798203850016,
+      "kind": "extras",
+      "name": "Black coiled cable",
+      "type": "Cable",
+      "qty": 2,
+      "on": [
+        "mad60he",
+        "katana60"
+      ]
+    },
+    "c:artisan-esc": {
+      "at": 1798203850016,
+      "kind": "extras",
+      "name": "Artisan Esc keycaps",
+      "type": "Artisan",
+      "qty": 2,
+      "on": [
+        "mad60he",
+        "katana60"
+      ]
     }
   }
 }

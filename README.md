@@ -15,4 +15,4 @@ Add a `photos` folder, put a picture in it, then change that board's line in `da
 
     photo: {src: 'photos/agar.jpg', by: 'Nicholas'},
 
-Until then, photos load from the shop or maker named under each one. If one stops loading, the site shows the drawing instead.
+Five boards already have their own photo there. For the rest, photos load from the shop or maker named under each one. If one stops loading, the site shows the drawing instead.

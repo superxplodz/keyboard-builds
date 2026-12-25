@@ -15,7 +15,7 @@ const PARTS = (() => {
   /* ---------- the list ---------- */
   const uses = f => BUILDS.filter(f).map(b => b.id);
   const base = [
-    ...Object.entries(SWITCHES).map(([k, w]) => ({ id: 'sw:' + k, kind: 'switches', name: k === 'Mad60HE stock' || k.startsWith(w.maker) ? k : `${w.maker} ${k}`, type: w.type, w, line: feel(w), brief: [kind(w), (w.bottom || w.act) && `${w.bottom || w.act} g`, w.travel && `${w.travel} mm`].filter(Boolean).join(', '), about: w.note, alex: w.alex, qty: SUPPLY.find(s => s.sw === k)?.qty || 0, on: uses(b => b.switches.some(s => s.sw === k)) })),
+    ...Object.entries(SWITCHES).map(([k, w]) => ({ id: 'sw:' + k, kind: 'switches', name: k === 'Mad60HE stock' || k.startsWith(w.maker) ? k : `${w.maker} ${k}`, type: w.type, w, line: feel(w), brief: [kind(w), (w.bottom || w.act) && `${w.bottom || w.act} g`, w.travel && `${w.travel} mm`].filter(Boolean).join(', '), about: w.note, alex: w.alex, photo: w.photo, qty: SUPPLY.find(s => s.sw === k)?.qty || 0, on: uses(b => b.switches.some(s => s.sw === k)) })),
     ...Object.entries(KEYCAPS).map(([k, c]) => ({ id: 'kc:' + k, kind: 'keycaps', name: c.name || k, about: c.note, photo: c.photo, caps: c.caps, qty: 0, on: uses(b => b.keycaps === k), free: k === 'Stock' })),
     ...Object.entries(STABS).map(([k, s]) => ({ id: 'st:' + k, kind: 'stabs', name: s.name, type: s.type, line: s.type, about: s.note, alex: s.alex, photo: s.photo, qty: 0, on: uses(b => b.stab === k), free: k === 'stock' }))
   ];

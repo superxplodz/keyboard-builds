@@ -1,7 +1,7 @@
 /* Edit this file to change the site. Nothing else needs touching.
 
    BUILDS     one entry per board
-     layout     drawing in boards.js: tkl, 75, 65, 60, hhkb, katana, alice, corne, poly
+     layout     drawing in boards.js: tkl, tkl7 (7u spacebar), 75, 65, 60, hhkb, katana, alice, corne, poly
      size       the filter it sits under
      case       [colour, opacity]. Below 1 the mat shows through (clear cases)
      photo      src, by (credit), note. For your own photo: src: 'photos/agar.jpg', by: 'Nicholas'
@@ -10,6 +10,7 @@
      stab       a key in STABS
      kit        size, front, angle, weight in grams, wnote, year, battery, price (shop price, not yours)
      notes, mods: optional. Leave out to hide
+     paint, ink optional. Keys with their own colour in the drawing, and the colour of the letters
      alex       what Alexotos says about it, and the link. Also works in SWITCHES and STABS
    Prices, spare counts you change and parts you add on the site are not here. They live in prices.json
    SWITCHES   facts per switch. silent: true adds "Silent". act and bottom in grams, travel in mm. Leave out what is unknown
@@ -22,12 +23,12 @@ const BUILDS = [
     board: "Tiger80 Lite",
     maker: "KBDfans",
     colorway: "Transparent Blue",
-    layout: "tkl",
+    layout: "tkl7",
     size: "TKL",
     case: ["#1f8099", 0.7],
-    photo: {src: "https://img.openshop.com.hk/s2/202208/6306f7ef379ab.jpg", by: "2000Fun", note: "Same colour as this build"},
+    photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Shown without its keycaps"},
     about: "KBDfans took the aluminium Tiger 80 and remade it in ABS plastic. The case is see-through, so the PCB and foam show from below.",
-    switches: [{n: 64, name: "Stock Obsidian L", where: "alphas", sw: "Obsidian L"}, {n: 17, name: "Krytox 205g0 lubed Durock Anubis", where: "F row", zone: "frow", sw: "Anubis"}, {n: 10, name: "Stock JWK FFF", where: "insert row and arrow keys", zone: "nav", sw: "FFF"}],
+    switches: [{n: 60, name: "Stock Obsidian L", where: "alphas", sw: "Obsidian L"}, {n: 17, name: "Krytox 205g0 lubed Durock Anubis", where: "F row", zone: "frow", sw: "Anubis"}, {n: 10, name: "Stock JWK FFF", where: "insert row and arrow keys", zone: "nav", sw: "FFF"}],
     keycaps: "GMK DOTS CYL R2",
     stab: "stock",
     stabs: "Stock Clip on",
@@ -116,9 +117,11 @@ const BUILDS = [
     layout: "75",
     size: "75%",
     case: ["#a9cfe4", 1],
-    photo: {src: "https://bizweb.dktcdn.net/thumb/1024x1024/100/438/322/files/31-29203b2d-3e05-42b5-9dc0-46bccca22c2d.jpg?v=1715435507460", by: "Hiexa V Series group buy", note: "Ice blue case from the same series"},
+    photo: {src: "photos/hiexa-v76.jpg", by: "Nicholas"},
+    ink: "#cf3a50",
+    paint: {"#aab8e2": "F5 F6 F7 F8 PrintScreen Home Delete PageUp MetaLeft", "#c8243f": "ArrowUp ArrowLeft ArrowDown ArrowRight", "#eceef8": "Backslash"},
     about: "The 75% board in the Hiexa V Series. The case opens without screws, using ball catches and a magnetic PCB connector.",
-    switches: [{n: 81, name: "Hiexa Royal", sw: "Royal"}],
+    switches: [{n: 79, name: "Hiexa Royal", sw: "Royal"}],
     keycaps: "PBTFans Soul Blossom",
     stab: "stock",
     stabs: "Stock Clip on",
@@ -231,9 +234,10 @@ const BUILDS = [
     layout: "alice",
     size: "Alice",
     case: ["#e0353a", 0.85],
-    photo: {src: "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lmdaothmkbkxd1", by: "Shopee Indonesia listing", note: "Another red Arisutea build", pos: "50% 6%", zoom: 1.34},
+    photo: {src: "photos/arisutea-alice.jpg", by: "Nicholas"},
+    paint: {"#f0ece2": "Escape", "#232325": "0 O P K L M Comma Period Slash Minus Equal BracketLeft BracketRight Backslash Semicolon Quote", "#d9393f": "Backspace Enter MetaLeft ArrowDown", "#3c5bb0": "CapsLock AltLeft Space ShiftRight PageUp ArrowRight", "#2f6b40": "ShiftLeft Delete ArrowLeft", "#f0a92e": "Tab AltRight PageDown ArrowUp", "#ea6f93": "ControlLeft"},
     about: "An open-source Alice board. It grew out of FateNozomi's Arisu, which added arrow keys to the original Alice idea.",
-    switches: [{n: 73, name: "KTT Rose", sw: "Rose"}],
+    switches: [{n: 66, name: "KTT Rose", sw: "Rose"}],
     keycaps: "Aifei GMK Motif Clone",
     stab: "cherry-screw",
     stabs: "Cherry Screw In Stabs",
@@ -252,7 +256,9 @@ const BUILDS = [
     layout: "60",
     size: "60%",
     case: ["#17181a", 1],
-    photo: {src: "https://www.links.co.jp/wp-content/uploads/2025/02/MAD60HE-3.png", by: "Links International", note: "Shown in the stock case, not the Tina"},
+    photo: {src: "photos/mad60he.jpg", by: "Nicholas"},
+    ink: "#e2453f",
+    paint: {"#2b2527": "Escape"},
     about: "The Hall effect PCB from a Madlions Mad60HE, moved out of its stock case and into an aluminium Tina.",
     switches: [{n: 61, name: "Duhuk Herz", sw: "Herz"}],
     keycaps: "MW Heresy",
@@ -275,6 +281,8 @@ const BUILDS = [
     size: "60%",
     case: ["#83512e", 1],
     wood: true,
+    photo: {src: "photos/katana60.jpg", by: "Nicholas"},
+    paint: {"#7c3429": "Escape", "#85836f": "Backslash", "#3b3c41": "Home ScrollLock ShiftLeft @49 Space @51 ArrowUp Delete PrintScreen @65 @66 ArrowLeft ArrowDown ArrowRight"},
     about: "Both hands get the same stagger, mirrored down the middle. RominRonin designed it, and CandyKeys sold the PCB.",
     switches: [{n: 68, name: "Durock Anubis", sw: "Anubis"}, {n: 2, name: "C3 Tangerines", sw: "Tangerine"}],
     keycaps: "DSA Dolch",
@@ -327,7 +335,7 @@ const BUILDS = [
     material: "Aluminium",
     plate: "Polypropylene",
     mount: "PCB gasket",
-    pcb: "1.5mm Wireless 3 mode",
+    pcb: "1.6mm Wireless 3 mode",
     mode: "Bluetooth, 2.4GHz, wired",
     qmk: "Yes",
     kit: {size: "360 × 114 × 33 mm", weight: 1800, wnote: "built", angle: "9°", battery: "2 × 2000 mAh", price: "Rp2.650.000"}
@@ -355,7 +363,8 @@ const SWITCHES = {
   "Mad60HE stock": {maker: "Madlions", type: "Hall effect", note: "Only works in Hall effect boards."},
   "Topre 45g": {maker: "Topre", type: "Electro-capacitive", act: 45, travel: 4, note: "Rubber dome over a spring."},
   "Tangerine": {maker: "C3 Equalz", type: "Linear"},
-  "Cerulean": {maker: "Durock", type: "Tactile"},
+  "Cerulean": {maker: "Durock", type: "Tactile", bottom: 65, note: "Blue-tinted housing with gold springs.", photo: {src: "photos/cerulean.jpg", by: "Nicholas"}},
+  "Ink Red": {maker: "Gateron", type: "Linear", note: "See-through red housing.", photo: {src: "photos/ink-red.jpg", by: "Nicholas"}},
   "Blue Balloon": {maker: "TBcats"},
   "Royal": {maker: "Hiexa"},
   "Raspberry": {maker: "NuPhy"}
@@ -367,7 +376,8 @@ const SUPPLY = [
   {sw: "Glacier Panda", qty: 100},
   {sw: "Herz", qty: 4},
   {sw: "Anubis", qty: 5},
-  {sw: "Cerulean", qty: 3},
+  {sw: "Cerulean", qty: 10},
+  {sw: "Ink Red", qty: 20},
   {sw: "Black", qty: 8},
   {sw: "Type A", qty: 79},
   {sw: "Holy Panda", qty: 31},

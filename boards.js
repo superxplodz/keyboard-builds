@@ -14,30 +14,36 @@ const LAYOUTS = (() => {
   const nav = { z: 'nav' }, frow = { z: 'frow' };
   const top = [ones(13), 2], q = [1.5, ones(12), 1.5], a = [1.75, ones(11), 2.25], mods = [1.25, 1.25, 1.25, 6.25];
 
+  // Both TKLs here have an F13 key. They only differ in the bottom row.
+  const tkl = low => [[0, frow, 1, -.25, ones(4), -.25, ones(4), -.25, ones(4), -.25, 1, -.25, ones(3)], [1.25, ...top, -.25, nav, ones(3)], [2.25, ...q, -.25, nav, ones(3)],
+    [3.25, ...a], [4.25, 2.25, ones(10), 2.75, -1.25, nav, 1], [5.25, ...low, -.25, nav, ones(3)]];
+
   const corneHalf = () => {
     const drop = [.37, .37, .12, 0, .12, .24], keys = [];
     drop.forEach((d, x) => [0, 1, 2].forEach(r => keys.push({ x, y: r + d, w: 1 })));
     return [...keys, { x: 3.5, y: 3.18, w: 1 }, ...turn([{ x: 0, y: 0, w: 1 }], 4.62, 3.2, 14), ...turn([{ x: 0, y: -.25, w: 1, h: 1.5 }], 5.68, 3.5, 26)];
   };
   const flip = (keys, W) => keys.map(k => k.r ? { ...k, x: -k.x - k.w, ox: W - k.ox, r: -k.r } : { ...k, x: W - k.x - k.w });
-  const aliceInner = turn(rows([[0, ones(5)], [1, -.4, ones(4)], [2, -.65, ones(4)], [3, -1.1, ones(4)], [4, -.9, 1.5, 2, 1.25]]), 3.75, -.35, 11);
 
   return {
-    tkl: { keys: rows([[0, frow, 1, -1, ones(4), -.5, ones(4), -.5, ones(4), -.25, ones(3)], [1.25, ...top, -.25, nav, ones(3)], [2.25, ...q, -.25, nav, ones(3)],
-      [3.25, ...a], [4.25, 2.25, ones(10), 2.75, -1.25, nav, 1], [5.25, ...mods, ones(4).map(() => 1.25), -.25, nav, ones(3)]]) },
-    75: { keys: rows([[0, 1, -.25, ones(4), -.25, ones(4), -.25, ones(4)], [1.25, ...top, -.25, 1], [2.25, ...q, -.25, 1], [3.25, ...a, -.25, 1],
-      [4.25, 2.25, ones(10), 1.75, 1, -.25, 1], [5.25, ...mods, ones(5), -.25, 1]]) },
+    tkl: { keys: rows(tkl([...mods, ones(4).map(() => 1.25)])) },
+    tkl7: { keys: rows(tkl([1.5, 1, 1.5, 7, 1.5, 1, 1.5])) },
+    75: { keys: rows([[0, 1, -.5, ones(4), -.5, ones(4), -.5, ones(4), -.5, 1], [1.25, ...top, 1], [2.25, ...q, 1], [3.25, ...a, 1],
+      [4.25, 2.25, ones(10), 1.75, 1], [5.25, 1.5, 1, 1.5, 7, 1.5, -.5, ones(3)]]) },
     65: { keys: rows([[0, ...top, 1], [1, ...q, 1], [2, ...a, 1], [3, 2.25, ones(10), 1.75, 1, 1], [4, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
     poly: { keys: rows([[0, 1, -.25, ...top, -.25, 1], [1, 1, -.25, ...q, -.25, 1], [2, 1, -.25, ...a, -.25, 1], [3, -1.25, 2.25, ones(10), 1.75, 1],
       [4, -1.25, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
     60: { keys: rows([[0, ...top], [1, ...q], [2, ...a], [3, 2.25, ones(10), 2.75], [4, ...mods, ones(4).map(() => 1.25)]]) },
     hhkb: { keys: rows([[0, ones(15)], [1, ...q], [2, ...a], [3, 2.25, ones(10), 1.75, 1], [4, -1.5, 1, 1.5, 7, 1.5, 1]]), box: [0, 0, 15, 5] },
-    katana: { keys: rows([[0, ones(15)], [1, 1.5, ones(5), 1, 1, ones(5), 1.5], [2, 1.75, ones(5), 1.5, ones(5), 1.75], [3, 2, ones(5), 1, ones(5), 2],
-      [4, 1.25, 1.25, 1.25, 2.25, 1, 1, 1, 2.25, 1.25, 1.25, 1.25]]) },
+    katana: { keys: rows([[0, ones(15)], [1, 1.5, ones(12), 1.5], [2, 1.25, ones(5), 1.25, 1.25, ones(5), 1.25], [3, ones(15)],
+      [4, 1, 1.25, 1.25, 1.25, 2.25, 1, 2, ones(5)]]) },
+    // Measured from a photo of the real board.
     alice: { hull: true, keys: [
-      ...rows([[.25, 1, -.25, 1, 1], [1.25, -1, 1.5, 1], [2.25, -.75, 1.75, 1], [3.25, -.5, 2.25, 1], [4.25, -.5, 1.5]]),
-      ...aliceInner, ...flip(aliceInner, 18.6),
-      ...rows([[.25, -15.35, 2, -.25, 1], [1.25, -15.1, 1, 1.5, 1], [2.25, -15.1, 2.25, -.25, 1], [3.25, -14.85, 1.75, 1], [4.25, -15.6, ones(3)]])] },
+      ...rows([[0, -.55, ones(3)], [1, -.35, 1.5, 1], [2, -.18, 1.75, 1], [3, 2.25, 1], [4, 1.5]]),
+      ...turn([0, -.5, -.25, .25, .25].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [1.5, 2, 1]]], x)), 3.71, .09, 12),
+      ...turn([-4, -4.5, -4.25, -3.75, -4.3].flatMap((x, y) => rows([[y, y < 4 ? ones(4) : [2.75, 1.5]]], x)), 11.62, .09, -12),
+      ...rows([[0, -11.87, 1, 1, 2], [1, -11.6, ones(3), 1.5], [2, -12.1, 1, 1, 2.25], [3, -12.5, 1, 1.75, -.2, 1], [4.1, -14.45, ones(3)]]),
+      ...rows([[-.27, -16, 1], [.73, -16.25, 1], [1.73, -16.45, 1]])] },
     corne: { wrap: true, keys: [...corneHalf(), ...flip(corneHalf(), 16)] }
   };
 })();
@@ -47,13 +53,15 @@ const CODES = (() => {
   const w = s => s.split(' ').map(x => x === '-' ? '' : /^[A-Z]$/.test(x) ? 'Key' + x : /^\d$/.test(x) ? 'Digit' + x : x);
   const n = '1 2 3 4 5 6 7 8 9 0 Minus Equal', num = `Escape ${n} Backspace`, q = 'Tab Q W E R T Y U I O P BracketLeft BracketRight', a = 'CapsLock A S D F G H J K L Semicolon Quote Enter', z = 'ShiftLeft Z X C V B N M Comma Period Slash ShiftRight', m = 'ControlLeft MetaLeft AltLeft Space', F = 'Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12', arr = 'ArrowLeft ArrowDown ArrowRight';
   return {
-    tkl: w(`${F} PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ContextMenu ControlRight ${arr}`),
-    75: w(`${F} Backquote ${n} Backspace Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ControlRight ${arr}`),
+    tkl: w(`${F} F13 PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ContextMenu ControlRight ${arr}`),
+    tkl7: w(`${F} F13 PrintScreen ScrollLock Pause Backquote ${n} Backspace Insert Home PageUp ${q} Backslash Delete End PageDown ${a} ${z} ArrowUp ${m} AltRight MetaRight ControlRight ${arr}`),
+    75: w(`${F} PrintScreen Backquote ${n} Backspace Home ${q} Backslash Delete ${a} PageUp ${z} ArrowUp ${m} AltRight ${arr}`),
     65: w(`${num} Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ${arr}`),
     poly: w(`- ${num} Delete - ${q} Backslash Home - ${a} PageUp ${z} ArrowUp ${m} AltRight - ${arr}`),
     60: w(`${num} ${q} Backslash ${a} ${z} ${m} AltRight MetaRight ContextMenu ControlRight`),
     hhkb: w(`Escape ${n} Backslash Backquote ${q} Backspace ControlLeft ${a.slice(9)} ${z} - AltLeft MetaLeft Space MetaRight AltRight`),
-    katana: w(`Escape 1 2 3 4 5 - - - 6 7 8 9 0 Backspace Tab Q W E R T - - Y U I O P BracketLeft CapsLock A S D F G - H J K L Semicolon Enter ShiftLeft Z X C V B - N M Comma Period Slash ShiftRight ControlLeft MetaLeft AltLeft Space - - - Space AltRight MetaRight ControlRight`),
+    katana: w(`Escape 1 2 3 4 5 6 Home 7 8 9 0 Minus Equal ScrollLock Tab Q W E R T BracketLeft BracketRight Y U I O P Backslash ControlLeft A S D F G MetaLeft ControlRight H J K L Semicolon - ShiftLeft Z X C V B - Space - N M Comma Period ArrowUp Slash Delete AltRight MetaRight AltLeft Enter PrintScreen Backspace - - ArrowLeft ArrowDown ArrowRight`),
+    alice: w(`Escape 1 2 Tab Q CapsLock A ShiftLeft Z ControlLeft 3 4 5 6 W E R T S D F G X C V B AltLeft Space MetaLeft 7 8 9 0 Y U I O H J K L N M Comma Period Space AltRight Minus Equal Backspace P BracketLeft BracketRight Backslash Semicolon Quote Enter Slash ShiftRight ArrowUp ArrowLeft ArrowDown ArrowRight Delete PageUp PageDown`),
     corne: w(`Tab CapsLock ShiftLeft Q A Z W S X E D C R F V T G B MetaLeft - Space Backspace Quote Escape P Semicolon Slash O L Period I K Comma U J M Y H N AltRight - Enter`)
   };
 })();
@@ -85,13 +93,15 @@ function drawBoard(b, W, H, zones, caps, letters) {
     : L.hull ? `<path d="M${hullOf(pts).map(p => p.map(f).join(' ')).join('L')}Z"/>` : `<rect x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}"/>`;
   const body = (fill, extra = '') => `<g fill="${fill}" stroke="${fill}" stroke-width="${P * 2}" stroke-linejoin="round" ${extra}>${shape()}</g>`;
   const grain = b.wood ? `<g stroke="#5b3318" stroke-width=".05" fill="none" opacity=".7">${[-.28, -.12].map(y => `<path d="M-.3 ${y}q4 .12 8 0t7.6 0M-.3 ${5.2 + y * -.3}q5 -.1 9 0t6.6 0"/>`).join('')}</g>` : '';
-  const codes = letters && CODES[b.layout] || [];
+  const codes = CODES[b.layout] || [], paint = {};
+  // paint: a colour, then the keys that have it. @5 is the sixth key, for keys that do nothing.
+  for (const [c, ks] of Object.entries(!zones && b.paint || {})) for (const k of ks.split(' ')) paint[/^[A-Z]$/.test(k) ? 'Key' + k : /^\d$/.test(k) ? 'Digit' + k : k] = c;
   const keys = L.keys.map((k, i) => {
     const kh = k.h || 1, mod = k.w !== 1 && k.w < 6, z = zones && k.z;
     const accent = k === L.keys[0] || (k.w === 2.25 && k.x > 10);
-    const c = !z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '';
-    const code = codes[i] || '', ch = letters === 'print' && code ? letterOf(code) : '';
-    return `<g${at(k)}${code ? ` data-k="${code}"` : ''}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/>${ch ? `<text x="${f(k.x + .26)}" y="${f(k.y + .43)}" fill="${c && dark(c) ? '#fff' : '#1b2a25'}">${ch === '<' ? '&lt;' : ch}</text>` : ''}</g>`;
+    const c = paint[codes[i]] || paint['@' + i] || (!z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '');
+    const code = letters && codes[i] || '', ch = letters === 'print' && code ? letterOf(code) : '';
+    return `<g${at(k)}${code ? ` data-k="${code}"` : ''}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx=".13"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx=".11"/>${ch ? `<text x="${f(k.x + .26)}" y="${f(k.y + .43)}" fill="${b.ink || (c && dark(c) ? '#fff' : '#1b2a25')}">${ch === '<' ? '&lt;' : ch}</text>` : ''}</g>`;
   }).join('');
   return `<svg class="board" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="translate(${f(dx)} ${f(dy)})">
     <g transform="translate(.1 .2)" opacity="${op < 1 ? .16 : .3}">${body('#04201a')}</g>
