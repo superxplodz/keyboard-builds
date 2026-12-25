@@ -18,7 +18,7 @@ const says = x => x ? `<p class="says"><b>Alexotos</b> ${esc(x.text)} <a href="$
 // A photo that fails to load is swapped for the drawing of the same board.
 const photo = (p, alt, b, eager) => p ? `<span class="ph"><img src="${esc(p.src)}" alt="${esc(alt)}" data-b="${b ? b.id : ''}" ${eager ? '' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" style="${p.pos ? `object-position:${p.pos};` : ''}${p.zoom ? `scale:${p.zoom};transform-origin:${p.pos}` : ''}"></span>` : drawn(b);
 const drawn = b => `<span class="ph draw">${mat(b, 15)}</span>`;
-addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG') return; if (el.dataset.p) { el.outerHTML = PARTS.icon(el.dataset.p, el.dataset.t); return; } if (!el.dataset.b) return; const b = BUILDS.find(x => x.id === el.dataset.b), ph = el.closest('.ph'); if (b && ph) ph.outerHTML = drawn(b); }, true);
+addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG') return; if (el.dataset.p) { el.outerHTML = PARTS.icon(el.dataset.p, el.dataset.t); return; } if (!el.dataset.b) return; const b = BUILDS.find(x => x.id === el.dataset.b), ph = el.closest('.ph'); if (b && ph) { if (ph.nextElementSibling?.className === 'src') ph.nextElementSibling.remove(); ph.outerHTML = drawn(b); } }, true);
 const credit = p => p ? `<p class="src">Photo: ${esc(p.by)}${p.note ? `. ${esc(p.note)}.` : ''}</p>` : '';
 
 /* ---------- builds list ---------- */
