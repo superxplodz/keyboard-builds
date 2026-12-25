@@ -19,6 +19,7 @@
 const BUILDS = [
   {
     id: "tiger80-lite",
+    got: "By April 2024",
     alex: {text: "Calls it a huge hit when it came out.", url: "https://www.alexotos.com/classic-tkl-review/"},
     board: "Tiger80 Lite",
     maker: "KBDfans",
@@ -66,6 +67,7 @@ const BUILDS = [
   },
   {
     id: "mmd-ar60-he",
+    got: "Case in December 2025",
     board: "AR60 HE Tina",
     maker: "KBDfans",
     colorway: "Black",
@@ -88,6 +90,7 @@ const BUILDS = [
   },
   {
     id: "agar",
+    got: "January 2026",
     board: "Agar",
     maker: "KBDfans",
     colorway: "Transparent PC",
@@ -136,6 +139,7 @@ const BUILDS = [
   },
   {
     id: "hhkb-pro-2",
+    got: "By March 2020",
     board: "HHKB Pro 2",
     maker: "PFU",
     colorway: "White",
@@ -228,6 +232,7 @@ const BUILDS = [
   },
   {
     id: "arisutea-alice",
+    got: "By December 2025",
     board: "Arisutea Alice",
     maker: "FateNozomi",
     colorway: "Red",
@@ -270,6 +275,7 @@ const BUILDS = [
   },
   {
     id: "katana60",
+    got: "By August 2020",
     board: "Katana60 v1",
     maker: "RominRonin",
     colorway: "Brown",
@@ -420,6 +426,7 @@ const BUILDS = [
   },
   {
     id: "dolice",
+    got: "November 2026",
     board: "Dolice",
     maker: "Linworks × KLC",
     colorway: "Silver",
@@ -443,6 +450,7 @@ const BUILDS = [
   },
   {
     id: "bbok60",
+    got: "May 2026",
     board: "BBOK60",
     colorway: "Purple",
     layout: "60",
