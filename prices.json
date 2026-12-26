@@ -712,6 +712,20 @@
         "cur": "IDR",
         "amount": 1450000
       }
+    },
+    "kc:PBTFans Soul Blossom": {
+      "at": 1798295763816,
+      "price": {
+        "cur": "IDR",
+        "amount": 459000
+      }
+    },
+    "kc:PBTFans Spark Dark R2": {
+      "at": 1798295763816,
+      "price": {
+        "cur": "IDR",
+        "amount": 405000
+      }
     }
   }
 }
