@@ -734,6 +734,21 @@
         "amount": 614110
       },
       "note": "Bought 61"
+    },
+    "kc:GMK Avanguardia": {
+      "at": 1798296432832,
+      "price": {
+        "cur": "EUR",
+        "amount": 100
+      }
+    },
+    "kc:DSA Dolch": {
+      "at": 1798296432832,
+      "price": {
+        "cur": "EUR",
+        "amount": 20
+      },
+      "note": "Price is a guess"
     }
   }
 }
