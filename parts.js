@@ -28,7 +28,7 @@ const PARTS = (() => {
   function all() {
     const own = PRICES.parts();
     const known = base.map(p => { const o = own[p.id]; return o ? { ...p, ...(o.qty != null ? { qty: o.qty } : {}), price: o.price, note: o.note, status: o.status, sold: o.sold, photo: o.photo ? { src: o.photo } : p.photo } : p; });
-    const added = Object.entries(own).filter(([k, o]) => k.startsWith('c:') && !o.gone && KINDS[o.kind]).map(([id, o]) => ({ id, own: true, kind: o.kind, name: o.name, maker: o.maker, type: o.type, line: [o.maker, o.type].filter(Boolean).join(', '), note: o.note, photo: o.photo ? { src: o.photo } : null, qty: o.qty || 0, price: o.price, status: o.status, sold: o.sold, on: (o.on || []).filter(board) }));
+    const added = Object.entries(own).filter(([k, o]) => k.startsWith('c:') && !o.gone && KINDS[o.kind]).map(([id, o]) => ({ id, own: true, kind: o.kind, name: o.name, maker: o.maker, type: o.type, line: [o.maker, o.type].filter(Boolean).join(', '), note: o.note, photo: o.photo ? { src: o.photo, by: /apos-audio/.test(o.photo) ? 'Apos' : '' } : null, qty: o.qty || 0, price: o.price, status: o.status, sold: o.sold, on: (o.on || []).filter(board) }));
     return [...known, ...added].map(placed);
   }
   const get = id => all().find(p => p.id === id);

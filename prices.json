@@ -183,12 +183,17 @@
       ]
     },
     "corne-parallax": {
-      "at": 1798295275998,
+      "at": 1798295630503,
       "lines": [
         {
-          "what": "Board and parts, about",
+          "what": "Parallax case",
           "cur": "IDR",
-          "amount": 736250
+          "amount": 1403705
+        },
+        {
+          "what": "Corne v3",
+          "cur": "IDR",
+          "amount": 550000
         }
       ]
     },
@@ -317,7 +322,7 @@
       }
     },
     "c:hanami-hiragana": {
-      "at": 1798211919343,
+      "at": 1798295630503,
       "kind": "keycaps",
       "name": "GMK Hanami Dango Hiragana",
       "type": "Japanese letters kit",
@@ -328,7 +333,7 @@
         "cur": "EUR",
         "amount": 18.75
       },
-      "photo": "https://keebs.xtrem21.biz.id/photos/hiragana.jpg",
+      "photo": "https://cdn.shopify.com/s/files/1/0225/2721/3642/files/apos-audio-gmk-keycaps-gmk-hanami-dango-keycap-set-39043773366508.png?v=1741112114&width=1200&height=430&crop=center",
       "note": "On the letters. A few caps are left in the tray"
     },
     "c:desko": {
@@ -699,6 +704,13 @@
       "price": {
         "cur": "IDR",
         "amount": 223025
+      }
+    },
+    "kc:GMK Oblivion": {
+      "at": 1798295630503,
+      "price": {
+        "cur": "IDR",
+        "amount": 1450000
       }
     }
   }
