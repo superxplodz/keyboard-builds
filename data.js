@@ -6,6 +6,7 @@
      case       [colour, opacity]. Below 1 the mat shows through (clear cases)
      photo      src, by (credit), note. For your own photo: src: 'photos/agar.jpg', by: 'Nicholas'
      switches   n, name, sw (a key in SWITCHES), where and zone (frow, nav) are optional
+     bare       a photo with the keycaps off, shown under the switches
      keycaps    a key in KEYCAPS
      mix        more keys in KEYCAPS, when a board wears several sets. capLine is how the mix is named, capColors its colours in the drawing
      stab       a key in STABS
@@ -296,7 +297,8 @@ const BUILDS = [
     photo: {src: "photos/katana60.jpg", by: "Nicholas"},
     paint: {"#7c3429": "Escape", "#85836f": "Backslash", "#3b3c41": "Home ScrollLock ShiftLeft @49 Space @51 ArrowUp Delete PrintScreen @65 @66 ArrowLeft ArrowDown ArrowRight"},
     about: "Both hands get the same stagger, mirrored down the middle. RominRonin designed it, and CandyKeys sold the PCB.",
-    switches: [{n: 68, name: "Durock Anubis", sw: "Anubis"}, {n: 2, name: "C3 Tangerines", sw: "Tangerine"}],
+    switches: [{n: 68, name: "Durock Anubis", where: "rest of the board", sw: "Anubis"}, {n: 2, name: "C3 Tangerines", where: "two long thumb keys", zone: "long", sw: "Tangerine"}],
+    bare: {src: "photos/katana60-switches.jpg", by: "Nicholas", note: "With the keycaps off"},
     keycaps: "DSA Dolch",
     stab: "stock",
     stabs: "Stock",
@@ -305,7 +307,7 @@ const BUILDS = [
     mount: "Tray",
     pcb: "Solder Katana60v1",
     mode: "Wired",
-    qmk: "QMK only"
+    qmk: "Yes"
   },
   {
     id: "bakeneko65",

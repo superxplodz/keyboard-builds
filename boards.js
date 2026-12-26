@@ -11,7 +11,7 @@ const LAYOUTS = (() => {
     });
   });
   const turn = (keys, ox, oy, r) => keys.map(k => ({ ...k, ox, oy, r }));
-  const nav = { z: 'nav' }, frow = { z: 'frow' };
+  const nav = { z: 'nav' }, frow = { z: 'frow' }, long = { z: 'long' }, rest = { z: '' };
   const top = [ones(13), 2], q = [1.5, ones(12), 1.5], a = [1.75, ones(11), 2.25], mods = [1.25, 1.25, 1.25, 6.25];
 
   // Both TKLs here have an F13 key. They only differ in the bottom row.
@@ -40,7 +40,7 @@ const LAYOUTS = (() => {
     60: { keys: rows([[0, ...top], [1, ...q], [2, ...a], [3, 2.25, ones(10), 2.75], [4, ...mods, ones(4).map(() => 1.25)]]) },
     hhkb: { keys: rows([[0, ones(15)], [1, ...q], [2, ...a], [3, 2.25, ones(10), 1.75, 1], [4, -1.5, 1, 1.5, 7, 1.5, 1]]), box: [0, 0, 15, 5] },
     katana: { keys: rows([[0, ones(15)], [1, 1.5, ones(12), 1.5], [2, 1.25, ones(5), 1.25, 1.25, ones(5), 1.25], [3, ones(15)],
-      [4, 1, 1.25, 1.25, 1.25, 2.25, 1, 2, ones(5)]]) },
+      [4, 1, 1.25, 1.25, 1.25, long, 2.25, rest, 1, long, 2, rest, ones(5)]]) },
     // Measured from a photo of the real board.
     alice: { hull: true, keys: [
       ...rows([[0, -.55, ones(3)], [1, -.35, 1.5, 1], [2, -.18, 1.75, 1], [3, 2.25, 1], [4, 1.5]]),
