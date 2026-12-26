@@ -9,12 +9,17 @@
   },
   "items": {
     "bakeneko65": {
-      "at": 2,
+      "at": 1798295064114,
       "lines": [
         {
           "what": "Kit",
           "cur": "GBP",
           "amount": 131.24
+        },
+        {
+          "what": "PCBSnap silicones, with shipping",
+          "cur": "IDR",
+          "amount": 93685
         }
       ]
     },
