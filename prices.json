@@ -726,6 +726,14 @@
         "cur": "IDR",
         "amount": 405000
       }
+    },
+    "sw:Raeds HE": {
+      "at": 1798295897106,
+      "price": {
+        "cur": "IDR",
+        "amount": 614110
+      },
+      "note": "Bought 61"
     }
   }
 }
