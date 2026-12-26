@@ -2,7 +2,7 @@
    items: one per board, { at, lines: [{ what, cur, amount }], worth, status, sold }. worth is in rupiah.
    status: sale, sold or want. Left out means owned. sold: { net, on }, net in rupiah after fees, on as 2026-08-29. Parts use the same two.
    parts: changes to a part, or a part added on the site, { at, price: { cur, amount }, qty, note, ... }.
-   A part on two boards has its price split between them.
+   A part on two boards has its price split between them, and switches are split by how many each board uses.
    Edits are kept in this browser. With a GitHub token they are also written to prices.json. */
 const PRICES = (() => {
   const REPO = 'superxplodz/keyboard-builds', FILE = `https://api.github.com/repos/${REPO}/contents/prices.json`;
@@ -21,7 +21,9 @@ const PRICES = (() => {
   const worth = id => items[id]?.worth || 0;
   const cost = p => p.price ? inRp(p.price) : 0;
   const paidOn = id => PARTS.all().filter(p => p.price && p.on.includes(id));
-  const spent = id => kit(id) + paidOn(id).reduce((t, p) => t + cost(p) / p.on.length, 0);
+  const used = (id, p) => (BUILDS.find(b => b.id === id)?.switches || []).reduce((t, s) => t + ('sw:' + s.sw === p.id ? s.n || 0 : 0), 0);
+  const share = (id, p) => { const n = p.kind === 'switches' && p.on.reduce((t, x) => t + used(x, p), 0); return cost(p) * (n ? used(id, p) / n : 1 / p.on.length); };
+  const spent = id => kit(id) + paidOn(id).reduce((t, p) => t + share(id, p), 0);
   const status = id => items[id]?.status || 'own', sold = id => items[id]?.sold;
   const have = o => !['sold', 'want'].includes(o); // still here, for sale or not
   // Boards that are still here. Sold and wanted ones stay out of every count and total.
@@ -70,7 +72,7 @@ const PRICES = (() => {
   function sheet(id) {
     const b = BUILDS.find(x => x.id === id), row = (k, v, c = '') => `<div class="${c}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
     const own = PARTS.all().filter(p => p.on.includes(id) && !p.free), w = worth(id);
-    const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.on.length > 1 ? `${rp(cost(p) / p.on.length)}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
+    const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.on.length > 1 ? `${rp(share(id, p))}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
     return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${own.map(part).join('')}${has(id) ? row('Total', rp(spent(id)), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}${sold(id)?.net ? row('Sold for', rp(sold(id).net)) + (has(id) ? row(sold(id).net < spent(id) ? 'Loss' : 'Profit', gain(sold(id).net - spent(id)), 'total') : '') : ''}</dl>
     ${has(id) ? '<p class="tip">Total uses today\'s exchange rate.</p>' : b?.kit?.price ? `<p class="tip">Shops listed the kit at ${esc(b.kit.price)}.</p>` : ''}
     <button type="button" class="btn" data-price="${id}">Edit price and status</button>`;

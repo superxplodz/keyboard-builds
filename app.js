@@ -19,6 +19,8 @@ const says = x => x ? `<p class="says"><b>Alexotos</b> ${esc(x.text)} <a href="$
 const photo = (p, alt, b, eager) => p ? `<span class="ph"><img src="${esc(p.src)}" alt="${esc(alt)}" data-b="${b ? b.id : ''}" ${eager ? '' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" style="${p.pos ? `object-position:${p.pos};` : ''}${p.zoom ? `scale:${p.zoom};transform-origin:${p.pos}` : ''}"></span>` : drawn(b);
 const drawn = b => `<span class="ph draw">${mat(b, 15)}</span>`;
 addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG') return; if (el.dataset.p) { el.outerHTML = PARTS.icon(el.dataset.p, el.dataset.t); return; } if (!el.dataset.b) return; const b = BUILDS.find(x => x.id === el.dataset.b), ph = el.closest('.ph'); if (b && ph) { if (ph.nextElementSibling?.className === 'src') ph.nextElementSibling.remove(); ph.outerHTML = drawn(b); } }, true);
+const line = p => `Photo: ${p.by}.${p.note ? ` ${p.note}.` : ''}`;
+const zoom = (p, html) => p ? `<button type="button" class="zoom" data-zoom="${esc(line(p))}" aria-label="See the photo full size">${html}</button>` : html;
 const credit = p => p ? `<p class="src">Photo: ${esc(p.by)}${p.note ? `. ${esc(p.note)}.` : ''}</p>` : '';
 
 /* ---------- builds list ---------- */
@@ -101,18 +103,33 @@ const filesOf = b => {
 function showBuild(b) {
   const row = have(status(b.id)) ? mine() : BUILDS.filter(x => !have(status(x.id))), at = row.indexOf(b), prev = row[(at + row.length - 1) % row.length], next = row[(at + 1) % row.length], gone = PRICES.sold(b.id), zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
   $('v-build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
-  <div class="show"><div>${photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b, true)}${credit(b.photo)}</div>
+  <div class="show"><div>${zoom(b.photo, photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b, true))}${credit(b.photo)}</div>
   <div><h1 tabindex="-1">${esc(b.board)}</h1><p class="sub">${esc(who(b))}</p>${label(b) ? `<p class="state">${label(b)}${status(b.id) === 'sold' ? esc(PRICES.saleLine(PRICES.has(b.id) ? PRICES.spent(b.id) : null, gone || {})) : ''}</p>` : ''}${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}.</p>` : ''}${says(b.alex)}</div></div>
   <div class="sheet"><div><section><h2>Switches</h2>${b.switches.length ? '' : '<p class="tip">Not noted yet.</p>'}<ul class="sw">${b.switches.map(s => {
     const w = SWITCHES[s.sw] || {}, spare = PARTS.spare('sw:' + s.sw), bits = [feel(w), [s.where && `On the ${s.where}`, spare > 0 && `${spare}\u00a0spare`].filter(Boolean).join(', '), w.shop && `Shop price ${w.shop}`].filter(Boolean);
     const p = PARTS.get('sw:' + s.sw), ph = p?.photo;
     return `<li><b>${s.n || ''}</b><button type="button" class="shot" data-part="${esc('sw:' + s.sw)}" aria-label="${esc(s.name)}">${p ? PARTS.pic(p) : ''}</button><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${[...bits, ph?.by && `Photo: ${ph.by}`].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}</div></li>`; }).join('')}</ul>
-    <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}${b.bare ? `<span class="ph bare"><img src="${esc(b.bare.src)}" alt="${esc(b.board)} with the keycaps off" loading="lazy" decoding="async"></span>${credit(b.bare)}` : ''}</section>
+    <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}${b.bare ? `${zoom(b.bare, `<span class="ph bare"><img src="${esc(b.bare.src)}" alt="${esc(b.board)} with the keycaps off" loading="lazy" decoding="async"></span>`)}${credit(b.bare)}` : ''}</section>
   ${PARTS.onBoard(b)}</div>
   <div>${group('Specs', [['Layout', b.size], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Got it', b.got], ['Shop price', k.price]], k.note)}${filesOf(b)}</div></div>
   <details class="fold"${open ? ' open' : ''}><summary>Price${PRICES.has(b.id) ? `<span>${PRICES.rp(PRICES.spent(b.id))}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
   <section class="more"><h2>Similar boards</h2><div class="grid">${like(b).map(card).join('')}</div></section>`;
 }
+
+/* ---------- a photo at full size ---------- */
+const view = $('photo'), big = $('photo-img'), stage = $('photo-stage');
+document.addEventListener('click', e => {
+  const z = e.target.closest('[data-zoom]'), img = z?.querySelector('img'); if (!img) return;
+  view.classList.remove('in'); big.alt = img.alt || 'Photo'; big.onerror = () => { big.onerror = null; big.src = img.src; };
+  big.src = img.src.replace(/([?&]width=)\d+/, '$11800'); $('photo-by').textContent = z.dataset.zoom; view.showModal();
+});
+// Tap the photo to zoom in on that spot, tap again to fit it.
+big.onclick = e => {
+  const r = big.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, on = view.classList.toggle('in');
+  if (on) { stage.scrollLeft = big.offsetWidth * x - stage.clientWidth / 2; stage.scrollTop = big.offsetHeight * y - stage.clientHeight / 2; }
+};
+view.onclick = e => { if (e.target !== big) view.close(); };
+view.onclose = () => { big.onerror = null; big.removeAttribute('src'); };
 
 /* ---------- compare ---------- */
 const opts = BUILDS.map(b => `<option value="${b.id}">${esc(b.board)}</option>`).join('');

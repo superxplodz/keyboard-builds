@@ -749,6 +749,21 @@
         "amount": 20
       },
       "note": "Price is a guess"
+    },
+    "sw:Anubis": {
+      "at": 1798297250816,
+      "price": {
+        "cur": "EUR",
+        "amount": 40
+      }
+    },
+    "sw:Obsidian L": {
+      "at": 1798297250816,
+      "price": {
+        "cur": "GBP",
+        "amount": 20
+      },
+      "note": "Estimate. 8 packs of 10 at £2.50"
     }
   }
 }
