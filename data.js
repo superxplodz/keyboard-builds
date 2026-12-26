@@ -612,7 +612,7 @@ const SWITCHES = {
   "Holy Panda": {maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3, alex: {text: "Holy Pandas are the tactile he suggests.", url: "https://www.alexotos.com/introduction-into-keyboards/"}},
   "Invyr Holy Panda": {maker: "Invyr", type: "Tactile", note: "Invyr Panda housing with a Halo stem.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/holy-panda/holy_panda_4_lldcd8/w1600", by: "Milktooth"}},
   "Herz": {maker: "Duhuk", type: "Hall effect", note: "Only works in Hall effect boards."},
-  "Raeds HE": {shop: "US$11.70 a pack", maker: "AEBoards", type: "Hall effect", note: "Only works in Hall effect boards.", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/files/raed.png?v=1784151850&width=700", by: "CannonKeys"}},
+  "Raeds HE": {shop: "US$11.70 a pack", maker: "AEBoards", type: "Hall effect", note: "Only works in Hall effect boards.", photo: {src: "photos/raeds.jpg", by: "the Shopee listing"}},
   "Mad60HE stock": {maker: "Madlions", type: "Hall effect", note: "Only works in Hall effect boards."},
   "Topre 45g": {maker: "Topre", type: "Electro-capacitive", act: 45, travel: 4, note: "Rubber dome over a spring."},
   "Tangerine": {shop: "US$11.70 for 18", maker: "C3 Equalz", type: "Linear", photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02205_e087dd7a-e780-424f-88d1-8e977f6789ba.png?v=1713943935&width=700", by: "iLumKB"}},

@@ -53,7 +53,7 @@ $('q').oninput = $('sort').onchange = list;
 $('chips').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = null; if (el.dataset.f) st.f = el.dataset.f; const x = $('chips').scrollLeft; list(); $('chips').scrollLeft = x; };
 $('reset').onclick = () => { st.f = 'All'; st.facet = null; $('q').value = ''; list(); };
 
-const tiles = () => { $('sum').textContent = `${mine().length} boards, ${sum(mine().map(b => b.total)).toLocaleString('en')} switches installed and ${sum(PARTS.all().filter(p => p.kind === 'switches' && p.here).map(p => p.qty))} loose.${PRICES.any() ? ` ${PRICES.short(PRICES.all())} spent on it.` : ''}`; };
+const tiles = () => { $('sum').textContent = `${mine().length} boards, ${sum(mine().map(b => b.total)).toLocaleString('id-ID')} switches installed and ${sum(PARTS.all().filter(p => p.kind === 'switches' && p.here).map(p => p.qty))} loose.${PRICES.any() ? ` ${PRICES.short(PRICES.all())} spent on it.` : ''}`; };
 
 /* ---------- the board you can type on ---------- */
 const touch = matchMedia('(pointer: coarse)').matches, playable = () => mine().filter(b => CODES[b.layout]);
@@ -132,7 +132,9 @@ $('credits').innerHTML = [...new Set([...BUILDS.map(b => b.photo?.by), ...Object
 
 /* ---------- pages ---------- */
 const TABS = { builds: 'Keyboard builds', parts: 'Parts', stats: 'Compare', prices: 'Prices' };
-function route() {
+const seen = {}; // where each page was scrolled to, so going back lands in the same spot
+function route(e) {
+  const from = e?.oldURL && new URL(e.oldURL).hash.slice(1); if (from != null && from !== 'builds' && !BUILDS.some(x => x.id === from)) seen[from] = scrollY;
   const old = location.hash.slice(1); let h = { bakaneko65: 'bakeneko65', mad60he: 'zoom64', 'hiexa-v76': 'hiexa-v75', bbok60: 'bbox60' }[old] || old; if (h !== old) history.replaceState(null, '', '#' + h); // old links
   if (PARTS.KINDS[h]) { PARTS.show(h); h = 'parts'; }
   const b = BUILDS.find(x => x.id === h), view = b ? 'build' : TABS[h] ? h : 'builds';
@@ -143,7 +145,7 @@ function route() {
   document.title = b ? `${b.board}, keyboard builds` : TABS[view];
   if (b) { showBuild(b); scrollTo(0, 0); $('v-build').querySelector('h1').focus({ preventScroll: true }); }
   else if (view === 'builds' && st.back === -1) { st.back = 0; $('chips').scrollIntoView(); }
-  else scrollTo(0, view === 'builds' ? st.back : 0);
+  else scrollTo(0, view === 'builds' ? st.back : seen[location.hash.slice(1)] || 0);
 }
 addEventListener('hashchange', route);
 let was = '';

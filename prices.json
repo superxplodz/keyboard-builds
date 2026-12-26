@@ -9,7 +9,7 @@
   },
   "items": {
     "bakeneko65": {
-      "at": 1798295064114,
+      "at": 1798296692117,
       "lines": [
         {
           "what": "Kit",
@@ -17,7 +17,7 @@
           "amount": 131.24
         },
         {
-          "what": "PCBSnap silicones, with shipping",
+          "what": "PCBSnap silicones",
           "cur": "IDR",
           "amount": 93685
         }
@@ -74,10 +74,10 @@
       ]
     },
     "nv70": {
-      "at": 1798207351524,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Group buy, three payments",
+          "what": "Group buy (three payments)",
           "cur": "IDR",
           "amount": 2750000
         }
@@ -133,50 +133,50 @@
       }
     },
     "krush65": {
-      "at": 1798210303250,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Board, auction",
+          "what": "Board (auction)",
           "cur": "IDR",
           "amount": 770000
         }
       ]
     },
     "link65": {
-      "at": 1798211195231,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Board and parts, after a refund",
+          "what": "Board and parts (after a refund)",
           "cur": "IDR",
           "amount": 1778745
         }
       ]
     },
     "kbd8x-mkii": {
-      "at": 1798210303250,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Board, auction",
+          "what": "Board (auction)",
           "cur": "IDR",
           "amount": 690000
         }
       ]
     },
     "hhkb-pro-2": {
-      "at": 1798211195231,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Board, from a friend",
+          "what": "Board (from a friend)",
           "cur": "IDR",
           "amount": 1000000
         }
       ]
     },
     "katana60": {
-      "at": 1798211195231,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Board, about",
+          "what": "Board (estimate)",
           "cur": "EUR",
           "amount": 50
         }
@@ -208,10 +208,10 @@
       ]
     },
     "hiexa-v75": {
-      "at": 1798207351524,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Kit, second hand",
+          "what": "Kit (second hand)",
           "cur": "IDR",
           "amount": 450000
         },
@@ -242,10 +242,10 @@
       }
     },
     "neo65": {
-      "at": 1798211648856,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Board, about",
+          "what": "Board (estimate)",
           "cur": "EUR",
           "amount": 150
         }
@@ -282,10 +282,10 @@
       ]
     },
     "agar-mini": {
-      "at": 1798211979379,
+      "at": 1798296692117,
       "lines": [
         {
-          "what": "Kit, Yushakobo retail price",
+          "what": "Kit (Yushakobo retail)",
           "cur": "JPY",
           "amount": 22000
         }

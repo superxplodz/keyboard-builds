@@ -44,7 +44,7 @@ nav a[aria-current]{color:var(--print)}
 .live .s,.live .t,.live text{transition:transform .06s}
 .live .down .t,.live .down text{transform:translateY(.09px)}.live .down .t{fill:#2aa07c}.live .down text{fill:#fff}
 .live-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;max-width:980px;margin:12px auto clamp(40px,7vw,84px);color:var(--soft);font-size:15px}
-.live-bar p{margin:0}.live-bar b{color:var(--text);font-variant-numeric:tabular-nums}.live-bar a{color:var(--text);font-weight:640;margin-right:12px}
+.live-bar p{margin:0}.live-bar b{color:var(--text);font-variant-numeric:tabular-nums}.live-bar a{color:var(--text);font-weight:640;margin-right:12px}.live-bar a,.live-bar .link{display:inline-block;padding:10px 0;margin-block:-10px}
 .btn{min-height:44px;padding:0 18px;border:1.5px solid var(--print);border-radius:6px;background:none;color:var(--print);font-weight:650}
 .btn:hover{background:var(--print);color:var(--on)}
 .tools{display:flex;gap:10px;align-items:center;margin-bottom:12px}
@@ -160,6 +160,7 @@ dialog form .picks input{width:19px;height:19px;flex:none;padding:0;accent-color
 dialog{scroll-padding-bottom:84px}
 /* floating button, message, folds */
 .fab{position:fixed;z-index:6;right:16px;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab{transition:transform .22s}.fab.away:not(:focus-within){transform:translateY(calc(100% + var(--nav) + 40px))}
 .fab-btn{width:58px;height:58px;border:0;border-radius:50%;background:var(--print);color:var(--on);box-shadow:0 4px 14px rgba(17,26,23,.18)}
 .fab-btn svg{display:block;width:28px;height:28px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .18s}.fab.open .fab-btn svg{transform:rotate(45deg)}
 #fab-menu{display:grid;gap:8px}
@@ -201,7 +202,7 @@ dialog{width:min(560px,100vw);max-width:none;max-height:92dvh;margin:auto;paddin
 dialog::backdrop{background:rgba(6,28,23,.72)}
 dialog form{padding:20px var(--gut) 18px}
 dialog form h2{font-size:22px}dialog form .hint{margin:5px 0 14px;color:var(--ink2);font-size:15px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,.8fr) 44px;gap:8px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 72px 116px 32px;gap:6px;margin-bottom:8px}
 .sale{margin-top:14px}
 dialog form input,dialog form select{width:100%;height:46px;padding:0 11px;border:1px solid #a9b8ab;border-radius:6px;background-color:#fff;color:var(--ink);font-size:16px}
 dialog form select{padding-right:24px;background-position:right 8px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2310322a' stroke-width='2'/%3E%3C/svg%3E")}
@@ -233,7 +234,7 @@ footer p{max-width:64ch;margin:0 0 10px}footer ul{margin:0;padding-left:18px;col
   #v-build .show{grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
   .show .ph{margin:0}
   .sheet{grid-template-columns:1fr 1fr}
-  .two{gap:24px}
+  .two{gap:24px}.two .ph{aspect-ratio:2/1}.fab.away:not(:focus-within){transform:none}
 }
 
 .files ul{list-style:none;margin:0;padding:0}.files li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;border-bottom:1px solid var(--line)}.files li small{color:var(--soft,inherit);text-align:right}.files li a{padding-block:12px}

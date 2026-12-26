@@ -177,8 +177,11 @@ const PRICES = (() => {
   $('gh-push').onclick = push;
 
   async function start(fn) {
-    redraw = fn; tidy(); draw();
-    try { const f = await (await fetch('prices.json', { cache: 'no-store' })).json(); merge(f); if (!load('kb-rates') && f.rates) rates = { ...rates, ...f.rates }; draw(); } catch (e) {}
+    redraw = fn; tidy();
+    // Wait for the saved prices, so sold boards don't flash up first. Draw anyway if they are slow.
+    const slow = setTimeout(draw, load('kb-prices') ? 0 : 1500);
+    try { const f = await (await fetch('prices.json', { cache: 'no-store' })).json(); merge(f); if (!load('kb-rates') && f.rates) rates = { ...rates, ...f.rates }; } catch (e) {}
+    clearTimeout(slow); draw();
     if (token) push();
     // Exchange rates once a day. The saved ones are used when this fails.
     if (rates.got !== new Date().toDateString()) try {
