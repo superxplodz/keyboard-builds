@@ -44,12 +44,17 @@
       ]
     },
     "kbd67-lite-r4": {
-      "at": 2,
+      "at": 1798374130257,
       "lines": [
         {
           "what": "Lavender kit",
           "cur": "EUR",
           "amount": 63.5
+        },
+        {
+          "what": "Aluminium case",
+          "cur": "IDR",
+          "amount": 550000
         }
       ]
     },
@@ -288,6 +293,26 @@
           "what": "Kit (Yushakobo retail)",
           "cur": "JPY",
           "amount": 22000
+        }
+      ]
+    },
+    "cendrawasih-alice": {
+      "at": 1798374130257,
+      "lines": [
+        {
+          "what": "Board",
+          "cur": "IDR",
+          "amount": 1200000
+        }
+      ]
+    },
+    "d60-lite": {
+      "at": 1798374208216,
+      "lines": [
+        {
+          "what": "Board with HMX Clouds",
+          "cur": "IDR",
+          "amount": 1000000
         }
       ]
     }
@@ -646,9 +671,9 @@
       }
     },
     "kc:GMK Modern Dolch R2": {
-      "qty": 1,
+      "qty": 0,
       "note": "Alt and Page Down are missing. Shine on the letters",
-      "at": 1798211195231,
+      "at": 1798374130257,
       "price": {
         "cur": "IDR",
         "amount": 700000
@@ -764,6 +789,13 @@
         "amount": 20
       },
       "note": "Estimate. 8 packs of 10 at £2.50"
+    },
+    "kc:MW Asuka R2": {
+      "at": 1798374130257,
+      "price": {
+        "cur": "IDR",
+        "amount": 750000
+      }
     }
   }
 }

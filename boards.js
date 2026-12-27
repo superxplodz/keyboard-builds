@@ -35,6 +35,9 @@ const LAYOUTS = (() => {
     akko75: { keys: [...rows([[0, 1, -.25, ones(4), -.25, ones(4), -.25, ones(4), -.25, 1], [1.25, ...top, -.25, 1], [2.25, ...q, -.25, 1], [3.25, ...a, -.25, 1],
       [4.25, 2.25, ones(10), 1.75, -.25, 1, 1], [5.25, ...mods, ones(3), -.25, ones(3)]]), { x: 15.25, y: 0, w: 1, knob: true }] },
     65: { keys: rows([[0, ...top, 1], [1, ...q, 1], [2, ...a, 1], [3, 2.25, ones(10), 1.75, 1, 1], [4, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
+    // ISO Enter and a split Backspace, zoned by switch like the Neo65.
+    '65iso': { keys: [...rows([[0, ones(16)], [1, 1.5, { z: 'alpha' }, ones(12), rest, -1.5, 1], [2, 1.75, { z: 'alpha' }, ones(11), rest, 1, -1.25, 1],
+      [3, 2.25, { z: 'alpha' }, ones(10), 1.75, { z: 'arrow' }, 1, rest, 1], [4, ...mods, 1.25, 1.25, -.5, { z: 'arrow' }, ones(3)]]), { x: 13.75, y: 1, w: 1.25, h: 2, z: '' }] },
     poly: { keys: rows([[0, 1, -.25, ...top, -.25, 1], [1, 1, -.25, ...q, -.25, 1], [2, 1, -.25, ...a, -.25, 1], [3, -1.25, 2.25, ones(10), 1.75, 1],
       [4, -1.25, ...mods, 1.25, 1.25, -.5, ones(3)]]) },
     60: { keys: rows([[0, ...top], [1, ...q], [2, ...a], [3, 2.25, ones(10), 2.75], [4, ...mods, ones(4).map(() => 1.25)]]) },
@@ -78,6 +81,7 @@ const CODES = (() => {
     75: w(`${F} PrintScreen Backquote ${n} Backspace Home ${q} Backslash Delete ${a} PageUp ${z} ArrowUp ${m} AltRight ${arr}`),
     akko75: w(`${F} Delete Backquote ${n} Backspace Home ${q} Backslash PageUp ${a} PageDown ${z} ArrowUp End ${m} AltRight - ControlRight ${arr} -`),
     65: w(`${num} Delete ${q} Backslash Home ${a} PageUp ${z} ArrowUp PageDown ${m} AltRight - ${arr}`),
+    '65iso': w(`Escape ${n} Backquote Backspace Delete ${q} PageUp ${a.replace(' Enter', '')} Backslash PageDown ${z} ArrowUp End ${m} MetaRight ControlRight ${arr} Enter`),
     poly: w(`- ${num} Delete - ${q} Backslash Home - ${a} PageUp ${z} ArrowUp ${m} AltRight - ${arr}`),
     60: w(`${num} ${q} Backslash ${a} ${z} ${m} AltRight MetaRight ContextMenu ControlRight`),
     hhkb: w(`Escape ${n} Backslash Backquote ${q} Backspace ControlLeft ${a.slice(9)} ${z} - AltLeft MetaLeft Space MetaRight AltRight`),
@@ -122,8 +126,8 @@ function drawBoard(b, W, H, zones, caps, letters) {
   for (const [c, ks] of Object.entries(!zones && b.paint || {})) for (const k of ks.split(' ')) paint[/^[A-Z]$/.test(k) ? 'Key' + k : /^\d$/.test(k) ? 'Digit' + k : k] = c;
   const keys = L.keys.map((k, i) => {
     const kh = k.h || 1, mod = k.w !== 1 && k.w < 6, z = zones && b.switches.some(s => s.zone === k.z) && k.z;
-    const accent = k === L.keys[0] || (k.w === 2.25 && k.x > 10);
-    const c = paint[codes[i]] || paint['@' + i] || (!z && caps ? (accent ? caps[2] : mod ? caps[1] : caps[0]) : '');
+    const accent = !zones && (k === L.keys[0] || (k.w === 2.25 && k.x > 10));
+    const c = paint[codes[i]] || paint['@' + i] || (!z && caps ? (accent ? caps[2] : mod && !zones ? caps[1] : caps[0]) : '');
     const code = letters && codes[i] || '', ch = letters === 'print' && code ? letterOf(code) : '';
     return `<g${at(k)}${code ? ` data-k="${code}"` : ''}${z ? ` class="${z}"` : c ? ` style="--c:${c}" class="own"` : mod ? ' class="mod"' : ''}><rect class="s" x="${f(k.x + .035)}" y="${f(k.y + .035)}" width="${f(k.w - .07)}" height="${f(kh - .07)}" rx="${k.knob ? .46 : .13}"/><rect class="t" x="${f(k.x + .15)}" y="${f(k.y + .08)}" width="${f(k.w - .3)}" height="${f(kh - .32)}" rx="${k.knob ? .35 : .11}"/>${ch ? `<text x="${f(k.x + .26)}" y="${f(k.y + .43)}" fill="${b.ink || (c && dark(c) ? '#fff' : '#1b2a25')}">${ch === '<' ? '&lt;' : ch}</text>` : ''}</g>`;
   }).join('');
