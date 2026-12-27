@@ -579,7 +579,7 @@ const BUILDS = [
     size: "40%",
     case: ["#e9f1f2", 0.42],
     photo: {src: "https://cdn.shopify.com/s/files/1/0532/0880/9633/files/Agarmini_PC2_01_fa0eda85-b35b-4fa2-9565-301a89fa6ebd.webp?v=1766710414&width=1100", by: "Yushakobo", note: "Render, with other keycaps"},
-    about: "The Agar shrunk to 40%, with the same curved case. The spacebar comes split or in one piece.",
+    about: "The Agar shrunk to 40%, with the same curved case. This one has the split spacebar.",
     switches: [{n: 43, name: "Yushakobo Fairy Silent Linear", sw: "Fairy"}],
     keycaps: "PBTFans Vior",
     mix: ["PBTFans Pyga"],
@@ -600,7 +600,7 @@ const BUILDS = [
   {
     id: "cendrawasih-alice",
     board: "Cendrawasih Alice",
-    colorway: "Translucent Red",
+    colorway: "Red",
     layout: "dolice",
     size: "Alice",
     case: ["#7d1f3a", 0.92],
@@ -608,13 +608,14 @@ const BUILDS = [
     paint: {"#2fb58c": "Delete", "#f3f1ef": "PageUp MetaLeft MetaRight Backquote", "#f0741f": "PageDown", "#d42a25": "Backspace"},
     about: "A see-through red Alice with a B key on both halves. Three extra keys sit down the left side.",
     switches: [{n: 66, name: "Gateron SLAY Type A", sw: "Type A"}],
-    keycaps: "MW Asuka R2"
+    keycaps: "MW Asuka R2",
+    material: "Polycarbonate"
   },
   {
     id: "d60-lite",
     board: "D60 Lite",
     maker: "KBDfans",
-    colorway: "Silver",
+    colorway: "Grey",
     layout: "hhkb",
     size: "60%",
     case: ["#a9a6a1", 1],
@@ -625,6 +626,7 @@ const BUILDS = [
     keycaps: "GMK Modern Dolch R2",
     stab: "stock",
     stabs: "From the kit",
+    material: "Aluminium",
     plate: "Polycarbonate",
     mount: "Gasket",
     pcb: "DZ60RGB-WKL Hotswap",
