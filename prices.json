@@ -9,7 +9,7 @@
   },
   "items": {
     "bakeneko65": {
-      "at": 1798296692117,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Kit",
@@ -21,30 +21,33 @@
           "cur": "IDR",
           "amount": 93685
         }
-      ]
+      ],
+      "when": "2023-09"
     },
     "tiger80-lite": {
-      "at": 1798211195231,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board",
           "cur": "EUR",
           "amount": 100
         }
-      ]
+      ],
+      "when": "<2024-04"
     },
     "arisutea-alice": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Kit",
           "cur": "IDR",
           "amount": 453730
         }
-      ]
+      ],
+      "when": "<2025-12"
     },
     "kbd67-lite-r4": {
-      "at": 1798374130257,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Lavender kit",
@@ -56,10 +59,11 @@
           "cur": "IDR",
           "amount": 550000
         }
-      ]
+      ],
+      "when": "2023-09-19"
     },
     "mmd-ar60-he": {
-      "at": 1798211195231,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Tina case",
@@ -76,7 +80,8 @@
           "cur": "IDR",
           "amount": 570000
         }
-      ]
+      ],
+      "when": "2025-12"
     },
     "nv70": {
       "at": 1798296692117,
@@ -104,24 +109,26 @@
       ]
     },
     "dolice": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Barebones",
           "cur": "IDR",
           "amount": 4500000
         }
-      ]
+      ],
+      "when": "2026-11"
     },
     "agar": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board",
           "cur": "IDR",
           "amount": 1422150
         }
-      ]
+      ],
+      "when": "2026-01"
     },
     "gem80": {
       "at": 1798207351524,
@@ -138,24 +145,26 @@
       }
     },
     "krush65": {
-      "at": 1798296692117,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board (auction)",
           "cur": "IDR",
           "amount": 770000
         }
-      ]
+      ],
+      "when": "2026-05-25"
     },
     "link65": {
-      "at": 1798296692117,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board and parts (after a refund)",
           "cur": "IDR",
           "amount": 1778745
         }
-      ]
+      ],
+      "when": "2026-04-18"
     },
     "kbd8x-mkii": {
       "at": 1798296692117,
@@ -168,24 +177,26 @@
       ]
     },
     "hhkb-pro-2": {
-      "at": 1798296692117,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board (from a friend)",
           "cur": "IDR",
           "amount": 1000000
         }
-      ]
+      ],
+      "when": "<2020-03"
     },
     "katana60": {
-      "at": 1798296692117,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board (estimate)",
           "cur": "EUR",
           "amount": 50
         }
-      ]
+      ],
+      "when": "<2020-08"
     },
     "corne-parallax": {
       "at": 1798295630503,
@@ -203,14 +214,15 @@
       ]
     },
     "zoom64": {
-      "at": 1798211648856,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Case",
           "cur": "IDR",
           "amount": 2335410
         }
-      ]
+      ],
+      "when": "2026-07"
     },
     "hiexa-v75": {
       "at": 1798296692117,
@@ -228,7 +240,7 @@
       ]
     },
     "bbox60": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Board",
@@ -244,7 +256,8 @@
       "status": "sold",
       "sold": {
         "net": 982070
-      }
+      },
+      "when": "2026-05"
     },
     "neo65": {
       "at": 1798296692117,
@@ -317,47 +330,52 @@
       ]
     },
     "ymdk-np21": {
-      "at": 1798420780106,
+      "at": 1798423054140,
       "lines": [
         {
           "what": "Kit (estimate)",
           "cur": "EUR",
           "amount": 30.5
         }
-      ]
+      ],
+      "when": "<2020-08"
     }
   },
   "parts": {
     "kc:GMK DOTS CYL R2": {
-      "at": 1,
+      "at": 1798423054140,
       "price": {
         "cur": "EUR",
         "amount": 99
-      }
+      },
+      "when": "2023-10-02"
     },
     "sw:FFF": {
-      "at": 1,
+      "at": 1798423054140,
       "price": {
         "cur": "EUR",
         "amount": 7.43
-      }
+      },
+      "when": "2023-09-19"
     },
     "sw:Rose": {
-      "at": 1,
+      "at": 1798423054140,
       "price": {
         "cur": "GBP",
         "amount": 17.85
-      }
+      },
+      "when": "2023-09-30"
     },
     "st:durock": {
-      "at": 1,
+      "at": 1798423054140,
       "price": {
         "cur": "GBP",
         "amount": 14.75
-      }
+      },
+      "when": "2023-09-30"
     },
     "c:hanami-hiragana": {
-      "at": 1798295630503,
+      "at": 1798423054140,
       "kind": "keycaps",
       "name": "GMK Hanami Dango Hiragana",
       "type": "Japanese letters kit",
@@ -369,14 +387,15 @@
         "amount": 18.75
       },
       "photo": "https://cdn.shopify.com/s/files/1/0225/2721/3642/files/apos-audio-gmk-keycaps-gmk-hanami-dango-keycap-set-39043773366508.png?v=1741112114&width=1200&height=430&crop=center",
-      "note": "On the letters. A few caps are left in the tray"
+      "note": "On the letters. A few caps are left in the tray",
+      "when": "2023-10-19"
     },
     "c:desko": {
       "at": 1798207701709,
       "gone": true
     },
     "c:mochoco": {
-      "at": 1798204360586,
+      "at": 1798423054140,
       "kind": "keycaps",
       "name": "SA Mo Choco R2",
       "maker": "MaxKey",
@@ -388,10 +407,11 @@
       "price": {
         "cur": "EUR",
         "amount": 12.5
-      }
+      },
+      "when": "2023-10-19"
     },
     "c:lavender": {
-      "at": 1798204360586,
+      "at": 1798423054140,
       "kind": "keycaps",
       "name": "Blank Lavender",
       "maker": "Keyreative",
@@ -403,7 +423,8 @@
       "price": {
         "cur": "EUR",
         "amount": 7.5
-      }
+      },
+      "when": "2023-09-19"
     },
     "c:poly-plates": {
       "at": 1798203850016,
@@ -460,18 +481,20 @@
       "note": "Free with the MW Heresy keycaps"
     },
     "sw:Ink Red": {
-      "at": 1798204360586,
+      "at": 1798423054140,
       "price": {
         "cur": "EUR",
         "amount": 7.5
-      }
+      },
+      "when": "2023-09-19"
     },
     "sw:Cerulean": {
-      "at": 1798204360586,
+      "at": 1798423054140,
       "price": {
         "cur": "EUR",
         "amount": 3.25
-      }
+      },
+      "when": "2023-09-19"
     },
     "kc:MW Heresy": {
       "at": 1798206418359,
@@ -519,22 +542,24 @@
       "note": "Tray only, slight shine"
     },
     "sw:Black Lotus": {
-      "at": 1798419765208,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 96500
       },
-      "note": "Bought 100"
+      "note": "Bought 100",
+      "when": "2025-12-02"
     },
     "sw:Wild": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "price": {
         "cur": "EUR",
         "amount": 3.25
-      }
+      },
+      "when": "2023-09-19"
     },
     "c:taegeukgi": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "kind": "keycaps",
       "name": "GMK Taegeukgi Ri and Gon kits",
       "type": "Add-on kits",
@@ -548,10 +573,11 @@
       "sold": {
         "net": 750000,
         "on": "2026-08-29"
-      }
+      },
+      "when": "2023-10-19"
     },
     "c:205g2": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "kind": "extras",
       "name": "Krytox GPL 205g2",
       "type": "Lube, 2.5 ml",
@@ -560,10 +586,11 @@
       "price": {
         "cur": "GBP",
         "amount": 4.95
-      }
+      },
+      "when": "2023-09-30"
     },
     "c:nook-stand": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "kind": "extras",
       "name": "NOOK display stand",
       "maker": "Press Play",
@@ -573,10 +600,11 @@
       "price": {
         "cur": "IDR",
         "amount": 116570
-      }
+      },
+      "when": "2025-12-30"
     },
     "c:metapulse": {
-      "at": 1798207351524,
+      "at": 1798423054140,
       "kind": "extras",
       "name": "MetaPulse EC parts",
       "maker": "Metakeebs",
@@ -587,14 +615,16 @@
       "price": {
         "cur": "USD",
         "amount": 67.5
-      }
+      },
+      "when": "2026-10-08"
     },
     "kc:GMK Modern Japanese Desko": {
-      "at": 1798207701709,
+      "at": 1798423054140,
       "price": {
         "cur": "EUR",
         "amount": 99.09
-      }
+      },
+      "when": "2023-09-23"
     },
     "sw:Speed Rose Pink": {
       "at": 1798207883509,
@@ -604,7 +634,7 @@
       }
     },
     "c:bubble-cat": {
-      "at": 1798209065089,
+      "at": 1798423054140,
       "kind": "extras",
       "name": "Bubble Cat",
       "maker": "Hammer",
@@ -618,77 +648,87 @@
       "price": {
         "cur": "USD",
         "amount": 25.9
-      }
+      },
+      "when": "2020-07-26"
     },
     "c:hydro-tiger": {
-      "at": 1798208898054,
+      "at": 1798423054140,
       "kind": "extras",
       "name": "Hydro Tiger",
       "maker": "KachaKeys",
       "type": "Artisan",
       "qty": 1,
       "on": [],
-      "note": "Broken. Bought in 2020 for the YMDK numpad"
+      "note": "Broken. Bought in 2020 for the YMDK numpad",
+      "when": "2020"
     },
     "sw:Oil King": {
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 68500
-      }
+      },
+      "when": "2026-03-11"
     },
     "sw:Irene": {
       "note": "Bought a pack of 70",
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 195688
-      }
+      },
+      "when": "2026-03-11"
     },
     "sw:Black Jacket": {
       "note": "Half of one Rp333.500 order",
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 166750
-      }
+      },
+      "when": "2026-03-26"
     },
     "sw:Blue Balloon": {
       "note": "Bought 70. Half of one Rp333.500 order",
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 166750
-      }
+      },
+      "when": "2026-03-26"
     },
     "sw:Honey": {
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 85000
-      }
+      },
+      "when": "2026-10"
     },
     "sw:Geon Black": {
       "note": "Not counted yet",
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 110000
-      }
+      },
+      "when": "2026-10"
     },
     "sw:Type A": {
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 135000
-      }
+      },
+      "when": "2026-03"
     },
     "kc:MW Alfheim": {
-      "at": 1798211195231,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 420000
-      }
+      },
+      "when": "2026-06"
     },
     "kc:GMK Modern Dolch R2": {
       "qty": 0,
@@ -707,19 +747,21 @@
       }
     },
     "kc:PBTFans Pyga": {
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 810000
-      }
+      },
+      "when": "2026-01"
     },
     "kc:PBTFans Spark Light": {
       "note": "Worked out from a Rp667.975 order",
-      "at": 1798210303250,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 577650
-      }
+      },
+      "when": "2026-03-09"
     },
     "sw:Fairy": {
       "at": 1798211979379,
@@ -826,11 +868,20 @@
       "note": "26 at Rp11.500 each"
     },
     "sw:T-Rex": {
-      "at": 1798422332880,
+      "at": 1798423054140,
       "price": {
         "cur": "IDR",
         "amount": 115845
-      }
+      },
+      "when": "2026-01"
+    },
+    "sw:Glacier Panda": {
+      "at": 1798423054140,
+      "when": "2023-09-23"
+    },
+    "sw:Dusk Panda Blue": {
+      "at": 1798423054140,
+      "when": "2023-10-02"
     }
   }
 }

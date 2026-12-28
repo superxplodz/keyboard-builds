@@ -7,6 +7,9 @@ Live at https://keebs.xtrem21.biz.id (GitHub Pages, from `main`).
 - `prices.json` holds your prices, changed spare counts and the parts you add. The site writes it when GitHub is connected in the Prices tab.
 - `prices.js` runs prices and saving. `parts.js` runs the Parts tab.
 - The files in `index.html` end in `?v=`. Change that when you edit a file, or browsers keep the old one for 10 minutes.
+- `more.js` runs the wish list and the timeline.
+- The site is view only. To edit it, open Prices, then Owner sign in, and connect a GitHub token that can write to this repo.
+- `b/` has one small page per board, so a shared link shows that board's photo. After adding a board, run `node tools/share-pages.js`.
 - No build step. Push to `main` and the site updates in a minute or two.
 
 ## Use your own photos

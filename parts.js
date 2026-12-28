@@ -27,8 +27,8 @@ const PARTS = (() => {
   // What was typed on the site sits on top of the base list.
   function all() {
     const own = PRICES.parts();
-    const known = base.map(p => { const o = own[p.id]; return o ? { ...p, ...(o.qty != null ? { qty: o.qty } : {}), price: o.price, note: o.note, status: o.status, sold: o.sold, photo: o.photo ? { src: o.photo } : p.photo } : p; });
-    const added = Object.entries(own).filter(([k, o]) => k.startsWith('c:') && !o.gone && KINDS[o.kind]).map(([id, o]) => ({ id, own: true, kind: o.kind, name: o.name, maker: o.maker, type: o.type, line: [o.maker, o.type].filter(Boolean).join(', '), note: o.note, photo: o.photo ? { src: o.photo, by: /apos-audio/.test(o.photo) ? 'Apos' : '' } : null, qty: o.qty || 0, price: o.price, status: o.status, sold: o.sold, on: (o.on || []).filter(board) }));
+    const known = base.map(p => { const o = own[p.id]; return o ? { ...p, ...(o.qty != null ? { qty: o.qty } : {}), price: o.price, note: o.note, when: o.when, status: o.status, sold: o.sold, photo: o.photo ? { src: o.photo } : p.photo } : p; });
+    const added = Object.entries(own).filter(([k, o]) => k.startsWith('c:') && !o.gone && KINDS[o.kind]).map(([id, o]) => ({ id, own: true, kind: o.kind, name: o.name, maker: o.maker, type: o.type, line: [o.maker, o.type].filter(Boolean).join(', '), note: o.note, photo: o.photo ? { src: o.photo, by: /apos-audio/.test(o.photo) ? 'Apos' : '' } : null, qty: o.qty || 0, price: o.price, when: o.when, status: o.status, sold: o.sold, on: (o.on || []).filter(board) }));
     return [...known, ...added].map(placed);
   }
   const get = id => all().find(p => p.id === id);
@@ -57,6 +57,7 @@ const PARTS = (() => {
   const fit = p => p.kind === 'switches' && FITS.find(f => p.qty >= f[1]);
   const force = p => p.w?.bottom || p.w?.act || 0;
   function draw() {
+    const mineOnly = PRICES.owner(); for (const o of $('pf-show').options) if (['mine', 'noprice'].includes(o.value)) { o.hidden = o.disabled = !mineOnly; if (!mineOnly && o.selected) $('pf-show').value = ''; }
     const list = all().filter(p => !p.left), here = list.filter(p => p.kind === now), sw = now === 'switches';
     $('pt-kinds').innerHTML = Object.entries(KINDS).map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === now}"><b>${list.filter(p => p.kind === k && p.here).length}</b>${n}</button>`).join('');
     const types = [...new Set(here.map(p => p.type).filter(Boolean)), ...(here.some(p => p.w?.silent) ? ['Silent'] : [])], was = $('pf-type').value;
@@ -73,10 +74,10 @@ const PARTS = (() => {
     const on = p => p.live.length ? `<small>On ${esc(names(p))}</small>` : '', paidT = p => (p.price ? `<small><em>${p.price.amount ? 'Paid ' : ''}${esc(PRICES.money(p.price))}</em></small>` : typeof p.free === 'string' ? `<small><em>${esc(p.free)}</em></small>` : '') + (p.shop ? `<small>${esc(shop(p))}</small>` : ''), fits = p => fit(p) ? `<small><em>Enough for a ${fit(p)[0]}</em></small>` : '';
     const tag = p => p.status && p.status !== 'own' ? `<small class="tag ${p.status}">${PRICES.STATUS[p.status]}${p.sold?.net ? ` for ${PRICES.rp(p.sold.net)}` : ''}</small>` : '';
     const text = p => `<strong>${esc(p.name)}</strong>${tag(p)}${p.brief || p.line ? `<small>${esc(p.brief || p.line)}</small>` : ''}${on(p)}${fits(p)}${paidT(p)}`;
-    const own = p => p.qty ? `<button type="button" class="own" data-part="${esc(p.id)}" aria-label="${p.qty} ${UNIT[p.kind]}. Open">×${p.qty}</button>` : '', plus = p => `<button type="button" class="plus" data-inc="${esc(p.id)}" aria-label="Add one ${esc(p.name)}">+</button>`;
-    $('pt-list').innerHTML = !hit.length ? `<div class="none"><p>${here.length ? 'Nothing matches that.' : 'No extras yet. Add lube, tools, artisans, stands or plates.'}</p>${here.length ? '<button type="button" class="btn" data-clear>Show all</button>' : '<button type="button" class="btn" data-new>New part</button>'}</div>`
+    const own = p => p.qty ? `<button type="button" class="own" data-part="${esc(p.id)}" aria-label="${p.qty} ${UNIT[p.kind]}. Open">×${p.qty}</button>` : '', plus = p => !mineOnly ? '' : `<button type="button" class="plus" data-inc="${esc(p.id)}" aria-label="Add one ${esc(p.name)}">+</button>`;
+    $('pt-list').innerHTML = !hit.length ? `<div class="none"><p>${here.length ? 'Nothing matches that.' : mineOnly ? 'No extras yet. Add lube, tools, artisans, stands or plates.' : 'Nothing here yet.'}</p>${here.length ? '<button type="button" class="btn" data-clear>Show all</button>' : mineOnly ? '<button type="button" class="btn" data-new>New part</button>' : ''}</div>`
       : view() === 'grid' ? `<div class="cards">${hit.map(p => `<div class="pcard"><button type="button" class="open" data-part="${esc(p.id)}">${pic(p)}${text(p)}</button><div class="do">${own(p)}${plus(p)}</div></div>`).join('')}</div>`
-      : `<ul class="rows">${hit.map(p => `<li class="prow" ${p.qty ? `data-swipe="${esc(p.id)}"` : ''}><button type="button" class="open" data-part="${esc(p.id)}">${pic(p)}<span>${text(p)}</span></button>${own(p)}${plus(p)}</li>`).join('')}</ul>`;
+      : `<ul class="rows">${hit.map(p => `<li class="prow" ${p.qty && mineOnly ? `data-swipe="${esc(p.id)}"` : ''}><button type="button" class="open" data-part="${esc(p.id)}">${pic(p)}<span>${text(p)}</span></button>${own(p)}${plus(p)}</li>`).join('')}</ul>`;
   }
   const show = k => { now = k; draw(); };
   $('pt-q').oninput = $('pf-type').onchange = draw;
@@ -92,7 +93,7 @@ const PARTS = (() => {
   /* ---------- quick changes: +, swipe left, undo ---------- */
   let burst = null;
   function add(id, by) {
-    const p = get(id); if (!p || p.qty + by < 0) return;
+    const p = get(id); if (!PRICES.owner() || !p || p.qty + by < 0) return;
     // Quick taps on one part share one undo.
     if (!burst || burst.id !== id || Date.now() - burst.t > 7000) burst = { id, was: PRICES.parts()[id], from: p.qty };
     burst.t = Date.now();
@@ -114,7 +115,7 @@ const PARTS = (() => {
 
   /* ---------- floating + ---------- */
   const fab = on => { $('fab-menu').hidden = !on; $('fab').classList.toggle('open', on); $('fab-btn').setAttribute('aria-expanded', on); };
-  $('fab-btn').onclick = () => fab($('fab-menu').hidden);
+  $('fab-btn').onclick = () => { if (!$('v-wishlist').hidden) WISH.open(); else fab($('fab-menu').hidden); };
   document.addEventListener('click', e => {
     if (e.target.closest('[data-new]')) open(null);
     if (e.target.closest('[data-pricelist]')) location.hash = 'prices';
@@ -125,6 +126,7 @@ const PARTS = (() => {
   let lastY = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) < 8) return; $('fab').classList.toggle('away', y > lastY && y > 80 && $('fab-menu').hidden); lastY = y; }, { passive: true });
 
   const shop = p => p.shop ? `List price ${p.shop}` : '';
+  const hear = c => c ? `<button type="button" class="link hear" data-yt="${esc(c.yt || '')}" data-src="${esc(c.src || '')}" data-say="${esc(`Sound test by ${c.by}.${c.note ? ` ${c.note}.` : ''}`)}">Hear it</button><span>${esc([c.by, c.time].filter(Boolean).join(', '))}</span>` : '';
   const said = p => p.alex ? `<small class="says"><b>Alexotos</b> ${esc(p.alex.text)} <a href="${esc(p.alex.url)}" target="_blank" rel="noopener">Read it</a></small>` : '';
   /* ---------- on a build page ---------- */
   function onBoard(b) {
@@ -138,18 +140,26 @@ const PARTS = (() => {
   /* ---------- editor ---------- */
   let editing = null;
   const form = $('pt-form'), dlg = $('pt-dialog');
+  // Visitors get the same window without the form.
+  function look(p, top) {
+    const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
+    form.innerHTML = `${top}${p.w?.clip ? `<p class="clip">${hear(p.w.clip)}</p>` : ''}<dl class="facts">${row('On', p.on.map(x => `<a href="#${x}" data-shut>${esc(board(x).board)}</a>`).join(', '))}${row(QTY[p.kind], p.qty || '')}${row('Paid', p.price ? esc(PRICES.money(p.price)) : typeof p.free === 'string' ? esc(p.free) : p.free ? 'Came with the board.' : '')}${row('Got it', esc(PRICES.sayWhen(p.when)))}${row('Status', p.status ? PRICES.STATUS[p.status] : '')}${row('Note', esc(p.note))}</dl><div class="acts"><button type="button" class="btn" id="pt-cancel">Close</button></div>`;
+    dlg.showModal(); dlg.scrollTop = 0;
+  }
   function open(id) {
     const p = id ? get(id) : { own: true, kind: now, name: '', on: [], qty: now === 'extras' ? 1 : 0 }; if (!p) return;
     editing = p; const cr = p.price, own = p.own;
     const text = (k, label, v, ph = '', extra = '') => `<div class="field"><label for="pt-${k}">${label}</label><input id="pt-${k}" value="${esc(v)}" placeholder="${esc(ph)}" autocomplete="off" ${extra}></div>`;
     const credit = p.photo?.by ? `Photo: ${esc(p.photo.by)}${p.photo.note ? `. ${esc(p.photo.note)}` : ''}.` : '';
     $('pr-form').innerHTML = '';
-    form.innerHTML = `${id ? `<div class="pt-top">${p.photo?.src ? `<button type="button" class="zoom" data-zoom="${esc(credit)}" aria-label="See the photo full size">${pic(p)}</button>` : pic(p)}<div><h2 id="pt-title">${esc(p.name)}</h2>${[p.line, p.about, shop(p), credit].filter(Boolean).map((x, i, a) => `<p>${x === credit ? x : esc(x)}</p>`).join('')}</div></div>${said(p)}` : '<h2 id="pt-title">Add a part</h2><p class="hint">Anything you own. Only the name is needed.</p>'}
+    const top = id ? `<div class="pt-top">${p.photo?.src ? `<button type="button" class="zoom" data-zoom="${esc(credit)}" aria-label="See the photo full size">${pic(p)}</button>` : pic(p)}<div><h2 id="pt-title">${esc(p.name)}</h2>${[p.line, p.about, shop(p), credit].filter(Boolean).map((x, i, a) => `<p>${x === credit ? x : esc(x)}</p>`).join('')}</div></div>${said(p)}` : '<h2 id="pt-title">Add a part</h2><p class="hint">Anything you own. Only the name is needed.</p>';
+    if (!PRICES.owner()) return id && look(p, top);
+    form.innerHTML = `${top}${p.w?.clip ? `<p class="clip">${hear(p.w.clip)}</p>` : ''}
       ${own ? `<div class="two-f"><div class="field"><label for="pt-kind">Kind</label><select id="pt-kind">${Object.entries(ONE).map(([k, n]) => `<option value="${k}" ${k === p.kind ? 'selected' : ''}>${n}</option>`).join('')}</select></div>${text('maker', 'Maker', p.maker)}</div>${text('name', 'Name', p.name, 'Krytox 205g0')}${text('type', 'Type', p.type, 'Linear, screw-in, lube')}` : p.on.length ? `<p class="hint">On ${p.on.map(x => `<a href="#${x}" data-shut>${esc(board(x).board)}</a>`).join(', ')}</p>` : ''}
       <div class="two-f"><div class="field"><label for="pt-qty" id="pt-qty-l">${QTY[p.kind]}</label><div class="step"><button type="button" data-step="-1" aria-label="One less">−</button><input id="pt-qty" value="${p.qty}" inputmode="numeric" autocomplete="off"><button type="button" data-step="1" aria-label="One more">+</button></div><button type="button" class="link ten" data-step="10" ${p.kind === 'switches' ? '' : 'hidden'}>Add a pack of 10</button></div>
       ${p.free ? `<div class="field"><span>Price</span><p class="hint">${typeof p.free === 'string' ? esc(p.free) : 'Came with the board.'}</p></div>` : `<div class="field"><label for="pt-amount">Price paid in total</label><div class="money"><select id="pt-cur" aria-label="Currency">${Object.entries(PRICES.SIGN).map(([k, s]) => `<option value="${k}" ${k === (cr?.cur || 'IDR') ? 'selected' : ''}>${s}</option>`).join('')}</select><input id="pt-amount" value="${cr ? (PRICES.whole(cr.cur) ? Math.round(cr.amount).toLocaleString('id-ID') : cr.amount.toFixed(2)) : ''}" placeholder="850k" autocomplete="off"></div></div>`}</div>
       ${own ? `<div class="field"><span id="pt-on-l">On these boards</span><div class="picks" role="group" aria-labelledby="pt-on-l">${BUILDS.map(b => `<label><input type="checkbox" value="${b.id}" ${p.on.includes(b.id) ? 'checked' : ''}>${esc(b.board)}</label>`).join('')}</div></div>` : ''}
-      ${PRICES.saleFields(p.status, p.sold)}${text('note', 'Your note', p.note, 'Lubed, filmed, bought used')}${text('photo', 'Photo link', PRICES.parts()[p.id]?.photo, 'https://', 'inputmode="url"')}
+      <div class="field">${PRICES.whenField('pt-when', p.when)}</div>${PRICES.saleFields(p.status, p.sold)}${text('note', 'Your note', p.note, 'Lubed, filmed, bought used')}${text('photo', 'Photo link', PRICES.parts()[p.id]?.photo, 'https://', 'inputmode="url"')}
       <p class="err" id="pt-err" role="alert" hidden></p>
       <div class="acts">${own && id ? '<button type="button" class="btn quiet del" id="pt-del">Delete</button>' : ''}<button type="button" class="btn quiet" id="pt-cancel">Cancel</button><button class="btn go">Save part</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0; if (!id) $('pt-name').focus();
@@ -174,6 +184,7 @@ const PARTS = (() => {
     if (!/^\d{0,6}$/.test(val('qty'))) return bad('pt-qty', 'Use a whole number.');
     if (val('amount')) { const n = PRICES.parse(val('amount'), $('pt-cur').value); if (n == null) return bad('pt-amount', 'Use a number, like 850k or 1.200.000.'); out.price = { cur: $('pt-cur').value, amount: n }; }
     if (val('photo') && !/^https:\/\/\S+$/.test(val('photo'))) return bad('pt-photo', 'Use a link that starts with https://');
+    const when = PRICES.readWhen(val('when')); if (when == null) return bad('pt-when', PRICES.NOTWHEN); if (when) out.when = when;
     const sale = PRICES.readSale(); if (!sale) return bad('st-net', 'Use a number, like 850k or 1.200.000.'); Object.assign(out, sale);
     const n = Number(val('qty') || 0); if (own || n !== base.find(b => b.id === editing.id).qty) out.qty = n;
     if (val('note')) out.note = val('note'); if (val('photo')) out.photo = val('photo');
@@ -187,5 +198,5 @@ const PARTS = (() => {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b) open(b.dataset.part); });
 
-  return { KINDS, all, get, spare, feel, kind, icon, pic, show, draw, onBoard };
+  return { KINDS, ONE, all, get, spare, feel, kind, icon, pic, hear, show, draw, open, onBoard };
 })();
