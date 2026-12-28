@@ -397,7 +397,8 @@ const BUILDS = [
     pcb: "NP21, soldered",
     mode: "Wired",
     qmk: "Yes",
-    notes: "First solder build, in 2020. It had Gateron Blacks then"
+    notes: "First solder build, in 2020. It had Gateron Blacks then",
+    kit: {price: "US$37.99 for the newer V2"}
   },
   {
     id: "akko-5075b",

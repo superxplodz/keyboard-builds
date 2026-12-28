@@ -315,6 +315,16 @@
           "amount": 1000000
         }
       ]
+    },
+    "ymdk-np21": {
+      "at": 1798420780106,
+      "lines": [
+        {
+          "what": "Kit (estimate)",
+          "cur": "EUR",
+          "amount": 30.5
+        }
+      ]
     }
   },
   "parts": {
@@ -797,6 +807,14 @@
         "cur": "IDR",
         "amount": 750000
       }
+    },
+    "sw:Tangerine": {
+      "at": 1798420780106,
+      "price": {
+        "cur": "IDR",
+        "amount": 299000
+      },
+      "note": "26 at Rp11.500 each"
     }
   }
 }
