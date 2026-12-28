@@ -74,7 +74,7 @@ const PRICES = (() => {
     const own = PARTS.all().filter(p => p.on.includes(id) && !p.free), w = worth(id);
     const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.on.length > 1 ? `${rp(share(id, p))}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
     return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${own.map(part).join('')}${has(id) ? row('Total', rp(spent(id)), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}${sold(id)?.net ? row('Sold for', rp(sold(id).net)) + (has(id) ? row(sold(id).net < spent(id) ? 'Loss' : 'Profit', gain(sold(id).net - spent(id)), 'total') : '') : ''}</dl>
-    ${has(id) ? '<p class="tip">Total uses today\'s exchange rate.</p>' : b?.kit?.price ? `<p class="tip">Shops listed the kit at ${esc(b.kit.price)}.</p>` : ''}
+    ${has(id) ? '<p class="tip">Total uses today\'s exchange rate.</p>' : b?.kit?.price ? `<p class="tip">List price of the kit: ${esc(b.kit.price)}.</p>` : ''}
     <button type="button" class="btn" data-price="${id}">Edit price and status</button>`;
   }
 

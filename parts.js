@@ -124,7 +124,7 @@ const PARTS = (() => {
   // On a phone the button moves out of the way while scrolling down, so it never sits on a price.
   let lastY = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) < 8) return; $('fab').classList.toggle('away', y > lastY && y > 80 && $('fab-menu').hidden); lastY = y; }, { passive: true });
 
-  const shop = p => p.shop ? `Shop price ${p.shop}` : '';
+  const shop = p => p.shop ? `List price ${p.shop}` : '';
   const said = p => p.alex ? `<small class="says"><b>Alexotos</b> ${esc(p.alex.text)} <a href="${esc(p.alex.url)}" target="_blank" rel="noopener">Read it</a></small>` : '';
   /* ---------- on a build page ---------- */
   function onBoard(b) {
