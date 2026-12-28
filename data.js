@@ -33,7 +33,8 @@ const BUILDS = [
     case: ["#1f8099", 0.7],
     photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Between keycap sets"},
     more: [
-      {src: "photos/tiger80-real.jpg", by: "Nicholas", note: "In its carrying case"}
+      {src: "https://divinikey.com/cdn/shop/files/KBDfans_Tiger_Lite.webp?v=1665164476&width=800", by: "Divinikey", note: "Maker photo in the same blue"},
+      {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/kbdfans-tiger-lite-tkl-keyboard-kit-355501_1024x1024.webp?v=1664497918", by: "Divinikey", note: "Front and back, with keycaps"}
     ],
     about: "A tenkeyless board in see-through blue plastic. It is the lighter, cheaper version of KBDfans' aluminium Tiger 80. The flexible plate and gaskets give it a soft feel.",
     switches: [{n: 70, name: "43 Studio Obsidian L, lubed", where: "main keys, insert row and arrows", sw: "Obsidian L"}, {n: 17, name: "Durock Anubis, lubed with 205g0", where: "F row", zone: "frow", sw: "Anubis"}],
@@ -60,7 +61,8 @@ const BUILDS = [
     case: ["#1d1f22", 1],
     photo: {src: "photos/kbd67-lite-r4.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/wall.jpg", by: "Nicholas", note: "On the wall"}
+      {src: "https://divinikey.com/cdn/shop/products/kbdfans-kbd67-lite-mechanical-keyboard-diy-kit-650957.jpg?v=1661197086&width=800", by: "Divinikey", note: "Maker photo in white and black"},
+      {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/11_f91be4a0-e7a5-4640-b6d5-f73721ca7b8f_1024x1024.jpg?v=1689733420", by: "KBDfans", note: "Maker photo in black"}
     ],
     about: "A compact 65% with arrow keys, often recommended as a first custom board. The kit normally comes in plastic. This one sits in the heavier aluminium case, which was sold as an upgrade.",
     notes: "It started as the pink kit",
@@ -85,6 +87,10 @@ const BUILDS = [
     layout: "60",
     size: "60%",
     case: ["#1b1c1e", 1],
+    photo: {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/8_01.jpg", by: "KBDfans", note: "Maker photo of the Tina case, before switches and keycaps"},
+    more: [
+      {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/01_3ab023ed-2623-4a87-a3e7-2b00853cc898.jpg", by: "KBDfans", note: "The corner of the case"}
+    ],
     about: "A 60% board with magnetic Hall effect switches. You can set how far each key travels before it registers. The AR60 PCB sits in KBDfans' aluminium Tina case, and came from a plastic Hole60 case.",
     switches: [{n: 61, name: "Duhuk Herz", sw: "Herz"}],
     keycaps: "PBTFans Spark Dark R2",
@@ -139,7 +145,8 @@ const BUILDS = [
     case: ["#a9cfe4", 1],
     photo: {src: "photos/hiexa-v75.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/hiexa-real.jpg", by: "Nicholas", note: "In its box"}
+      {src: "https://bizweb.dktcdn.net/thumb/1024x1024/100/438/322/files/31-29203b2d-3e05-42b5-9dc0-46bccca22c2d.jpg?v=1715435507460", by: "Soigear", note: "Maker photo of the V series in blue"},
+      {src: "https://bizweb.dktcdn.net/thumb/1024x1024/100/438/322/files/32-7b83c491-b855-48c3-8774-f6edd682b405.jpg?v=1715435508988", by: "Soigear", note: "The V series, opened up"}
     ],
     ink: "#cf3a50",
     paint: {"#aab8e2": "F5 F6 F7 F8 PrintScreen Home Delete PageUp MetaLeft", "#c8243f": "ArrowUp ArrowLeft ArrowDown ArrowRight", "#eceef8": "Backslash"},
@@ -221,6 +228,10 @@ const BUILDS = [
     also: ["40%"],
     case: ["#c1272d", 1],
     photo: {src: "https://i.etsystatic.com/63815644/r/il/ece5ee/7640261713/il_1080xN.7640261713_lrax.jpg", by: "Parallax on Etsy", note: "Shown in black. This build is red"},
+    more: [
+      {src: "https://i.etsystatic.com/63815644/r/il/cbdd22/7592292920/il_fullxfull.7592292920_9vd7.jpg", by: "Parallax on Etsy", note: "The two halves on the stand, in black"},
+      {src: "https://i.etsystatic.com/63815644/r/il/79ffe6/7592292928/il_fullxfull.7592292928_24r9.jpg", by: "Parallax on Etsy", note: "Close-up, in black"}
+    ],
     about: "A small split keyboard, with one half for each hand and no number row. Each half sits in a red aluminium Parallax case. Magnets underneath let the halves tilt on a stand.",
     switches: [{n: 44, name: "WS Silent", sw: "Silent"}],
     keycaps: "Deadline Doys Dat.1",
@@ -244,8 +255,8 @@ const BUILDS = [
     case: ["#7551b8", 1],
     photo: {src: "photos/neo65.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/neo65-real.jpg", by: "Nicholas", note: "Swapping keycaps"},
-      {src: "photos/neo65-switches.jpg", by: "Nicholas", note: "With the keycaps off"}
+      {src: "photos/neo65-switches.jpg", by: "Nicholas", note: "With the keycaps off"},
+      {src: "https://www.switchkeys.com.au/cdn/shop/files/purple_86126973-2812-43ef-91b9-38c7a10eec61.jpg?v=1704906397&width=1200", by: "SwitchKeys", note: "Maker render in purple, with another weight"}
     ],
     paint: {"#d3225b": "Escape", "#4a3dbd": "1 2 3 4 5 6 7 8 9 0 Minus Equal Backquote Backspace"},
     about: "A 65% with a one-piece aluminium case and a large mirror weight on the back. It works by cable, Bluetooth or a 2.4 GHz receiver. The PCB sits on a soft O-ring.",
@@ -273,7 +284,7 @@ const BUILDS = [
     case: ["#e0353a", 0.85],
     photo: {src: "photos/arisutea-alice.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/arisutea-real.jpg", by: "Nicholas"}
+      {src: "https://kbd.news/pic/2021/54/1117.jpg", by: "kbd.news", note: "Someone else's Arisutea"}
     ],
     paint: {"#f0ece2": "Escape", "#232325": "0 O P K L M Comma Period Slash Minus Equal BracketLeft BracketRight Backslash Semicolon Quote", "#d9393f": "Backspace Enter MetaLeft ArrowDown", "#3c5bb0": "CapsLock AltLeft Space ShiftRight PageUp ArrowRight", "#2f6b40": "ShiftLeft Delete ArrowLeft", "#f0a92e": "Tab AltRight PageDown ArrowUp", "#ea6f93": "ControlLeft"},
     about: "An open-source Alice board in red acrylic. The keys are angled to each side, so your wrists stay straighter. It is based on FateNozomi's Arisu, which added arrow keys to the Alice layout.",
@@ -298,7 +309,7 @@ const BUILDS = [
     case: ["#17181a", 1],
     photo: {src: "photos/zoom64.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/zoom64-real.jpg", by: "Nicholas", note: "On the desk"},
+      {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/WechatIMG3064.webp?width=1200", by: "ProtoTypist", note: "The parts of the case, in black"},
       {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/DSC02356_3000x3000_9f358405-1006-4cdb-ac9b-1deb0c4cb210.webp?width=1200", by: "ProtoTypist", note: "Shown in ice blue"}
     ],
     ink: "#e2453f",
@@ -323,8 +334,8 @@ const BUILDS = [
     wood: true,
     photo: {src: "photos/katana60.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/katana60-real.jpg", by: "Nicholas", note: "In its carrying case"},
-      {src: "photos/katana60-switches.jpg", by: "Nicholas", note: "With the keycaps off"}
+      {src: "photos/katana60-switches.jpg", by: "Nicholas", note: "With the keycaps off"},
+      {src: "https://kbd.news/pic/article/1701/katana60-work.jpg", by: "kbd.news", note: "Another Katana60, in a black case"}
     ],
     paint: {"#7c3429": "Escape", "#85836f": "Backslash", "#3b3c41": "Home ScrollLock ShiftLeft @49 Space @51 ArrowUp Delete PrintScreen @65 @66 ArrowLeft ArrowDown ArrowRight"},
     about: "A 60% where both hands get the same key stagger, mirrored down the middle. There is a long key for each thumb. RominRonin designed it, and CandyKeys sold the PCB.",
@@ -405,9 +416,6 @@ const BUILDS = [
     also: ["60%"],
     case: ["#d22f22", 1],
     photo: {src: "photos/acrylic-hhkb.jpg", by: "Nicholas", note: "No keycaps on it yet"},
-    more: [
-      {src: "photos/acrylic-real.jpg", by: "Nicholas", note: "In its box"}
-    ],
     about: "A one-off 60% in red acrylic, with the HHKB layout. The switches are soldered to an older GH60 PCB with a mini-USB port. It is still waiting for keycaps.",
     switches: [{n: 60, name: "BSUN Dusk Panda Blue", sw: "Dusk Panda Blue"}],
     material: "Acrylic",
@@ -427,7 +435,7 @@ const BUILDS = [
     case: ["#c9d3d6", 0.55],
     photo: {src: "photos/ymdk-np21.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/np21-side.jpg", by: "Nicholas", note: "From the front"}
+      {src: "https://ymdkey.com/cdn/shop/products/IMG_7128_eb0e1402-128c-4fb9-9156-12a11652fd2a.jpg?v=1739761374&width=1200", by: "YMDK", note: "The newer V2, in black"}
     ],
     about: "A small number pad in clear acrylic, with 24 keys. The top row controls music and volume. Every key can be remapped.",
     switches: [{n: 24, name: "C3 Equalz Tangerine", sw: "Tangerine"}],
@@ -449,6 +457,10 @@ const BUILDS = [
     size: "75%",
     case: ["#2c2c2f", 1],
     photo: {src: "https://m.media-amazon.com/images/I/71oen9xpc2L._SL1400_.jpg", by: "Akko", note: "Product photo, same Dracula Castle colours"},
+    more: [
+      {src: "https://en.akkogear.com/wp-content/uploads/2023/08/Dracula-Castle-5075B-Plus-Q.jpg", by: "Akko", note: "Lights on"},
+      {src: "https://en.akkogear.com/wp-content/uploads/2023/08/Dracula-Castle-5075B-Plus-XQ-GX4.jpg", by: "Akko", note: "From the side"}
+    ],
     paint: {"#ebe6ee": "Backslash", "#2a2a2d": "F5 F6 F7 F8 Delete Home PageUp PageDown End ArrowUp ArrowLeft ArrowDown ArrowRight AltRight @77 ControlRight @82"},
     about: "A ready-to-use wireless 75% with a volume knob. The Dracula Castle theme has light and dark grey keys, with a dark red Esc and Enter.",
     clip: {yt: "3j254aHvdyQ", by: "GeekBoy - Labs", time: "1:21", note: "With Akko Cream Yellow V3 switches"},
@@ -570,8 +582,8 @@ const BUILDS = [
     case: ["#f2f1ec", 1],
     photo: {src: "photos/krush65.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/krush65-real.jpg", by: "Nicholas", note: "On the desk"},
-      {src: "https://nuxroskb.store/cdn/shop/files/ewhite.png?v=1713234829&width=1200", by: "NuxrosKB", note: "The back, in the same white"}
+      {src: "https://nuxroskb.store/cdn/shop/files/ewhite.png?v=1713234829&width=1200", by: "NuxrosKB", note: "The back, in the same white"},
+      {src: "https://kukey.studio/cdn/shop/files/93ee754e-2bd3-45fd-a95b-896dec31af1b_750x.jpg?v=1714119037", by: "Kukey Studio", note: "Shown in dark blue"}
     ],
     paint: {"#a79fab": "Escape Enter"},
     about: "An affordable aluminium 65% with a large, heavy weight in the base. It can be screwed to the case for a firm feel, or sit on a soft O-ring.",
@@ -598,6 +610,7 @@ const BUILDS = [
     case: ["#a99ad0", 1],
     photo: {src: "https://cdn.store-assets.com/s/402514/i/46755167.png?width=1024", by: "Rebult Keyboards", note: "Render with a silver weight. This one is chroma"},
     more: [
+      {src: "https://cdn.store-assets.com/s/402514/i/92941608.png?width=1024", by: "Rebult Keyboards", note: "With the chroma weight"},
       {src: "https://d2dqts71r73516.cloudfront.net/1665186654895_link651.png", by: "Endgames", note: "Shown in white"}
     ],
     about: "An aluminium 65% that closes without screws. The plate hangs on springs, which gives it a bouncy feel. The PCB slides out for easy changes.",
@@ -673,9 +686,6 @@ const BUILDS = [
     also: ["65%"],
     case: ["#7d1f3a", 0.92],
     photo: {src: "photos/cendrawasih-alice.jpg", by: "Nicholas"},
-    more: [
-      {src: "photos/cendrawasih-real.jpg", by: "Nicholas", note: "On the wall"}
-    ],
     paint: {"#2fb58c": "Delete", "#f3f1ef": "PageUp MetaLeft MetaRight Backquote", "#f0741f": "PageDown", "#d42a25": "Backspace"},
     about: "A see-through red Alice board in polycarbonate. The B key appears on both halves. Three extra keys sit down the left side.",
     switches: [{n: 66, name: "Gateron SLAY Type A", sw: "Type A"}],
@@ -694,7 +704,7 @@ const BUILDS = [
     case: ["#a9a6a1", 1],
     photo: {src: "photos/d60-lite.jpg", by: "Nicholas"},
     more: [
-      {src: "photos/d60-real.jpg", by: "Nicholas", note: "On the wall"}
+      {src: "https://prototypist.net/cdn/shop/products/ScreenShot2021-06-01at9.35.46am_800x_300b741e-a2b4-48fb-8df5-38c9a4fcdf8c.png?v=1666935919&width=800", by: "ProtoTypist", note: "Shown in white"}
     ],
     paint: {"#c9374f": "Escape"},
     about: "A 60% in grey aluminium with the HHKB layout. It is KBDfans' simpler version of the D60. The bottom corners are part of the case, so there are no keys there.",
