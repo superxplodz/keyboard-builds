@@ -428,7 +428,7 @@
       ]
     },
     "c:coiled-cable": {
-      "at": 1798204360586,
+      "at": 1798422018855,
       "kind": "extras",
       "name": "Black coiled cable",
       "type": "Cable",
@@ -436,10 +436,15 @@
       "on": [
         "zoom64",
         "katana60"
-      ]
+      ],
+      "price": {
+        "cur": "IDR",
+        "amount": 0
+      },
+      "note": "Won in a giveaway"
     },
     "c:artisan-esc": {
-      "at": 1798204360586,
+      "at": 1798422018855,
       "kind": "extras",
       "name": "Artisan Esc keycaps",
       "type": "Artisan",
@@ -447,7 +452,12 @@
       "on": [
         "zoom64",
         "katana60"
-      ]
+      ],
+      "price": {
+        "cur": "IDR",
+        "amount": 0
+      },
+      "note": "Free with the MW Heresy keycaps"
     },
     "sw:Ink Red": {
       "at": 1798204360586,
@@ -486,12 +496,11 @@
       "note": "Bought a pack of 90"
     },
     "kc:GMK Analog Dreams": {
-      "at": 1798207351524,
+      "at": 1798422018855,
       "price": {
         "cur": "IDR",
         "amount": 1000000
-      },
-      "note": "The price includes the Gateron X switches"
+      }
     },
     "kc:GMK Laser": {
       "at": 1798207351524,

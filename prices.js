@@ -36,7 +36,7 @@ const PRICES = (() => {
   const any = () => all() > 0;
   const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
   const short = n => n >= 1e6 ? `Rp${(n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })}jt` : `Rp${Math.round(n / 1e3)}rb`;
-  const money = l => whole(l.cur) ? SIGN[l.cur] + Math.round(l.amount).toLocaleString('id-ID') : SIGN[l.cur] + l.amount.toFixed(2);
+  const money = l => !l.amount ? 'Free' : whole(l.cur) ? SIGN[l.cur] + Math.round(l.amount).toLocaleString('id-ID') : SIGN[l.cur] + l.amount.toFixed(2);
 
   /* ---------- status and sale, the same fields for boards and parts ---------- */
   const saleFields = (st = 'own', s) => `<div class="sale"><div class="field"><label for="st-status">Status</label><select id="st-status">${Object.entries(STATUS).map(([k, n]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
@@ -72,7 +72,7 @@ const PRICES = (() => {
   function sheet(id) {
     const b = BUILDS.find(x => x.id === id), row = (k, v, c = '') => `<div class="${c}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
     const own = PARTS.all().filter(p => p.on.includes(id) && !p.free), w = worth(id);
-    const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.on.length > 1 ? `${rp(share(id, p))}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
+    const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.price.amount && p.on.length > 1 ? `${rp(share(id, p))}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
     return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${own.map(part).join('')}${has(id) ? row('Total', rp(spent(id)), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}${sold(id)?.net ? row('Sold for', rp(sold(id).net)) + (has(id) ? row(sold(id).net < spent(id) ? 'Loss' : 'Profit', gain(sold(id).net - spent(id)), 'total') : '') : ''}</dl>
     ${has(id) ? '<p class="tip">Total uses today\'s exchange rate.</p>' : b?.kit?.price ? `<p class="tip">List price of the kit: ${esc(b.kit.price)}.</p>` : ''}
     <button type="button" class="btn" data-price="${id}">Edit price and status</button>`;
