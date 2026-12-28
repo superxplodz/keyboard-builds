@@ -473,7 +473,7 @@ const BUILDS = [
     mode: "Tri-mode: Bluetooth, 2.4 GHz and cable",
     qmk: "No, uses Akko's software",
     kit: {size: "335 × 146 × 42 mm", weight: 1500, wnote: "as listed", battery: "3000 mAh", price: "€86"},
-    notes: "Won in a giveaway. It is still new in its box"
+    notes: "Won in a giveaway at ClackyCon in the Netherlands, September 2024. It is still new in its box"
   },
   {
     id: "nv70",
@@ -679,19 +679,27 @@ const BUILDS = [
   },
   {
     id: "cendrawasih-alice",
-    board: "Cendrawasih Alice",
+    board: "Cenderawasih Alice",
+    maker: "SeaNatypes",
     colorway: "Red",
     layout: "dolice",
     size: "Alice",
     also: ["65%"],
     case: ["#7d1f3a", 0.92],
     photo: {src: "photos/cendrawasih-alice.jpg", by: "Nicholas"},
+    more: [
+      {src: "https://images.tokopedia.net/img/cache/900/VqbcmM/2023/2/21/e989a664-9e6b-4a36-979b-83e822577586.jpg", by: "SeaNatypes", note: "Shop photo of the clear version"},
+      {src: "https://images.tokopedia.net/img/cache/900/VqbcmM/2023/5/30/39dce082-0153-4dc9-876b-abc18724b838.jpg", by: "SeaNatypes", note: "The polished steel weight, on a clear case"}
+    ],
     paint: {"#2fb58c": "Delete", "#f3f1ef": "PageUp MetaLeft MetaRight Backquote", "#f0741f": "PageDown", "#d42a25": "Backspace"},
-    about: "A see-through red Alice board in polycarbonate. The B key appears on both halves. Three extra keys sit down the left side.",
+    about: "An Indonesian Alice board in frosted red polycarbonate, designed by a.fernando796. A polished steel weight on the back carries the name. The B key appears on both halves, and three extra keys sit down the left side.",
     switches: [{n: 66, name: "Gateron SLAY Type A", sw: "Type A"}],
     keycaps: "MW Asuka R2",
     material: "Polycarbonate",
-    mode: "Wired"
+    plate: "POM",
+    mode: "Wired",
+    kit: {price: "Rp1.480.000"},
+    notes: "It has the polished stainless steel weight. New ones come with a carrying bag"
   },
   {
     id: "d60-lite",
