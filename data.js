@@ -271,7 +271,7 @@ const BUILDS = [
     mode: "Tri-mode: Bluetooth, 2.4 GHz and cable",
     qmk: "Yes",
     kit: {size: "310 × 108 mm", front: "17 mm", weight: 1320, wnote: "built", angle: "8°", battery: "2 × 2200 mAh", price: "US$110 and up"},
-    notes: "It has an ISO Enter, a split Backspace and a Dusk mirror weight"
+    notes: "Bought at ClackyCon. It has an ISO Enter, a split Backspace and a Dusk mirror weight"
   },
   {
     id: "arisutea-alice",
@@ -697,6 +697,7 @@ const BUILDS = [
     keycaps: "MW Asuka R2",
     material: "Polycarbonate",
     plate: "POM",
+    pcb: "Synth Alice",
     mode: "Wired",
     kit: {price: "Rp1.480.000"},
     notes: "New ones come with a POM plate and a carrying bag"
