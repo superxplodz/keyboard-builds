@@ -186,9 +186,9 @@ const BUILDS = [
     material: "ABS plastic",
     plate: "Built into the case",
     mount: "Built into the case",
-    pcb: "Stock",
+    pcb: "Original, with a new USB-C controller board",
     mode: "Wired",
-    qmk: "No",
+    qmk: "VIA, through the new controller board",
     kit: {price: "¥24.990 in Japan, US$241 in the US", size: "294 × 110 × 40 mm", weight: 530, wnote: "complete", year: "2006"},
     notes: "Bought from a friend. The case has yellowed with age"
   },

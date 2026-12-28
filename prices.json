@@ -63,7 +63,7 @@
       "when": "2023-09-19"
     },
     "mmd-ar60-he": {
-      "at": 1798423054140,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Tina case",
@@ -81,20 +81,21 @@
           "amount": 570000
         }
       ],
-      "when": "2025-12"
+      "when": "2025-12-12"
     },
     "nv70": {
-      "at": 1798296692117,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Group buy (three payments)",
           "cur": "IDR",
           "amount": 2750000
         }
-      ]
+      ],
+      "when": "2026-02-26"
     },
     "neo-ergo": {
-      "at": 1798207351524,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board and wrist rest",
@@ -106,10 +107,11 @@
           "cur": "IDR",
           "amount": 38000
         }
-      ]
+      ],
+      "when": "2026-04-04"
     },
     "dolice": {
-      "at": 1798423054140,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Barebones",
@@ -117,10 +119,10 @@
           "amount": 4500000
         }
       ],
-      "when": "2026-11"
+      "when": "2026-11-07"
     },
     "agar": {
-      "at": 1798423054140,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board",
@@ -128,10 +130,10 @@
           "amount": 1422150
         }
       ],
-      "when": "2026-01"
+      "when": "2026-01-24"
     },
     "gem80": {
-      "at": 1798207351524,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board",
@@ -142,7 +144,8 @@
       "status": "sold",
       "sold": {
         "net": 901446
-      }
+      },
+      "when": "<2025-12"
     },
     "krush65": {
       "at": 1798423054140,
@@ -199,7 +202,7 @@
       "when": "<2020-08"
     },
     "corne-parallax": {
-      "at": 1798295630503,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Parallax case",
@@ -211,7 +214,8 @@
           "cur": "IDR",
           "amount": 550000
         }
-      ]
+      ],
+      "when": "2025-12-28"
     },
     "zoom64": {
       "at": 1798423054140,
@@ -240,7 +244,7 @@
       ]
     },
     "bbox60": {
-      "at": 1798423054140,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board",
@@ -257,27 +261,29 @@
       "sold": {
         "net": 982070
       },
-      "when": "2026-05"
+      "when": "2026-05-04"
     },
     "neo65": {
-      "at": 1798296692117,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board (estimate)",
           "cur": "EUR",
           "amount": 150
         }
-      ]
+      ],
+      "when": "<2025-11"
     },
     "polygon-7": {
-      "at": 1798211648856,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board",
           "cur": "IDR",
           "amount": 1850000
         }
-      ]
+      ],
+      "when": "2026-01-12"
     },
     "acrylic-hhkb": {
       "at": 1798211648856,
@@ -300,14 +306,15 @@
       ]
     },
     "agar-mini": {
-      "at": 1798296692117,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Kit (Yushakobo retail)",
           "cur": "JPY",
           "amount": 22000
         }
-      ]
+      ],
+      "when": "<2026-09"
     },
     "cendrawasih-alice": {
       "at": 1798374130257,
@@ -320,14 +327,15 @@
       ]
     },
     "d60-lite": {
-      "at": 1798374208216,
+      "at": 1798426385372,
       "lines": [
         {
           "what": "Board with HMX Clouds",
           "cur": "IDR",
           "amount": 1000000
         }
-      ]
+      ],
+      "when": "2026-10-09"
     },
     "ymdk-np21": {
       "at": 1798423054140,
@@ -504,42 +512,47 @@
       }
     },
     "sw:Silent": {
-      "at": 1798206418359,
+      "at": 1798426385372,
       "price": {
         "cur": "IDR",
         "amount": 203050
-      }
+      },
+      "when": "2026-02-19"
     },
     "sw:Naevy": {
-      "at": 1798207351524,
+      "at": 1798426385372,
       "price": {
         "cur": "IDR",
         "amount": 100000
       },
-      "note": "Bought a pack of 90"
+      "note": "Bought a pack of 90",
+      "when": "2026-04-04"
     },
     "kc:GMK Analog Dreams": {
-      "at": 1798422018855,
+      "at": 1798426385372,
       "price": {
         "cur": "IDR",
         "amount": 1000000
-      }
+      },
+      "when": "2026-11-07"
     },
     "kc:GMK Laser": {
-      "at": 1798207351524,
+      "at": 1798426385372,
       "price": {
         "cur": "IDR",
         "amount": 800000
       },
-      "note": "Slight shine"
+      "note": "Slight shine",
+      "when": "2026-05-01"
     },
     "kc:Lelelab Hokkaido": {
-      "at": 1798207351524,
+      "at": 1798426385372,
       "price": {
         "cur": "IDR",
         "amount": 410000
       },
-      "note": "Tray only, slight shine"
+      "note": "Tray only, slight shine",
+      "when": "2025-12-12"
     },
     "sw:Black Lotus": {
       "at": 1798423054140,
@@ -652,7 +665,7 @@
       "when": "2020-07-26"
     },
     "c:hydro-tiger": {
-      "at": 1798423054140,
+      "at": 1798426385372,
       "kind": "extras",
       "name": "Hydro Tiger",
       "maker": "KachaKeys",
@@ -660,7 +673,7 @@
       "qty": 1,
       "on": [],
       "note": "Broken. Bought in 2020 for the YMDK numpad",
-      "when": "2020"
+      "when": "2020-08-04"
     },
     "sw:Oil King": {
       "at": 1798423054140,
@@ -764,12 +777,13 @@
       "when": "2026-03-09"
     },
     "sw:Fairy": {
-      "at": 1798211979379,
+      "at": 1798426385372,
       "price": {
         "cur": "JPY",
         "amount": 3051
       },
-      "note": "One pack of 35 and 8 singles"
+      "note": "One pack of 35 and 8 singles",
+      "when": "<2026-09"
     },
     "kc:Deadline Doys Dat.1": {
       "at": 1798295275998,
@@ -794,11 +808,12 @@
       }
     },
     "kc:GMK Oblivion": {
-      "at": 1798295630503,
+      "at": 1798426385372,
       "price": {
         "cur": "IDR",
         "amount": 1450000
-      }
+      },
+      "when": "2026-01"
     },
     "kc:PBTFans Soul Blossom": {
       "at": 1798295763816,
@@ -830,12 +845,13 @@
       }
     },
     "kc:DSA Dolch": {
-      "at": 1798296432832,
+      "at": 1798426385372,
       "price": {
         "cur": "EUR",
         "amount": 20
       },
-      "note": "Price is a guess"
+      "note": "Price is a guess",
+      "when": "<2020-08"
     },
     "sw:Anubis": {
       "at": 1798297250816,
@@ -882,6 +898,46 @@
     "sw:Dusk Panda Blue": {
       "at": 1798423054140,
       "when": "2023-10-02"
+    },
+    "sw:Moksae": {
+      "at": 1798426385372,
+      "when": "2026-01-12"
+    },
+    "sw:Gateron X": {
+      "at": 1798426385372,
+      "when": "2026-11-07"
+    },
+    "sw:Black": {
+      "at": 1798426385372,
+      "when": "<2020-08"
+    },
+    "sw:Eva": {
+      "at": 1798426385372,
+      "when": "<2026-01"
+    },
+    "sw:Herz": {
+      "at": 1798426385372,
+      "when": "<2026-01"
+    },
+    "sw:Cloud": {
+      "at": 1798426385372,
+      "when": "2026-10-09"
+    },
+    "c:hhkb-usbc": {
+      "at": 1798426385372,
+      "kind": "extras",
+      "name": "USB-C controller board",
+      "type": "For the HHKB Pro 2",
+      "qty": 1,
+      "on": [
+        "hhkb-pro-2"
+      ],
+      "price": {
+        "cur": "IDR",
+        "amount": 350000
+      },
+      "when": "2026-04-07",
+      "note": "Adds USB-C and VIA. Replaces the original board"
     }
   }
 }
