@@ -824,6 +824,13 @@
         "amount": 299000
       },
       "note": "26 at Rp11.500 each"
+    },
+    "sw:T-Rex": {
+      "at": 1798422332880,
+      "price": {
+        "cur": "IDR",
+        "amount": 115845
+      }
     }
   }
 }
