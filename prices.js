@@ -73,7 +73,7 @@ const PRICES = (() => {
     const b = BUILDS.find(x => x.id === id), row = (k, v, c = '') => `<div class="${c}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
     const own = PARTS.all().filter(p => p.on.includes(id) && !p.free), w = worth(id);
     const part = p => row(p.name, `<button type="button" class="link" data-part="${esc(p.id)}">${p.price ? esc(p.price.amount && p.on.length > 1 ? `${rp(share(id, p))}, split over ${p.on.length} boards` : money(p.price)) : 'Add'}</button>`);
-    return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${own.map(part).join('')}${has(id) ? row('Total', rp(spent(id)), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}${sold(id)?.net ? row('Sold for', rp(sold(id).net)) + (has(id) ? row(sold(id).net < spent(id) ? 'Loss' : 'Profit', gain(sold(id).net - spent(id)), 'total') : '') : ''}</dl>
+    return `<dl>${lines(id).length ? lines(id).map(l => row(l.what, esc(money(l)))).join('') : row('Board', `<button type="button" class="link" data-price="${id}">Add</button>`)}${own.map(part).join('')}${has(id) ? row('Total', paid(id), 'total') : ''}${w ? row('Worth now', rp(w)) : ''}${sold(id)?.net ? row('Sold for', rp(sold(id).net)) + (has(id) ? row(sold(id).net < spent(id) ? 'Loss' : 'Profit', gain(sold(id).net - spent(id)), 'total') : '') : ''}</dl>
     ${has(id) ? '<p class="tip">Total uses today\'s exchange rate.</p>' : b?.kit?.price ? `<p class="tip">List price of the kit: ${esc(b.kit.price)}.</p>` : ''}
     <button type="button" class="btn" data-price="${id}">Edit price and status</button>`;
   }
@@ -85,7 +85,7 @@ const PRICES = (() => {
     const by = [['Boards', kits(), '#prices'], ...Object.entries(PARTS.KINDS).map(([k, name]) => [name, byKind(k), '#' + k])], top = Math.max(1, ...by.map(x => x[1]));
     $('pr-split').innerHTML = by.map(([k, v, to]) => `<${to === '#prices' ? 'div' : `a href="${to}"`} style="--p:${v / top * 100}%"><span>${k}</span><b>${v ? rp(v) : 'None yet'}</b></${to === '#prices' ? 'div' : 'a'}>`).join('');
     const what = id => [...lines(id).map(l => l.what), ...paidOn(id).map(p => p.name)].join(', ');
-    $('pr-list').innerHTML = [...live.map(b => [b.id, b.board]), ...(has(OTHER) || worth(OTHER) ? [[OTHER, 'Everything else']] : [])].map(([id, name]) => `<li><button type="button" data-price="${id}"><strong>${esc(name)}</strong>${has(id) ? `<b>${rp(spent(id))}</b>` : `<span class="add">Add</span>`}<small>${esc(what(id) || 'No price yet')}</small><small>${worth(id) ? `Worth ${short(worth(id))}` : ''}</small></button></li>`).join('');
+    $('pr-list').innerHTML = [...live.map(b => [b.id, b.board]), ...(has(OTHER) || worth(OTHER) ? [[OTHER, 'Everything else']] : [])].map(([id, name]) => `<li><button type="button" data-price="${id}"><strong>${esc(name)}</strong>${has(id) ? `<b>${paid(id)}</b>` : `<span class="add">Add</span>`}<small>${esc(what(id) || 'No price yet')}</small><small>${worth(id) ? `Worth ${short(worth(id))}` : ''}</small></button></li>`).join('');
     const gone = soldList(), known = gone.filter(s => s.cost != null && s.net), up = known.reduce((t, s) => t + s.net - s.cost, 0);
     $('pr-sold').hidden = !gone.length;
     $('pr-sold-lead').textContent = `${rp(gone.reduce((t, s) => t + (s.net || 0), 0))} received.${known.length ? ` ${rp(Math.abs(up))} ${up < 0 ? 'less' : 'more'} than ${known.length === gone.length ? 'they' : 'the ones with a price'} cost.` : ''}`;
@@ -191,5 +191,6 @@ const PRICES = (() => {
       if (q.IDR && q.USD && q.GBP) { rates = { got: new Date().toDateString(), EUR: q.IDR, GBP: q.IDR / q.GBP, USD: q.IDR / q.USD, JPY: q.JPY ? q.IDR / q.JPY : rates.JPY }; keep('kb-rates', rates); if (any()) draw(); }
     } catch (e) {}
   }
-  return { start, sheet, spent, has, any, all, rp, short, parse, money, cost, whole, SIGN, STATUS, status, sold, have, mine, gain, saleLine, saleFields, readSale, parts: () => parts, savePart, toast };
+  const paid = id => spent(id) ? rp(spent(id)) : 'Free';
+  return { start, sheet, spent, paid, has, any, all, rp, short, parse, money, cost, whole, SIGN, STATUS, status, sold, have, mine, gain, saleLine, saleFields, readSale, parts: () => parts, savePart, toast };
 })();

@@ -37,7 +37,7 @@ const who = b => [b.maker, b.colorway].filter(Boolean).join(', ');
 // What is on the board, said in one line: "Gateron Ink Red with GMK Dots".
 const inside = b => { const sw = b.switches.map(short).join(', ').replace(/, (?=[^,]*$)/, ' and '), kc = b.keycaps && b.keycaps !== 'Stock' ? capName(b) : ''; return sw || kc ? `<p class="parts">${esc(sw && kc ? `${sw} with ${kc}` : sw || kc)}</p>` : ''; };
 const label = b => { const s = status(b.id); return s === 'own' ? '' : `<span class="tag ${s}">${PRICES.STATUS[s]}</span>`; };
-const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${label(b)}${esc(who(b))}</p>${inside(b)}${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.rp(PRICES.spent(b.id))}</p>` : ''}</a>`;
+const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(b.size)}</span></span><p>${label(b)}${esc(who(b))}</p>${inside(b)}${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.paid(b.id)}</p>` : ''}</a>`;
 
 function list() {
   if (!chips().some(f => f[0] === st.f)) st.f = 'All';
@@ -112,7 +112,7 @@ function showBuild(b) {
     <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}${b.bare ? `${zoom(b.bare, `<span class="ph bare"><img src="${esc(b.bare.src)}" alt="${esc(b.board)} with the keycaps off" loading="lazy" decoding="async"></span>`)}${credit(b.bare)}` : ''}</section>
   ${PARTS.onBoard(b)}</div>
   <div>${group('Specs', [['Layout', b.size], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', b.mode], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Got it', b.got], ['List price', k.price]], k.note)}${filesOf(b)}</div></div>
-  <details class="fold"${open ? ' open' : ''}><summary>Price${PRICES.has(b.id) ? `<span>${PRICES.rp(PRICES.spent(b.id))}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
+  <details class="fold"${open ? ' open' : ''}><summary>Price${PRICES.has(b.id) ? `<span>${PRICES.paid(b.id)}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
   <section class="more"><h2>Similar boards</h2><div class="grid">${like(b).map(card).join('')}</div></section>`;
 }
 
@@ -134,7 +134,7 @@ view.onclose = () => { big.onerror = null; big.removeAttribute('src'); };
 /* ---------- compare ---------- */
 const opts = BUILDS.map(b => `<option value="${b.id}">${esc(b.board)}</option>`).join('');
 $('ca').innerHTML = $('cb').innerHTML = opts; $('ca').value = 'neo-ergo'; $('cb').value = 'dolice';
-const ROWS = [['Layout', b => b.size], ['Switches', b => b.switches.map(short).join(', ')], ['Feel', b => [...new Set(b.switches.map(s => SWITCHES[s.sw]?.type && kind(SWITCHES[s.sw])).filter(Boolean))].join(', ')], ['Keycaps', capName], ['Stabs', b => STABS[b.stab]?.name || b.stabs], ['Case', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Connection', b => b.mode], ['QMK/VIA', b => b.qmk], ['Size', b => b.kit.size], ['Weight', weight], ['Typing angle', b => b.kit.angle], ['List price', b => b.kit.price], ['Spent', b => PRICES.has(b.id) ? PRICES.rp(PRICES.spent(b.id)) : '']];
+const ROWS = [['Layout', b => b.size], ['Switches', b => b.switches.map(short).join(', ')], ['Feel', b => [...new Set(b.switches.map(s => SWITCHES[s.sw]?.type && kind(SWITCHES[s.sw])).filter(Boolean))].join(', ')], ['Keycaps', capName], ['Stabs', b => STABS[b.stab]?.name || b.stabs], ['Case', b => b.material], ['Plate', b => b.plate], ['Mount', b => b.mount], ['Connection', b => b.mode], ['QMK/VIA', b => b.qmk], ['Size', b => b.kit.size], ['Weight', weight], ['Typing angle', b => b.kit.angle], ['List price', b => b.kit.price], ['Spent', b => PRICES.has(b.id) ? PRICES.paid(b.id) : '']];
 function versus() {
   const a = BUILDS.find(b => b.id === $('ca').value), c = BUILDS.find(b => b.id === $('cb').value);
   $('versus').innerHTML = `<div class="two">${[a, c].map(b => `<a href="#${b.id}" aria-label="Open ${esc(b.board)}">${photo(b.photo, b.board, b)}</a>`).join('')}</div><div class="two" style="margin-top:10px">${mat(a)}${mat(c)}</div>
