@@ -134,7 +134,7 @@ document.addEventListener('click', e => {
   $('sound').showModal();
 });
 $('sound').onclose = () => $('snd-body').innerHTML = '';
-$('sound').onclick = e => { if (e.target === $('sound') || e.target.closest('[data-close]')) $('sound').close(); };
+$('sound').onclick = e => { if (e.target === $('sound') || e.target.closest('[data-close]')) { $('snd-body').innerHTML = ''; $('sound').close(); } };
 
 function showBuild(b) {
   const row = have(status(b.id)) ? mine() : BUILDS.filter(x => !have(status(x.id))), at = row.indexOf(b), prev = row[(at + row.length - 1) % row.length], next = row[(at + 1) % row.length], gone = PRICES.sold(b.id), zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
