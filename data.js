@@ -692,14 +692,14 @@ const BUILDS = [
       {src: "https://images.tokopedia.net/img/cache/900/VqbcmM/2023/5/30/39dce082-0153-4dc9-876b-abc18724b838.jpg", by: "SeaNatypes", note: "The polished steel weight, on a clear case"}
     ],
     paint: {"#2fb58c": "Delete", "#f3f1ef": "PageUp MetaLeft MetaRight Backquote", "#f0741f": "PageDown", "#d42a25": "Backspace"},
-    about: "An Indonesian Alice board in frosted red polycarbonate, designed by a.fernando796. A polished steel weight on the back carries the name. The B key appears on both halves, and three extra keys sit down the left side.",
+    about: "An Indonesian Alice board in frosted red polycarbonate, designed by a.fernando796. A polished stainless steel weight on the back carries the name. The B key appears on both halves, and three extra keys sit down the left side.",
     switches: [{n: 66, name: "Gateron SLAY Type A", sw: "Type A"}],
     keycaps: "MW Asuka R2",
     material: "Polycarbonate",
     plate: "POM",
     mode: "Wired",
     kit: {price: "Rp1.480.000"},
-    notes: "It has the polished stainless steel weight. New ones come with a carrying bag"
+    notes: "New ones come with a POM plate and a carrying bag"
   },
   {
     id: "d60-lite",
