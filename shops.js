@@ -83,7 +83,7 @@ const SHOPS = {
 const GH = n => `https://geekhack.org/index.php?topic=${n}.0`, MZ = s => `https://matrixzj.github.io/docs/gmk-keycaps/${s}/`;
 const RUNS = {
   dolice: [['Interest check', '16 Sep 2021', '', '500 planned, 100 in each of five colours', GH(114615), 'Geekhack'], ['Raffle', '26 Sep 2021', [620], 'Before shipping, on the KLC Discord', GH(114615), 'Geekhack']],
-  krush65: [['Interest check', '30 Jul 2023', '', 'Posted by the designer, Nuxros', GH(120988), 'Geekhack'], ['Group buy', 'Opened 30 Apr 2024', '', 'Keygem sold it in Europe and Kukey in Indonesia', GH(120988), 'Geekhack']],
+  krush65: [['Interest check', '30 Jul 2023', '', 'Posted by the designer, NuxrosKB', GH(120988), 'Geekhack'], ['Group buy', 'Opened 30 Apr 2024', '', 'Keygem sold it in Europe and Kukey in Indonesia', GH(120988), 'Geekhack']],
   zoom64: [['Interest check', '8 Jan 2026', '', '', GH(126264), 'Geekhack'], ['Group buy', '3 to 18 Feb 2026', [115, 'From '], 'Aluminium kit with PCB', GH(126264), 'Geekhack']],
   'kbd8x-mkii': [['Interest check', '8 Mar 2019', '', '', 'https://ai03.com/projects/kbd8x-mkii/', 'ai03'], ['First group buy', 'Finished by 27 Jul 2019', [300], '', 'https://ai03.com/projects/kbd8x-mkii/', 'ai03']],
   katana60: [['Interest check', '5 Apr 2017', '', 'Sold through CandyKeys, with no group buy', GH(88719), 'Geekhack']],
@@ -93,7 +93,7 @@ const RUNS = {
   'kc:GMK Modern Japanese Desko': [['Group buy', '19 Apr to 19 May 2021', [135], 'Base. 527 sold', GH(112364), 'Geekhack', MZ('Modern-Japanese-Desko')]],
   'kc:GMK Oblivion': [['Group buy, V3.1', '2 Jul to 4 Aug 2021', [120], 'Any base', GH(113224), 'Geekhack', MZ('Oblivion-R3.1')]],
   'kc:GMK Analog Dreams': [['Group buy, round 2', '4 to 25 Jun 2021', [125], 'Base', GH(113197), 'Geekhack', MZ('Analog-Dreams-R2')]],
-  'kc:GMK Laser': [['Group buy, round 1', 'Nov 2017', [109.99], 'Cyberdeck, the base. 2,103 sold', MZ('Laser'), 'matrixzj'], ['Group buy, round 2', 'Jul 2020', [110], 'Cyberdeck, the base. 4,317 sold', MZ('Laser-R2'), 'matrixzj']],
+  'kc:GMK Laser': [['Group buy, round 2', 'Jul 2020', [110], 'Cyberdeck, the base. 4,317 sold', MZ('Laser-R2'), 'matrixzj']],
   'kc:GMK Modern Dolch R2': [['Group buy, round 2', '3 Jun to 2 Jul 2020', [99.99], 'Standard kit. 7,107 sold', GH(106764), 'Geekhack', MZ('Modern-Dolch-R2')]]
 };
 const ASKED = (() => {
@@ -106,5 +106,7 @@ const ASKED = (() => {
     return `<ul class="shops">${r.map(x => `<li><div><strong>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</strong> <span>${esc(x.where)}</span>${[[x.what, sw && x.o.n > 1 && `${x.o.n} switches`, x.o.n === 1 && 'Sold one by one'].filter(Boolean).join(', '), [x.o.gb && 'Group buy', x.tax].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase())].filter(Boolean).map(t => `<small>${esc(t)}</small>`).join('')}${x.o.same ? `<em>${kc ? 'Same setup as this board' : 'Same set'}</em>` : ''}</div><p><b>${esc(x.price)}</b>${x.price.startsWith('Rp') ? '' : `<small>About ${PRICES.rp(x.each ? Math.round(x.each / 100) * 100 : Math.round(x.rp / 1000) * 1000)}${x.each ? ' each' : ''}</small>`}${x.sale ? `<small>On sale at ${esc(x.sale)}</small>` : ''}</p></li>`).join('')}</ul><p class="tip">Checked ${CHECKED}. Without shipping. Rupiah at today's rate.</p>`; };
   const link = (url, name) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`;
   const runs = id => (RUNS[id] || []).length ? `<ul class="shops">${RUNS[id].map(([what, when, cost, more, url, from, db]) => `<li><div><strong>${esc(what)}</strong><small>${esc(when)}</small>${more ? `<small>${esc(more)}</small>` : ''}<small>${link(url, from)}${db ? `, ${link(db, 'matrixzj')}` : ''}</small></div><p>${cost ? `<b>${esc((cost[1] || '') + PRICES.money({ cur: 'USD', amount: cost[0] }))}</b>` : ''}</p></li>`).join('')}</ul>` : '';
-  return { rows, list, runs };
+  // The cheapest and dearest of them, in rupiah, for the closed list.
+  const span = id => { const r = rows(id).map(x => x.rp).sort((a, b) => a - b); return !r.length ? '' : r.length < 2 ? PRICES.short(r[0]) : `${PRICES.short(r[0])} to ${PRICES.short(r.at(-1))}`; };
+  return { rows, list, runs, span };
 })();

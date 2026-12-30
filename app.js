@@ -53,8 +53,13 @@ function list() {
   if ($('sort').value === 'cost') $('count').textContent = 'Boards with no price come last.';
   $('none').hidden = hit.length > 0;
 }
-$('q').oninput = $('sort').onchange = list;
-$('chips').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = null; if (el.dataset.f) st.f = el.dataset.f; const x = $('chips').scrollLeft; list(); $('chips').scrollLeft = x; };
+// After a filter, go back to the top of the list if it was scrolled past.
+const toList = () => { const y = $('list-top').getBoundingClientRect().top + scrollY; if (scrollY > y) scrollTo(0, y); };
+$('q').oninput = $('sort').onchange = () => { list(); toList(); };
+const setView = v => { $('list').classList.toggle('as-list', v === 'list'); for (const x of $('view').children) x.setAttribute('aria-pressed', x.dataset.v === v); };
+$('view').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (!v) return; setView(v); try { localStorage.setItem('kb-view', v); } catch (x) {} };
+{ let v; try { v = localStorage.getItem('kb-view'); } catch (x) {} setView(v === 'list' ? 'list' : 'grid'); }
+$('chips').onclick = e => { const el = e.target.closest('button'); if (!el) return; st.facet = null; if (el.dataset.f) st.f = el.dataset.f; const x = $('chips').scrollLeft; list(); $('chips').scrollLeft = x; toList(); };
 $('reset').onclick = () => { st.f = 'All'; st.facet = null; $('q').value = ''; list(); };
 
 const tiles = () => { $('sum').textContent = `${mine().length} boards, ${sum(mine().map(b => b.total)).toLocaleString('id-ID')} switches installed and ${sum(PARTS.all().filter(p => p.kind === 'switches' && p.here).map(p => p.qty))} loose.${PRICES.any() ? ` ${PRICES.short(PRICES.all())} spent on it.` : ''}`; };
@@ -138,19 +143,21 @@ document.addEventListener('click', e => {
 $('sound').onclose = () => $('snd-body').innerHTML = '';
 $('sound').onclick = e => { if (e.target === $('sound') || e.target.closest('[data-close]')) { $('snd-body').innerHTML = ''; $('sound').close(); } };
 
+// The four things people look for first, under the name on a phone.
+const glance = b => `<dl class="glance">${[['Layout', sizes(b).join(', ')], ['Switches', b.switches.map(short).join(', ')], ['Keycaps', capName(b)], ['Spent', PRICES.has(b.id) ? PRICES.paid(b.id) : '']].filter(r => r[1] && r[1] !== 'undefined').map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 function showBuild(b) {
-  const row = have(status(b.id)) ? mine() : BUILDS.filter(x => !have(status(x.id))), at = row.indexOf(b), prev = row[(at + row.length - 1) % row.length], next = row[(at + 1) % row.length], gone = PRICES.sold(b.id), zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold')?.open;
+  const row = have(status(b.id)) ? mine() : BUILDS.filter(x => !have(status(x.id))), at = row.indexOf(b), prev = row[(at + row.length - 1) % row.length], next = row[(at + 1) % row.length], gone = PRICES.sold(b.id), zoned = b.switches.some(s => s.zone), k = b.kit, kc = caps(b), open = $('v-build').querySelector('.fold.cost')?.open, wide = matchMedia('(min-width:820px)').matches ? ' open' : '';
   $('v-build').innerHTML = `<div class="bar"><a href="#builds">All builds</a><div><a href="#${prev.id}" aria-label="Previous build, ${esc(prev.board)}">Previous</a><a href="#${next.id}" aria-label="Next build, ${esc(next.board)}">Next</a></div></div>
   <div class="show"><div>${gallery(b)}</div>
-  <div><div class="title"><h1 tabindex="-1">${esc(b.board)}</h1><button type="button" class="btn share" data-share="${b.id}"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7.5h14V12"/></svg>Share</button></div><p class="sub">${esc(who(b))}</p>${label(b) ? `<p class="state">${label(b)}${status(b.id) === 'sold' ? esc(PRICES.saleLine(PRICES.has(b.id) ? PRICES.spent(b.id) : null, gone || {})) : ''}</p>` : ''}${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}.</p>` : ''}${says(b.alex)}</div></div>
+  <div><div class="title"><h1 tabindex="-1">${esc(b.board)}</h1><button type="button" class="btn share" aria-label="Share" data-share="${b.id}"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7.5h14V12"/></svg><span>Share</span></button></div><p class="sub">${esc(who(b))}</p>${label(b) ? `<p class="state">${label(b)}${status(b.id) === 'sold' ? esc(PRICES.saleLine(PRICES.has(b.id) ? PRICES.spent(b.id) : null, gone || {})) : ''}</p>` : ''}${b.about ? `<p class="about">${esc(b.about)}</p>` : ''}${b.notes ? `<p class="my">${esc(b.notes)}.</p>` : ''}${says(b.alex)}${glance(b)}</div></div>
   <div class="sheet"><div><section><h2>Switches</h2>${b.switches.length ? '' : '<p class="tip">Not noted yet.</p>'}<ul class="sw">${b.switches.map(s => {
     const w = SWITCHES[s.sw] || {}, spare = PARTS.spare('sw:' + s.sw), bits = [feel(w), [s.where && `On the ${s.where}`, spare > 0 && `${spare}\u00a0spare`].filter(Boolean).join(', '), w.shop && `List price ${w.shop}`].filter(Boolean);
     const p = PARTS.get('sw:' + s.sw), ph = p?.photo;
     return `<li><b>${s.n || ''}</b><button type="button" class="shot" data-part="${esc('sw:' + s.sw)}" aria-label="${esc(s.name)}">${p ? PARTS.pic(p) : ''}</button><div><strong>${zoned ? `<i class="${s.zone || ''}" style="--c:${kc.caps?.[0] || '#fff'}"></i>` : ''}<button type="button" class="link" data-part="${esc('sw:' + s.sw)}">${esc(s.name)}</button></strong>${[...bits, ph?.by && `Photo: ${ph.by}`].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}${w.clip ? `<p class="clip">${PARTS.hear(w.clip)}</p>` : ''}</div></li>`; }).join('')}</ul>${b.clip ? `<p class="clip"><b>This board</b> ${PARTS.hear(b.clip)}</p>` : ''}
     <div class="scale">${mat(b, 8, zoned)}</div>${zoned ? '<p class="tip">Keys are coloured by switch.</p>' : ''}</section>
   ${PARTS.onBoard(b)}</div>
-  <div>${group('Specs', [['Layout', sizes(b).join(', ')], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', /^(Tri-mode|Wireless)/.test(b.mode || '') ? b.mode : ''], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Got it', PRICES.sayWhen(PRICES.when(b.id))], ['List price', ASKED.rows(b.id).length ? '' : k.price]], k.note)}${ASKED.rows(b.id).length ? `<section><h2>Shop prices</h2>${ASKED.list(b.id)}</section>` : ''}${RUNS[b.id] ? `<section><h2>Group buy history</h2>${ASKED.runs(b.id)}</section>` : ''}${filesOf(b)}</div></div>
-  <details class="fold"${open ? ' open' : ''}><summary>Price${PRICES.has(b.id) ? `<span>${PRICES.paid(b.id)}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
+  <div>${group('Specs', [['Layout', sizes(b).join(', ')], ['Case', b.material], ['Plate', b.plate], ['Mount', b.mount], ['PCB', b.pcb], ['Connection', /^(Tri-mode|Wireless)/.test(b.mode || '') ? b.mode : ''], ['QMK/VIA', b.qmk], ['Mods', b.mods === 'Stock' ? '' : b.mods], ['Size', k.size], ['Front', k.front], ['Angle', k.angle], ['Weight', weight(b)], ['Battery', k.battery], ['Released', k.year], ['Got it', PRICES.sayWhen(PRICES.when(b.id))], ['List price', ASKED.rows(b.id).length ? '' : k.price]], k.note)}${ASKED.rows(b.id).length ? `<details class="fold sect"${wide}><summary>Shop prices<span>${ASKED.span(b.id)}</span></summary>${ASKED.list(b.id)}</details>` : ''}${RUNS[b.id] ? `<details class="fold sect"${wide}><summary>Group buy history</summary>${ASKED.runs(b.id)}</details>` : ''}${filesOf(b)}</div></div>
+  <details class="fold cost"${open ? ' open' : ''}><summary>What I paid${PRICES.has(b.id) ? `<span>${PRICES.paid(b.id)}</span>` : ''}</summary><div class="sheet"><section>${PRICES.sheet(b.id)}</section></div></details>
   <section class="more"><h2>Similar boards</h2><div class="grid">${like(b).map(card).join('')}</div></section>`;
 }
 
@@ -209,10 +216,12 @@ function route(e) {
   $('fab').hidden = !['parts', 'prices', 'wishlist'].includes(view); $('theme').classList.toggle('off', !!b);
   document.title = b ? `${b.board}, keyboard builds` : TABS[view];
   if (b) { showBuild(b); scrollTo(0, 0); $('v-build').querySelector('h1').focus({ preventScroll: true }); }
-  else if (view === 'builds' && st.back === -1) { st.back = 0; $('chips').scrollIntoView(); }
+  else if (view === 'builds' && st.back === -1) { st.back = 0; toList(); scrollTo(0, $('list-top').getBoundingClientRect().top + scrollY); }
   else scrollTo(0, view === 'builds' ? st.back : seen[location.hash.slice(1)] || 0);
 }
 addEventListener('hashchange', route);
+// Tapping the page you are on goes back to its top.
+document.querySelector('.top nav').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash === (location.hash || '#builds')) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 let was = '';
 PRICES.start(() => { tiles(); list(); versus(); const now = mine().map(b => b.id).join(); if (now !== was) { was = now; facets(); pick(); } PARTS.draw(); WISH.draw(); TIMELINE.draw(); const b = BUILDS.find(x => x.id === location.hash.slice(1)); if (b) showBuild(b); });
 route();

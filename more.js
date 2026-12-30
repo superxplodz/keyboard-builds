@@ -14,6 +14,7 @@ const WISH = (() => {
     // Boards and parts that were marked as wanted belong here too.
     const boards = BUILDS.filter(b => PRICES.status(b.id) === 'want'), parts = PARTS.all().filter(p => p.status === 'want');
     const all = list.length + boards.length + parts.length, sum = list.reduce((t, w) => t + (w.price ? PRICES.cost(w) : 0), 0);
+    document.querySelector('[data-tab=wishlist]').hidden = !all && !mine;
     $('wl-lead').textContent = !all ? mine ? 'Nothing here yet. Add the next board, switches or keycaps you want.' : 'Nothing on the list right now.' : `${all} ${all === 1 ? 'thing' : 'things'} to buy next.${sum ? ` About ${PRICES.rp(sum)} in total.` : ''}`;
     $('wl-add').hidden = !mine;
     const card = (w, attr, tag) => `<li><${attr} class="open">${pic(w)}<strong>${esc(w.name)}</strong><small>${esc([KIND[w.kind], w.maker].filter(Boolean).join(', '))}</small>${w.price ? `<small><em>About ${esc(PRICES.money(w.price))}</em></small>` : ''}${w.note ? `<small>${esc(w.note)}</small>` : ''}</${tag}>${safe(w.link) ? `<a class="shoplink" href="${esc(safe(w.link))}" target="_blank" rel="noopener">See it in the shop</a>` : ''}</li>`;

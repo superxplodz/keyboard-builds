@@ -57,7 +57,8 @@ const PARTS = (() => {
   const fit = p => p.kind === 'switches' && FITS.find(f => p.qty >= f[1]);
   const force = p => p.w?.bottom || p.w?.act || 0;
   function draw() {
-    const mineOnly = PRICES.owner(); for (const o of $('pf-show').options) if (['mine', 'noprice'].includes(o.value)) { o.hidden = o.disabled = !mineOnly; if (!mineOnly && o.selected) $('pf-show').value = ''; }
+    const mineOnly = PRICES.owner(); for (const o of $('pf-show').options) if (['want', 'sold'].includes(o.value)) { o.hidden = o.disabled = !all().some(p => p.status === o.value); if (o.hidden && o.selected) $('pf-show').value = ''; }
+    for (const o of $('pf-show').options) if (['mine', 'noprice'].includes(o.value)) { o.hidden = o.disabled = !mineOnly; if (!mineOnly && o.selected) $('pf-show').value = ''; }
     const list = all().filter(p => !p.left), here = list.filter(p => p.kind === now), sw = now === 'switches';
     $('pt-kinds').innerHTML = Object.entries(KINDS).map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === now}"><b>${list.filter(p => p.kind === k && p.here).length}</b>${n}</button>`).join('');
     const types = [...new Set(here.map(p => p.type).filter(Boolean)), ...(here.some(p => p.w?.silent) ? ['Silent'] : [])], was = $('pf-type').value;
@@ -71,7 +72,7 @@ const PARTS = (() => {
     for (const b of $('pf-view').children) b.setAttribute('aria-pressed', b.dataset.v === view());
     const kept = here.filter(p => p.here), loose = kept.reduce((n, p) => n + p.qty, 0), paid = kept.reduce((n, p) => n + cost(p), 0), shown = here.filter(p => p.status !== 'sold').length;
     $('pt-count').textContent = [hit.length === shown || show === 'sold' ? '' : `${hit.length} of ${shown} shown.`, loose && now !== 'extras' ? `${loose} ${sw ? 'loose switches' : 'spare sets'}.` : '', paid ? `${PRICES.rp(paid)} spent.` : ''].filter(Boolean).join(' ');
-    const on = p => p.live.length ? `<small>On ${esc(names(p))}</small>` : '', paidT = p => (p.price ? `<small><em>${p.price.amount ? 'Paid ' : ''}${esc(PRICES.money(p.price))}</em></small>` : typeof p.free === 'string' ? `<small><em>${esc(p.free)}</em></small>` : '') + (p.shop ? `<small>${esc(shop(p))}</small>` : ''), fits = p => fit(p) ? `<small><em>Enough for a ${fit(p)[0]}</em></small>` : '';
+    const on = p => p.live.length ? `<small>On ${esc(names(p))}</small>` : '', paidT = p => (p.price ? `<small><em>${p.price.amount ? 'Paid ' : ''}${esc(PRICES.money(p.price))}</em></small>` : typeof p.free === 'string' ? `<small><em>${esc(p.free)}</em></small>` : '') + (p.shop ? `<small${p.price || p.free ? ' class="lp"' : ''}>${esc(shop(p))}</small>` : ''), fits = p => fit(p) ? `<small><em>Enough for a ${fit(p)[0]}</em></small>` : '';
     const tag = p => p.status && p.status !== 'own' ? `<small class="tag ${p.status}">${PRICES.STATUS[p.status]}${p.sold?.net ? ` for ${PRICES.rp(p.sold.net)}` : ''}</small>` : '';
     const text = p => `<strong>${esc(p.name)}</strong>${tag(p)}${p.brief || p.line ? `<small>${esc(p.brief || p.line)}</small>` : ''}${on(p)}${fits(p)}${paidT(p)}`;
     const own = p => p.qty ? `<button type="button" class="own" data-part="${esc(p.id)}" aria-label="${p.qty} ${UNIT[p.kind]}. Open">×${p.qty}</button>` : '', plus = p => !mineOnly ? '' : `<button type="button" class="plus" data-inc="${esc(p.id)}" aria-label="Add one ${esc(p.name)}">+</button>`;

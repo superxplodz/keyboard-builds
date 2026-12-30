@@ -290,3 +290,39 @@ body:not(.owner) #fab{display:none!important}
 #wl-form .acts .btn{padding:0 14px;white-space:nowrap}
 .years{max-width:640px;margin:8px 0 0}.years button{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;gap:12px;align-items:center;width:100%;min-height:44px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);text-align:left}.years b{font-weight:650;font-variant-numeric:tabular-nums}.years i{display:block;height:10px;width:max(3px,var(--p));background:var(--print)}.years span{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}.years small{color:var(--soft);font-size:15px}.years button:hover b{text-decoration:underline}#tl-list h2:focus{outline:none}
 .shops{list-style:none;margin:0;padding:0}.shops li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}.shops strong{font-weight:650}.shops span{color:var(--ink2);font-size:15px;margin-left:4px}.shops small{display:block;font-size:15px;line-height:1.4;color:var(--ink2)}.shops em{display:block;font-style:normal;font-size:15px;font-weight:650;color:var(--print)}.shops p{margin:0;text-align:right;font-variant-numeric:tabular-nums}.shops b{font-weight:700}.asked{margin:14px 0}.asked .tip{margin:10px 0 0;font-size:15px;color:var(--ink2)}
+
+/* boards as a list */
+.as-list{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.as-list .card{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-content:center;min-height:98px;padding:10px 0;border-bottom:1px solid var(--line)}
+.as-list .ph{grid-row:1/span 5;align-self:center}.as-list .name{padding:0}.as-list .card>p{grid-column:2}
+.as-list .card p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.as-list .card .parts{margin-top:2px}
+#view{margin:0;flex:none}#view button{width:44px;padding:0}
+/* parts of a board page that open and close */
+#v-build .sect{margin:30px 0 0;border-bottom:0;padding-bottom:0}#v-build .sect+.sect{margin-top:0}#v-build .sect summary span{font-size:15px;font-weight:400}
+.glance{display:none}
+@media(min-width:820px){.as-list{grid-template-columns:1fr 1fr;column-gap:44px}#v-build .sect summary{font-size:21px;font-weight:640;font-stretch:112%}#v-build .sect+.sect{margin-top:22px}}
+/* phones: menus stay in reach, less scrolling */
+@media(max-width:819px){
+  nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .live-bar{margin-bottom:26px}
+  .tools,.chips{position:sticky;z-index:4;background:var(--mat)}
+  .tools{top:0;gap:8px;margin:0 calc(-1*var(--gut));padding:8px var(--gut)}.tools select{flex:0 1 128px;min-width:0;padding-right:28px;text-overflow:ellipsis}
+  .chips{top:62px;padding-bottom:8px}
+  .grid{gap:24px 14px}.as-list{gap:0}
+  .card .parts{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.as-list .card .parts{display:block}
+  .bar{position:sticky;top:0;z-index:4;margin-inline:calc(-1*var(--gut));padding:3px var(--gut);background:var(--mat);border-bottom:1px solid var(--line)}
+  #v-build{padding-top:env(safe-area-inset-top)}
+  .share{width:44px;padding:0;justify-content:center}.share span{display:none}.title{flex-wrap:nowrap}
+  .show{margin-bottom:0}.show .about{margin-top:12px}
+  .glance{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:18px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+  .glance dt{font-size:14px;color:var(--soft)}.glance dd{margin:0;font-weight:640;line-height:1.3}
+  .sw li{grid-template-columns:auto 60px 1fr}.shot .pic{width:60px;height:60px}
+  #v-build .fold.cost{margin-bottom:34px}
+  .more .grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}.more .card{flex:0 0 62%;scroll-snap-align:start}
+  .prow .lp{display:none}
+  .prow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pr-rows li>*{grid-template-columns:minmax(0,1fr) auto}.pr-rows small:not(:last-child){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pair{position:sticky;top:0;z-index:4;margin:10px calc(-1*var(--gut));padding:8px var(--gut);background:var(--mat)}
+  .stab .link,.capset .link,.sw .link{display:inline-block;padding-block:6px;margin-block:-6px}
+}
+#v-build .sect[open]{padding-bottom:18px}
