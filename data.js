@@ -20,6 +20,7 @@
    SWITCHES   facts per switch. silent: true adds "Silent". act and bottom in grams, travel in mm. Leave out what is unknown
    shop       what a shop asked for it. Also works in KEYCAPS and STABS. What you paid is in prices.json
    SUPPLY     loose switches on hand
+   bare       true when a board has no keycaps on it
    KEYCAPS    caps: [letters, modifiers, Esc and Enter] colours for the drawings */
 const BUILDS = [
   {
@@ -31,7 +32,7 @@ const BUILDS = [
     layout: "tkl7",
     size: "TKL",
     case: ["#1f8099", 0.7],
-    photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Between keycap sets"},
+    photo: {src: "photos/tiger80-lite.jpg", by: "Nicholas", note: "Without keycaps"},
     more: [
       {src: "https://divinikey.com/cdn/shop/files/KBDfans_Tiger_Lite.webp?v=1665164476&width=800", by: "Divinikey", note: "Maker photo in the same blue"},
       {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/kbdfans-tiger-lite-tkl-keyboard-kit-355501_1024x1024.webp?v=1664497918", by: "Divinikey", note: "Front and back, with keycaps"}
@@ -42,6 +43,7 @@ const BUILDS = [
     stabs: "Stock, clip-in",
     mods: "PCB foam and case foam",
     notes: "Akiratypes lubed the Obsidian switches. The GMK Dots keycaps have moved to the NV70",
+    bare: true,
     material: "ABS plastic",
     plate: "Polycarbonate",
     mount: "Gasket",
@@ -415,8 +417,9 @@ const BUILDS = [
     size: "HHKB",
     also: ["60%"],
     case: ["#d22f22", 1],
-    photo: {src: "photos/acrylic-hhkb.jpg", by: "Nicholas", note: "No keycaps on it yet"},
-    about: "A one-off 60% in red acrylic, with the HHKB layout. The switches are soldered to an older GH60 PCB with a mini-USB port. It is still waiting for keycaps.",
+    photo: {src: "photos/acrylic-hhkb.jpg", by: "Nicholas", note: "Without keycaps"},
+    about: "A one-off 60% in red acrylic, with the HHKB layout. The switches are soldered to an older GH60 PCB with a mini-USB port.",
+    bare: true,
     switches: [{n: 60, name: "BSUN Dusk Panda Blue", sw: "Dusk Panda Blue"}],
     material: "Acrylic",
     pcb: "GH60 Satan, soldered, mini-USB",

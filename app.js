@@ -5,7 +5,7 @@ const sum = a => a.reduce((t, n) => t + n, 0);
 const { mine, status, have } = PRICES;
 BUILDS.forEach((b, i) => { b.no = i + 1; b.kit ||= {}; b.total = sum(b.switches.map(s => s.n || 0)); });
 const caps = b => b.capColors ? { ...KEYCAPS[b.keycaps], caps: b.capColors } : KEYCAPS[b.keycaps] || {};
-const capName = b => b.capLine || caps(b).name || b.keycaps;
+const capName = b => b.bare ? 'None right now' : b.capLine || caps(b).name || b.keycaps;
 const sizes = b => [b.size, ...(b.also || [])];
 const isHE = b => b.switches.some(s => SWITCHES[s.sw]?.type === 'Hall effect');
 const grams = g => g >= 1000 ? `${+(g / 1000).toFixed(2)} kg` : `${g} g`;
@@ -39,15 +39,17 @@ const inside = b => { const sw = b.switches.map(short).join(', ').replace(/, (?=
 const label = b => { const s = status(b.id); return s === 'own' ? '' : `<span class="tag ${s}">${PRICES.STATUS[s]}</span>`; };
 const card = b => `<a class="card" href="#${b.id}">${photo(b.photo, [b.board, b.colorway].filter(Boolean).join(", "), b)}<span class="name"><h2>${esc(b.board)}</h2><span class="size">${esc(sizes(b).join(', '))}</span></span><p>${label(b)}${esc(who(b))}</p>${inside(b)}${$('sort').value === 'cost' && PRICES.has(b.id) ? `<p class="cost">${PRICES.paid(b.id)}</p>` : ''}</a>`;
 
+const got = b => (PRICES.when(b.id) || '').replace('<', '');
 function list() {
   if (!chips().some(f => f[0] === st.f)) st.f = 'All';
   const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), test = FILTERS.find(f => f[0] === st.f)[1];
   const hit = BUILDS.filter(b => test(b) && (!st.facet || st.facet.get(b).includes(st.facet.v)) && q.every(w => words(b).includes(w)));
-  const by = { no: (a, b) => a.no - b.no, name: (a, b) => a.board.localeCompare(b.board), big: (a, b) => WIDTH[b.size] - WIDTH[a.size], small: (a, b) => WIDTH[a.size] - WIDTH[b.size], heavy: (a, b) => (b.kit.weight || 0) - (a.kit.weight || 0), cost: (a, b) => PRICES.spent(b.id) - PRICES.spent(a.id) };
+  const by = { no: (a, b) => a.no - b.no, name: (a, b) => a.board.localeCompare(b.board), big: (a, b) => WIDTH[b.size] - WIDTH[a.size], small: (a, b) => WIDTH[a.size] - WIDTH[b.size], heavy: (a, b) => (b.kit.weight || 0) - (a.kit.weight || 0), cost: (a, b) => PRICES.spent(b.id) - PRICES.spent(a.id), new: (a, b) => got(b).localeCompare(got(a)) };
   $('list').innerHTML = hit.sort(by[$('sort').value]).map(card).join('');
   $('chips').innerHTML = (st.facet ? `<button type="button" data-x aria-pressed="true">${esc(st.facet.v)} ×</button>` : '') + chips().map(([n, t]) => `<button type="button" data-f="${n}" aria-pressed="${n === st.f && !st.facet}">${n}<span>${BUILDS.filter(t).length}</span></button>`).join('');
   const N = mine().length; $('count').textContent = ['For sale', 'Wanted', 'Sold'].includes(st.f) || hit.length === N ? '' : `${hit.length} of ${N} boards`;
   if ($('sort').value === 'heavy') $('count').textContent = 'Boards with no listed weight come last.';
+  if ($('sort').value === 'new' && mine().some(b => !got(b))) $('count').textContent = 'Boards with no date come last.';
   if ($('sort').value === 'cost') $('count').textContent = 'Boards with no price come last.';
   $('none').hidden = hit.length > 0;
 }

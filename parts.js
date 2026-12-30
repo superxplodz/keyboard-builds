@@ -64,7 +64,7 @@ const PARTS = (() => {
     $('pf-type').innerHTML = '<option value="">Any type</option>' + types.map(t => `<option>${esc(t)}</option>`).join(''); $('pf-type').value = types.includes(was) ? was : ''; $('pf-type').hidden = types.length < 2;
     for (const o of $('pf-sort').options) if (['light', 'heavy'].includes(o.value)) { o.hidden = o.disabled = !sw; if (!sw && o.selected) $('pf-sort').value = 'name'; }
     const q = $('pt-q').value.toLowerCase().split(/\s+/).filter(Boolean), t = $('pf-type').value, show = $('pf-show').value, cost = p => PRICES.cost(p);
-    const hit = here.filter(p => (!t || (t === 'Silent' ? p.w?.silent : p.type === t)) && (show === 'sold' ? p.status === 'sold' : p.status !== 'sold') && ({ board: p.live.length, spare: p.qty && p.here, mine: p.own, noprice: !p.price && !p.free, sale: p.status === 'sale', want: p.status === 'want' }[show] ?? true) && q.every(w => [p.name, p.line, p.note, p.about, names(p)].join(' ').toLowerCase().includes(w)));
+    const hit = here.filter(p => (!t || (t === 'Silent' ? p.w?.silent : p.type === t)) && (show === 'sold' ? p.status === 'sold' : p.status !== 'sold') && ({ board: p.live.length, off: p.here && !p.live.length, spare: p.qty && p.here, mine: p.own, noprice: !p.price && !p.free, sale: p.status === 'sale', want: p.status === 'want' }[show] ?? true) && q.every(w => [p.name, p.line, p.note, p.about, names(p)].join(' ').toLowerCase().includes(w)));
     hit.sort({ name: () => 0, spare: (a, b) => b.qty - a.qty, price: (a, b) => cost(b) - cost(a), light: (a, b) => (force(a) || 999) - (force(b) || 999), heavy: (a, b) => force(b) - force(a) }[$('pf-sort').value]);
     if ($('pf-sort').value === 'name') hit.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     const picked = [$('pf-show').value, $('pf-type').value].filter(Boolean).length; $('pf-btn').textContent = picked ? `Filter (${picked})` : 'Filter';
@@ -134,7 +134,7 @@ const PARTS = (() => {
     const here = all().filter(p => p.on.includes(b.id) && p.kind !== 'switches' || p.own && p.on.includes(b.id));
     const cap = p => `<div class="capset">${p.photo ? `<button type="button" class="open" data-part="${esc(p.id)}" aria-label="${esc(p.name)}"><span class="ph wide"><img src="${esc(p.photo.src)}" alt="${esc(p.name)}" data-p="keycaps" data-t="${esc(tint(p))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></button>` : ''}<strong><button type="button" class="link" data-part="${esc(p.id)}">${esc(p.name)}</button></strong>${[p.about, shop(p)].filter(Boolean).map(x => `<small>${esc(x)}</small>`).join('')}${p.photo?.by ? `<p class="src">Photo: ${esc(p.photo.by)}${p.photo.note ? `. ${esc(p.photo.note)}` : ''}.</p>` : ''}</div>`;
     const sec = (title, l, f) => l.length ? `<section><h2>${title}</h2>${l.map(f).join('')}</section>` : '';
-    return sec('Keycaps', here.filter(p => p.kind === 'keycaps' && !p.own), cap) + sec('Stabs', here.filter(p => p.kind === 'stabs'), row) + sec('Also on this board', here.filter(p => p.own && p.kind !== 'stabs'), row);
+    return (b.bare ? '<section><h2>Keycaps</h2><p class="tip">None on it right now.</p></section>' : '') + sec('Keycaps', here.filter(p => p.kind === 'keycaps' && !p.own), cap) + sec('Stabs', here.filter(p => p.kind === 'stabs'), row) + sec('Also on this board', here.filter(p => p.own && p.kind !== 'stabs'), row);
   }
 
   /* ---------- editor ---------- */

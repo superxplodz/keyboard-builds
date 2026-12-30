@@ -83,10 +83,13 @@ const TIMELINE = (() => {
     $('tl-lead').textContent = `${ev.filter(e => !e.out).length} purchases with a known date. ${undated} more have no date yet.`;
     ev.sort((a, b) => b.w.padEnd(10, '-').localeCompare(a.w.padEnd(10, '-')) || a.name.localeCompare(b.name));
     const years = [...new Set(ev.map(e => e.w.slice(0, 4)))];
+    const sums = years.map(y => { const of = ev.filter(e => !e.out && e.w.startsWith(y)); return [y, of.reduce((t, e) => t + (e.cost || 0), 0), of.length]; }), top = Math.max(1, ...sums.map(s => s[1]));
+    $('tl-years').innerHTML = sums.map(([y, t, n]) => `<button type="button" data-y="${y}" style="--p:${t / top * 100}%"><b>${y}</b><i></i><span>${t ? PRICES.short(t) : 'No price'}<small>${n} ${n === 1 ? 'item' : 'items'}</small></span></button>`).join('');
     $('tl-list').innerHTML = years.map(y => {
       const of = ev.filter(e => e.w.startsWith(y)), spent = of.reduce((t, e) => t + (e.cost || 0), 0), groups = [...new Set(of.map(e => e.w.slice(5, 7)))];
-      return `<section><h2 class="sec">${y}${spent ? `<span>${PRICES.short(spent)}</span>` : ''}</h2>${groups.map(m => `<h3>${m ? MONTH[+m] : 'Some time this year'}</h3><ul>${of.filter(e => e.w.slice(5, 7) === m).map(e => `<li><${e.attr}>${e.pic}<span><strong>${esc(e.name)}</strong><small>${esc([e.kind, e.by ? 'or earlier' : e.w.length > 7 && `${+e.w.slice(8)} ${MONTH[+e.w.slice(5, 7)]}`].filter(Boolean).join(', '))}</small></span>${e.paid ? `<b${e.out ? ' class="gain"' : ''}>${e.out ? '+' : ''}${esc(e.paid)}</b>` : ''}</${e.tag}></li>`).join('')}</ul>`).join('')}</section>`;
+      return `<section id="y${y}"><h2 class="sec" tabindex="-1">${y}${spent ? `<span>${PRICES.short(spent)}</span>` : ''}</h2>${groups.map(m => `<h3>${m ? MONTH[+m] : 'Some time this year'}</h3><ul>${of.filter(e => e.w.slice(5, 7) === m).map(e => `<li><${e.attr}>${e.pic}<span><strong>${esc(e.name)}</strong><small>${esc([e.kind, e.by ? 'or earlier' : e.w.length > 7 && `${+e.w.slice(8)} ${MONTH[+e.w.slice(5, 7)]}`].filter(Boolean).join(', '))}</small></span>${e.paid ? `<b${e.out ? ' class="gain"' : ''}>${e.out ? '+' : ''}${esc(e.paid)}</b>` : ''}</${e.tag}></li>`).join('')}</ul>`).join('')}</section>`;
     }).join('');
   }
+  $('tl-years').onclick = e => { const b = e.target.closest('button'), s = b && $('y' + b.dataset.y); if (s) { s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); s.querySelector('h2').focus({ preventScroll: true }); } };
   return { draw };
 })();

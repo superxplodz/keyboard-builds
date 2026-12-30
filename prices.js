@@ -11,7 +11,7 @@ const PRICES = (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const SIGN = { IDR: 'Rp', EUR: '€', GBP: '£', USD: '$', JPY: '¥' };
-  const RATES = { EUR: 19709.66, GBP: 23542.92, USD: 18428.85, JPY: 113.79 }, whole = cur => cur === 'IDR' || cur === 'JPY'; // no cents
+  const RATES = { EUR: 19694.42, GBP: 23610.17, USD: 18471.6, JPY: 113.47 }, whole = cur => cur === 'IDR' || cur === 'JPY'; // no cents
   const OTHER = 'other', STATUS = { own: 'Have it', sale: 'For sale', sold: 'Sold', want: 'Wanted' };
   const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
