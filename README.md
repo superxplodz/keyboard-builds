@@ -23,3 +23,5 @@ Twelve boards already have their own photo there. For the rest, photos load from
 ## Shop prices
 
 `shops.js` holds what shops asked for each board and part, with the setup each price buys. `tools/shop-scan.js` reads the prices again: open a shop's site, paste the file into the browser console, then run `await SCAN('US')` with the shop's country code.
+
+`RUNS` in the same file holds the interest check and group buy dates and prices. They come from Geekhack threads, ai03.com and [matrixzj's keycap database](https://github.com/matrixzj/matrixzj.github.io). Only facts are used, with a link to each source.

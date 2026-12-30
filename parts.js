@@ -125,7 +125,7 @@ const PARTS = (() => {
   // On a phone the button moves out of the way while scrolling down, so it never sits on a price.
   let lastY = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) < 8) return; $('fab').classList.toggle('away', y > lastY && y > 80 && $('fab-menu').hidden); lastY = y; }, { passive: true });
 
-  const asked = p => { const l = p.id && ASKED.list(p.id); return l ? `<details class="fold asked"><summary>Shop prices<span>${ASKED.rows(p.id).length}</span></summary>${l}</details>` : ''; };
+  const asked = p => { const l = p.id && ASKED.list(p.id), g = p.id && ASKED.runs(p.id); return (l ? `<details class="fold asked"><summary>Shop prices<span>${ASKED.rows(p.id).length}</span></summary>${l}</details>` : '') + (g ? `<details class="fold asked"><summary>Group buy history<span>${RUNS[p.id].length}</span></summary>${g}</details>` : ''); };
   const shop = p => p.shop ? `List price ${p.shop}` : '';
   const hear = c => c ? `<button type="button" class="link hear" data-yt="${esc(c.yt || '')}" data-src="${esc(c.src || '')}" data-say="${esc(`Sound test by ${c.by}.${c.note ? ` ${c.note}.` : ''}`)}">Hear it</button><span>${esc([c.by, c.time].filter(Boolean).join(', '))}</span>` : '';
   const said = p => p.alex ? `<small class="says"><b>Alexotos</b> ${esc(p.alex.text)} <a href="${esc(p.alex.url)}" target="_blank" rel="noopener">Read it</a></small>` : '';
