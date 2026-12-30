@@ -125,6 +125,7 @@ const PARTS = (() => {
   // On a phone the button moves out of the way while scrolling down, so it never sits on a price.
   let lastY = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) < 8) return; $('fab').classList.toggle('away', y > lastY && y > 80 && $('fab-menu').hidden); lastY = y; }, { passive: true });
 
+  const asked = p => { const l = p.id && ASKED.list(p.id); return l ? `<details class="fold asked"><summary>Shop prices<span>${ASKED.rows(p.id).length}</span></summary>${l}</details>` : ''; };
   const shop = p => p.shop ? `List price ${p.shop}` : '';
   const hear = c => c ? `<button type="button" class="link hear" data-yt="${esc(c.yt || '')}" data-src="${esc(c.src || '')}" data-say="${esc(`Sound test by ${c.by}.${c.note ? ` ${c.note}.` : ''}`)}">Hear it</button><span>${esc([c.by, c.time].filter(Boolean).join(', '))}</span>` : '';
   const said = p => p.alex ? `<small class="says"><b>Alexotos</b> ${esc(p.alex.text)} <a href="${esc(p.alex.url)}" target="_blank" rel="noopener">Read it</a></small>` : '';
@@ -143,7 +144,7 @@ const PARTS = (() => {
   // Visitors get the same window without the form.
   function look(p, top) {
     const row = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
-    form.innerHTML = `${top}${p.w?.clip ? `<p class="clip">${hear(p.w.clip)}</p>` : ''}<dl class="facts">${row('On', p.on.map(x => `<a href="#${x}" data-shut>${esc(board(x).board)}</a>`).join(', '))}${row(QTY[p.kind], p.qty || '')}${row('Paid', p.price ? esc(PRICES.money(p.price)) : typeof p.free === 'string' ? esc(p.free) : p.free ? 'Came with the board.' : '')}${row('Got it', esc(PRICES.sayWhen(p.when)))}${row('Status', p.status ? PRICES.STATUS[p.status] : '')}${row('Note', esc(p.note))}</dl><div class="acts"><button type="button" class="btn" id="pt-cancel">Close</button></div>`;
+    form.innerHTML = `${top}${p.w?.clip ? `<p class="clip">${hear(p.w.clip)}</p>` : ''}<dl class="facts">${row('On', p.on.map(x => `<a href="#${x}" data-shut>${esc(board(x).board)}</a>`).join(', '))}${row(QTY[p.kind], p.qty || '')}${row('Paid', p.price ? esc(PRICES.money(p.price)) : typeof p.free === 'string' ? esc(p.free) : p.free ? 'Came with the board.' : '')}${row('Got it', esc(PRICES.sayWhen(p.when)))}${row('Status', p.status ? PRICES.STATUS[p.status] : '')}${row('Note', esc(p.note))}</dl>${asked(p)}<div class="acts"><button type="button" class="btn" id="pt-cancel">Close</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0;
   }
   function open(id) {
@@ -160,6 +161,7 @@ const PARTS = (() => {
       ${p.free ? `<div class="field"><span>Price</span><p class="hint">${typeof p.free === 'string' ? esc(p.free) : 'Came with the board.'}</p></div>` : `<div class="field"><label for="pt-amount">Price paid in total</label><div class="money"><select id="pt-cur" aria-label="Currency">${Object.entries(PRICES.SIGN).map(([k, s]) => `<option value="${k}" ${k === (cr?.cur || 'IDR') ? 'selected' : ''}>${s}</option>`).join('')}</select><input id="pt-amount" value="${cr ? (PRICES.whole(cr.cur) ? Math.round(cr.amount).toLocaleString('id-ID') : cr.amount.toFixed(2)) : ''}" placeholder="850k" autocomplete="off"></div></div>`}</div>
       ${own ? `<div class="field"><span id="pt-on-l">On these boards</span><div class="picks" role="group" aria-labelledby="pt-on-l">${BUILDS.map(b => `<label><input type="checkbox" value="${b.id}" ${p.on.includes(b.id) ? 'checked' : ''}>${esc(b.board)}</label>`).join('')}</div></div>` : ''}
       <div class="field">${PRICES.whenField('pt-when', p.when)}</div>${PRICES.saleFields(p.status, p.sold)}${text('note', 'Your note', p.note, 'Lubed, filmed, bought used')}${text('photo', 'Photo link', PRICES.parts()[p.id]?.photo, 'https://', 'inputmode="url"')}
+      ${asked(p)}
       <p class="err" id="pt-err" role="alert" hidden></p>
       <div class="acts">${own && id ? '<button type="button" class="btn quiet del" id="pt-del">Delete</button>' : ''}<button type="button" class="btn quiet" id="pt-cancel">Cancel</button><button class="btn go">Save part</button></div>`;
     dlg.showModal(); dlg.scrollTop = 0; if (!id) $('pt-name').focus();

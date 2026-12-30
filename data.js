@@ -272,7 +272,7 @@ const BUILDS = [
     pcb: "Wireless, hot-swap",
     mode: "Tri-mode: Bluetooth, 2.4 GHz and cable",
     qmk: "Yes",
-    kit: {size: "310 × 108 mm", front: "17 mm", weight: 1320, wnote: "built", angle: "8°", battery: "2 × 2200 mAh", price: "US$110 and up"},
+    kit: {size: "310 × 108 mm", front: "17 mm", weight: 1320, wnote: "built", angle: "8°", battery: "2 × 2200 mAh", price: "US$141 in this setup"},
     notes: "Bought at ClackyCon. It has an ISO Enter, a split Backspace and a Dusk mirror weight"
   },
   {
@@ -323,7 +323,7 @@ const BUILDS = [
     pcb: "Mad60HE",
     mode: "Wired",
     qmk: "No, uses its own web app",
-    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "US$129 in the group buy, Rp2.650.000 locally, case only"}
+    kit: {size: "297 × 122 × 36 mm", front: "17.8 mm", angle: "6.5°", price: "US$149 in this colour, US$129 in others, Rp2.650.000 locally, case only"}
   },
   {
     id: "katana60",
@@ -730,7 +730,7 @@ const BUILDS = [
     pcb: "DZ60RGB-WKL, hot-swap",
     mode: "Wired",
     qmk: "Yes",
-    kit: {price: "A$188 at Daily Clack"}
+    kit: {price: "A$196 at Daily Clack"}
   }
 ];
 
@@ -741,7 +741,7 @@ const SWITCHES = {
   "FFF": {shop: "S$6.90 a pack", maker: "JWK", type: "Linear", act: 45, bottom: 62, note: "Smoky housing with a yellow stem.", photo: {src: "https://ilumkb.com/cdn/shop/files/DSC02200.png?v=1763877769&width=700", by: "iLumKB"}},
   "Vintage Citrus": {clip: {yt: "nH3mejEuCKQ", by: "keebscape", time: "0:50"}, shop: "US$0.35 each", maker: "HMX", type: "Linear", act: 48, bottom: 53, travel: 3, note: "Short travel, for quick typing.", photo: {src: "https://mechanicalkeyboards.com/cdn/shop/files/22465-RPNCJ-HMX-Vintage-Citrus-48g-Linear-PCB-Mount-Switch.jpg?v=1724259334&width=721", by: "MechanicalKeyboards.com"}},
   "T-Rex": {clip: {yt: "NCEjtBsFukk", by: "Donut Keebs", time: "2:20"}, shop: "US$2 for 10", maker: "HMX", type: "Linear", act: 45, bottom: 50, travel: 3.6, note: "HMX's budget switch. Bright and clacky.", photo: {src: "https://unikeyboards.com/cdn/shop/files/zt000_86631773-c719-4e25-9856-5bb6496f61b3.jpg?v=1765094764&width=700", by: "UniKeys"}},
-  "Moksae": {clip: {yt: "a8kEoNCAO1g", by: "Desten Sheng", time: "1:26"}, free: "Included in the Polygon-7 price.", note: "A silent switch with dampened landings.", shop: "US$4.20 for 10", maker: "HMX", type: "Linear", silent: true, photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/moksae/moksae_4_onzyui/w1600", by: "Milktooth"}},
+  "Moksae": {clip: {yt: "a8kEoNCAO1g", by: "Desten Sheng", time: "1:26"}, free: "Included in the Polygon-7 price.", note: "A silent switch with dampened landings.", shop: "US$3.50 for 10", maker: "HMX", type: "Linear", silent: true, photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/moksae/moksae_4_onzyui/w1600", by: "Milktooth"}},
   "Eva": {shop: "US$6.30 a pack", maker: "HMX", type: "Linear", act: 42, bottom: 48, travel: 3.6, note: "Deep and light.", photo: {src: "https://divinikey.com/cdn/shop/files/hmx-eva-linear-switches-278833.webp?v=1712229912&width=700", by: "Divinikey"}},
   "Rose": {shop: "US$2.40 for 10", clip: {yt: "jcVi01LvdLc", by: "Mr Razr", time: "0:52"}, maker: "KTT", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "A progressive spring, which gets heavier as you press.", alex: {text: "One of two linears he suggests trying first.", url: "https://www.alexotos.com/introduction-into-keyboards/"}, photo: {src: "https://www.maxgaming.com/bilder/artiklar/22198.jpg?m=1662625414", by: "MaxGaming"}},
   "Dusk Panda Blue": {clip: {yt: "g-KZhyh99dU", by: "Switch Sounds", time: "2:38"}, free: "Free from CandyKeys with the GMK Dots order.", shop: "A$7.29 a pack", maker: "BSUN", type: "Linear", bottom: 62, travel: 4, note: "Polycarbonate housing, for a brighter sound.", photo: {src: "https://dailyclack.com/cdn/shop/products/imgpsh_fullsize_anim_5_1080x_7f9555ea-a84c-4ebd-a374-1eba150a60cf_1080x.jpg?v=1606091886", by: "Daily Clack"}},

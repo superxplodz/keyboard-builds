@@ -19,3 +19,7 @@ Add a `photos` folder, put a picture in it, then change that board's line in `da
     photo: {src: 'photos/agar.jpg', by: 'Nicholas'},
 
 Twelve boards already have their own photo there. For the rest, photos load from the shop or maker named under each one. If one stops loading, the site shows the drawing instead.
+
+## Shop prices
+
+`shops.js` holds what shops asked for each board and part, with the setup each price buys. `tools/shop-scan.js` reads the prices again: open a shop's site, paste the file into the browser console, then run `await SCAN('US')` with the shop's country code.

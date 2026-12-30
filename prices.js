@@ -10,8 +10,8 @@ const PRICES = (() => {
   const REPO = 'superxplodz/keyboard-builds', FILE = `https://api.github.com/repos/${REPO}/contents/prices.json`;
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const SIGN = { IDR: 'Rp', EUR: '€', GBP: '£', USD: '$', JPY: '¥' };
-  const RATES = { EUR: 19694.42, GBP: 23610.17, USD: 18471.6, JPY: 113.47 }, whole = cur => cur === 'IDR' || cur === 'JPY'; // no cents
+  const SIGN = { IDR: 'Rp', EUR: '€', GBP: '£', USD: '$', JPY: '¥', AUD: 'A$', CAD: 'C$', SGD: 'S$' };
+  const RATES = { EUR: 19694.42, GBP: 23610.17, USD: 18471.6, JPY: 113.47, AUD: 12019.79, CAD: 12841.95, SGD: 14205.44 }, whole = cur => cur === 'IDR' || cur === 'JPY'; // no cents
   const OTHER = 'other', STATUS = { own: 'Have it', sale: 'For sale', sold: 'Sold', want: 'Wanted' };
   const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
@@ -212,8 +212,8 @@ const PRICES = (() => {
     if (token) push();
     // Exchange rates once a day. The saved ones are used when this fails.
     if (rates.got !== new Date().toDateString()) try {
-      const q = (await (await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=IDR,USD,GBP,JPY')).json()).rates;
-      if (q.IDR && q.USD && q.GBP) { rates = { got: new Date().toDateString(), EUR: q.IDR, GBP: q.IDR / q.GBP, USD: q.IDR / q.USD, JPY: q.JPY ? q.IDR / q.JPY : rates.JPY }; keep('kb-rates', rates); if (any()) draw(); }
+      const q = (await (await fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=IDR,USD,GBP,JPY,AUD,CAD,SGD')).json()).rates;
+      if (q.IDR && q.USD && q.GBP) { rates = { got: new Date().toDateString(), EUR: q.IDR, GBP: q.IDR / q.GBP, USD: q.IDR / q.USD, JPY: q.JPY ? q.IDR / q.JPY : rates.JPY, ...Object.fromEntries(['AUD', 'CAD', 'SGD'].filter(c => q[c]).map(c => [c, q.IDR / q[c]])) }; keep('kb-rates', rates); if (any()) draw(); }
     } catch (e) {}
   }
   const paid = id => spent(id) ? rp(spent(id)) : 'Free';
