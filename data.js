@@ -505,7 +505,7 @@ const BUILDS = [
     pcb: "1.6 mm, hot-swap",
     mode: "Tri-mode: Bluetooth, 2.4 GHz and cable",
     qmk: "Yes",
-    kit: {size: "354.6 × 113 × 32 mm", front: "16.8 mm", angle: "8°", weight: 1750, wnote: "built", battery: "5000 mAh", year: "2026", price: "US$150 and up in the group buy"},
+    kit: {size: "354.6 × 113 × 32 mm", front: "16.8 mm", angle: "8°", weight: 1750, wnote: "built", battery: "5000 mAh", year: "2026", price: "US$105 and up at GeonWorks, £113.33 before tax with a PCB and plate in the UK. Both group buy"},
     notes: "Bought in the group buy, with the silver machined weight"
   },
   {
@@ -531,7 +531,7 @@ const BUILDS = [
     pcb: "1.6 mm, hot-swap",
     mode: "Wired",
     qmk: "Yes",
-    kit: {size: "355.8 × 112.2 mm", front: "14 to 27 mm", angle: "8°, with 5° of tilt", weight: 1800, wnote: "built", year: "2024", price: "US$130"},
+    kit: {size: "355.8 × 112.2 mm", front: "14 to 27 mm", angle: "8°, with 5° of tilt", weight: 1800, wnote: "built", year: "2024", price: "US$130 from the maker, US$179 at MechanicalKeyboards"},
     notes: "Came with a cherry wood wrist rest"
   },
   {
@@ -572,7 +572,7 @@ const BUILDS = [
     about: "A purple 60% case with a hot-swap Lele60 PCB inside.",
     switches: [],
     pcb: "Lelelab Lele60, hot-swap",
-    kit: {price: "About £32.50, case only"}
+    kit: {price: "£32.50 before tax, case only"}
   },
   {
     id: "krush65",
@@ -599,7 +599,7 @@ const BUILDS = [
     pcb: "Hot-swap",
     mode: "Wired",
     qmk: "Yes",
-    kit: {size: "315.3 × 110.2 mm", front: "19 mm", angle: "7°", weight: 1700, wnote: "unbuilt, with copper", price: "US$135 and up in the group buy"},
+    kit: {size: "315.3 × 110.2 mm", front: "19 mm", angle: "7°", weight: 1700, wnote: "unbuilt, with copper", price: "US$105 in the GeonWorks group buy, US$115 in stock, PCB not included"},
     notes: "Bought used, with its carrying case. One case screw is stripped, and one hot-swap socket needs a jumper wire"
   },
   {
@@ -626,7 +626,7 @@ const BUILDS = [
     pcb: "Hot-swap",
     mode: "Wired",
     qmk: "Yes",
-    kit: {size: "314 × 114.5 × 34.2 mm", front: "18.5 mm", angle: "8°", weight: 1700, wnote: "unbuilt", year: "2022", price: "US$380"},
+    kit: {size: "314 × 114.5 × 34.2 mm", front: "18.5 mm", angle: "8°", weight: 1700, wnote: "unbuilt", year: "2022", price: "US$380 to 400"},
     notes: "Bought used, with a chroma weight and spare parts"
   },
   {
@@ -677,7 +677,7 @@ const BUILDS = [
     pcb: "1.6 mm, hot-swap",
     mode: "Wired",
     qmk: "Yes",
-    kit: {size: "259.3 × 96.9 mm", front: "16.6 mm", angle: "9°", year: "2025", price: "¥22.000 at Yushakobo"},
+    kit: {size: "259.3 × 96.9 mm", front: "16.6 mm", angle: "9°", year: "2025", price: "¥22.000 at Yushakobo, US$145 at Divinikey"},
     notes: "Bought from Yushakobo in Japan"
   },
   {
@@ -737,20 +737,20 @@ const BUILDS = [
 const SWITCHES = {
   "Cloud": {clip: {yt: "riEHRQ-SYkw", by: "Mechanical Keyboards", time: "0:50"}, free: "Came with the D60 Lite.", shop: "US$0.35 each", maker: "HMX", type: "Linear", travel: 3.9, note: "Smooth and bright. Sold with a 50 g or 63.5 g spring.", photo: {src: "https://mechanicalkeyboards.com/cdn/shop/files/22463-2M3YY-HMX-Cloud-42g-Linear-PCB-Mount-Switch.jpg?v=1725394629&width=700", by: "MechanicalKeyboards"}},
   "Obsidian L": {clip: {yt: "mI0QBSzbxBM", by: "KeebCats", time: "1:39"}, shop: "US$11.70 for 18", maker: "43 Studio", type: "Linear", act: 55, bottom: 62, note: "A long-pole version of the Obsidian, so it travels less. Made by JWK.", photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/43-studio-obsidian-long-linear-switches-832889.webp?v=1668045171&width=700", by: "Divinikey"}},
-  "Anubis": {clip: {yt: "fh9KeiOsiEU", by: "Click and Thock", time: "2:48"}, shop: "£5.42 for 10", maker: "Durock", type: "Tactile", bottom: 65, travel: 4, note: "A strong bump with a deep sound, in a full nylon housing. Lubed at the factory.", photo: {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/products/DSC_5919-3_720x_a94c193a-c9db-4120-adfa-2e70c7443ddb.jpg?v=1624522125", by: "ProtoTypist"}},
+  "Anubis": {clip: {yt: "fh9KeiOsiEU", by: "Click and Thock", time: "2:48"}, shop: "£5.42 for 10, before tax", maker: "Durock", type: "Tactile", bottom: 65, travel: 4, note: "A strong bump with a deep sound, in a full nylon housing. Lubed at the factory.", photo: {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/products/DSC_5919-3_720x_a94c193a-c9db-4120-adfa-2e70c7443ddb.jpg?v=1624522125", by: "ProtoTypist"}},
   "FFF": {shop: "S$6.90 a pack", maker: "JWK", type: "Linear", act: 45, bottom: 62, note: "Smoky housing with a yellow stem.", photo: {src: "https://ilumkb.com/cdn/shop/files/DSC02200.png?v=1763877769&width=700", by: "iLumKB"}},
   "Vintage Citrus": {clip: {yt: "nH3mejEuCKQ", by: "keebscape", time: "0:50"}, shop: "US$0.35 each", maker: "HMX", type: "Linear", act: 48, bottom: 53, travel: 3, note: "Short travel, for quick typing.", photo: {src: "https://mechanicalkeyboards.com/cdn/shop/files/22465-RPNCJ-HMX-Vintage-Citrus-48g-Linear-PCB-Mount-Switch.jpg?v=1724259334&width=721", by: "MechanicalKeyboards.com"}},
   "T-Rex": {clip: {yt: "NCEjtBsFukk", by: "Donut Keebs", time: "2:20"}, shop: "US$2 for 10", maker: "HMX", type: "Linear", act: 45, bottom: 50, travel: 3.6, note: "HMX's budget switch. Bright and clacky.", photo: {src: "https://unikeyboards.com/cdn/shop/files/zt000_86631773-c719-4e25-9856-5bb6496f61b3.jpg?v=1765094764&width=700", by: "UniKeys"}},
   "Moksae": {clip: {yt: "a8kEoNCAO1g", by: "Desten Sheng", time: "1:26"}, free: "Included in the Polygon-7 price.", note: "A silent switch with dampened landings.", shop: "US$4.20 for 10", maker: "HMX", type: "Linear", silent: true, photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/moksae/moksae_4_onzyui/w1600", by: "Milktooth"}},
   "Eva": {shop: "US$6.30 a pack", maker: "HMX", type: "Linear", act: 42, bottom: 48, travel: 3.6, note: "Deep and light.", photo: {src: "https://divinikey.com/cdn/shop/files/hmx-eva-linear-switches-278833.webp?v=1712229912&width=700", by: "Divinikey"}},
-  "Rose": {clip: {yt: "jcVi01LvdLc", by: "Mr Razr", time: "0:52"}, maker: "KTT", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "A progressive spring, which gets heavier as you press.", alex: {text: "One of two linears he suggests trying first.", url: "https://www.alexotos.com/introduction-into-keyboards/"}, photo: {src: "https://www.maxgaming.com/bilder/artiklar/22198.jpg?m=1662625414", by: "MaxGaming"}},
+  "Rose": {shop: "US$2.40 for 10", clip: {yt: "jcVi01LvdLc", by: "Mr Razr", time: "0:52"}, maker: "KTT", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "A progressive spring, which gets heavier as you press.", alex: {text: "One of two linears he suggests trying first.", url: "https://www.alexotos.com/introduction-into-keyboards/"}, photo: {src: "https://www.maxgaming.com/bilder/artiklar/22198.jpg?m=1662625414", by: "MaxGaming"}},
   "Dusk Panda Blue": {clip: {yt: "g-KZhyh99dU", by: "Switch Sounds", time: "2:38"}, free: "Free from CandyKeys with the GMK Dots order.", shop: "A$7.29 a pack", maker: "BSUN", type: "Linear", bottom: 62, travel: 4, note: "Polycarbonate housing, for a brighter sound.", photo: {src: "https://dailyclack.com/cdn/shop/products/imgpsh_fullsize_anim_5_1080x_7f9555ea-a84c-4ebd-a374-1eba150a60cf_1080x.jpg?v=1606091886", by: "Daily Clack"}},
   "Glacier Panda": {free: "Free from CandyKeys with the GMK Modern Japanese Desko order.", shop: "A$10.40 a pack", maker: "BSUN", type: "Linear", bottom: 67, note: "Housing and stem are both POM, a naturally slick plastic.", photo: {src: "https://dailyclack.com/cdn/shop/products/GlacierPanda_1024x1024_2x_9cd467e1-ba49-4c4d-aa8b-df4ec7cf6dba_1800x.jpg?v=1736470939", by: "Daily Clack"}},
-  "Type A": {clip: {yt: "84ZPK_je4gs", by: "keebscape", time: "1:00", note: "On a Neo65"}, shop: "US$0.38 each", maker: "Gateron", type: "Linear", act: 50, bottom: 55, travel: 4, note: "Medium weight. Part of the SLAY series, designed with Sillyworks.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/type-a/type_a_4_b070gq/w1600", by: "Milktooth"}},
+  "Type A": {clip: {yt: "84ZPK_je4gs", by: "keebscape", time: "1:00", note: "On a Neo65"}, shop: "US$4.70 for 10", maker: "Gateron", type: "Linear", act: 50, bottom: 55, travel: 4, note: "Medium weight. Part of the SLAY series, designed with Sillyworks.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/type-a/type_a_4_b070gq/w1600", by: "Milktooth"}},
   "Black": {note: "A classic budget switch with a heavier spring.", maker: "Gateron", type: "Linear", photo: {src: "https://cdn.shopify.com/s/files/1/0835/9706/6540/files/5278-LKZR8-Gateron-Black-Switch.png?v=1707268146&width=700", by: "MechanicalKeyboards.com", note: "The milky version"}},
-  "Silent": {clip: {yt: "HoklyoR4P5Q", by: "ThockyDocKey", time: "0:49"}, shop: "US$7.60 a pack", maker: "WS", type: "Tactile", silent: true, bottom: 63.5, travel: 3.5, note: "A quiet bump, without silicone pads.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/ws-silent-tactile/ws_silent_tactile_1_eiyo5l/w1600", by: "Milktooth"}},
+  "Silent": {clip: {yt: "HoklyoR4P5Q", by: "ThockyDocKey", time: "0:49"}, shop: "US$4.20 for 10", maker: "WS", type: "Tactile", silent: true, bottom: 63.5, travel: 3.5, note: "A quiet bump, without silicone pads.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/ws-silent-tactile/ws_silent_tactile_1_eiyo5l/w1600", by: "Milktooth"}},
   "Holy Panda": {photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/glorious-panda-tactile-switches-417121.jpg?v=1635383548&width=700", by: "Divinikey"}, note: "Glorious' take on the Holy Panda, made with the original Invyr housing moulds.", shop: "US$24.99 for 36", maker: "Glorious", type: "Tactile", bottom: 67, travel: 3.3, alex: {text: "Holy Pandas are the tactile he suggests.", url: "https://www.alexotos.com/introduction-into-keyboards/"}},
-  "Invyr Holy Panda": {clip: {yt: "CmbAiXp9dv0", by: "Straubrey TV", time: "0:31"}, free: "Came with the Neo65.", maker: "Invyr", type: "Tactile", note: "An Invyr Panda housing with a Halo stem. This mix made tactile switches popular.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/holy-panda/holy_panda_4_lldcd8/w1600", by: "Milktooth"}},
+  "Invyr Holy Panda": {shop: "US$12 for 10", clip: {yt: "CmbAiXp9dv0", by: "Straubrey TV", time: "0:31"}, free: "Came with the Neo65.", maker: "Invyr", type: "Tactile", note: "An Invyr Panda housing with a Halo stem. This mix made tactile switches popular.", photo: {src: "https://imagedelivery.net/MY7Bg4s1Rmy8MUxVDYOqPg/shop/switch-photos/holy-panda/holy_panda_4_lldcd8/w1600", by: "Milktooth"}},
   "Herz": {clip: {yt: "bcvZjtT69Ww", by: "void labs", time: "1:11"}, maker: "Duhuk", type: "Hall effect", note: "Magnetic. Only works in Hall effect boards."},
   "Raeds HE": {clip: {yt: "J5Wq5yDI_DE", by: "willtypes", time: "1:02"}, shop: "US$11.70 for 18", maker: "AEBoards", type: "Hall effect", note: "Magnetic, with a rubber dome inside for a Topre-like feel. Only works in Hall effect boards.", photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/aeboards-raeds-he-switches-675840.webp?v=1739450548&width=700", by: "Divinikey"}},
   "Mad60HE stock": {free: "Came with the Mad60HE PCB.", maker: "Madlions", type: "Hall effect", note: "Magnetic. Only works in Hall effect boards."},
@@ -763,10 +763,10 @@ const SWITCHES = {
   "Raspberry": {clip: {yt: "uI04_r6zyco", by: "NuPhy", time: "0:40", note: "With two other NuPhy switches"}, note: "Made by Gateron for NuPhy.", type: "Linear", maker: "NuPhy"},
   "Naevy": {clip: {yt: "TnQMtz0bbBE", by: "kevinchocs", time: "1:34"}, note: "AEBoards' own tactile stem in a Panda-style housing.", shop: "US$8.10 a pack", maker: "AEBoards", type: "Tactile", photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02260.png?v=1763877546&width=700", by: "iLumKB", note: "R1.5"}},
   "Gateron X": {clip: {yt: "ldlWMcv_OyE", by: "Shoobs", time: "12:07", note: "Full review"}, free: "Came with the Dolice.", shop: "US$0.35 each", maker: "Gateron", type: "Linear", act: 50, bottom: 65, note: "The first version. Nylon housing, sold without lube.", photo: {src: "https://mechanicalkeyboards.com/cdn/shop/files/24079-SVHU3-Gateron-X-50g-Linear-PCB-Mount-Switch.jpg?v=1741032142&width=700", by: "MechanicalKeyboards.com"}},
-  "Black Lotus": {clip: {yt: "ekW6TtH5a9I", by: "Mechanical Keyboards", time: "1:41"}, shop: "US$0.70 each", maker: "Durock", type: "Linear", bottom: 63.5, photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02454.png?v=1742378324&width=700", by: "iLumKB"}},
+  "Black Lotus": {clip: {yt: "ekW6TtH5a9I", by: "Mechanical Keyboards", time: "1:41"}, shop: "US$8.10 for 18", maker: "Durock", type: "Linear", bottom: 63.5, photo: {src: "https://cdn.shopify.com/s/files/1/0068/3599/4706/files/DSC02454.png?v=1742378324&width=700", by: "iLumKB"}},
   "Wild": {shop: "A$9.30 a pack", maker: "TTC", type: "Linear", act: 42, bottom: 52, note: "The light version, with a cream top and green stem.", photo: {src: "https://dailyclack.com/cdn/shop/products/lTSFA3f_1800x.jpg?v=1736470045", by: "Daily Clack", note: "Both versions. Mine has the cream top"}},
   "Speed Rose Pink": {travel: 3.5, act: 50, shop: "US$0.33 each", maker: "Kailh", type: "Clicky", note: "A short, fast click. White base with a pink stem.", photo: {src: "https://cdn.shopify.com/s/files/1/0835/9706/6540/files/3524-JQZNX-Kailh-Speed-Pink-SMD-Switches-Plate-Mount-Clicky.png?v=1707258209&width=700", by: "MechanicalKeyboards.com"}},
-  "Irene": {clip: {yt: "D602tpehnGM", by: "Rx003", time: "11:09", note: "Full review"}, shop: "£4.42 for 10", maker: "Gateron", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "Purple housing. Designed by Malvix Studio.", photo: {src: "https://www.maxgaming.com/bilder/artiklar/zoom/26921_1.jpg?m=1679923766", by: "MaxGaming"}},
+  "Irene": {clip: {yt: "D602tpehnGM", by: "Rx003", time: "11:09", note: "Full review"}, shop: "£4.42 for 10, before tax", maker: "Gateron", type: "Linear", act: 50, bottom: 63.5, travel: 4, note: "Purple housing. Designed by Malvix Studio.", photo: {src: "https://www.maxgaming.com/bilder/artiklar/zoom/26921_1.jpg?m=1679923766", by: "MaxGaming"}},
   "Oil King": {clip: {yt: "-A_M_hvjVNY", by: "Click and Thock", time: "4:49"}, note: "Smooth and deep, in a black housing. Lubed at the factory.", shop: "US$11.70 for 18", maker: "Gateron", type: "Linear", act: 55, bottom: 65, travel: 4, photo: {src: "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/gateron-oil-king-linear-switches-389141.jpg?width=700", by: "Divinikey"}},
   "Black Jacket": {shop: "US$0.49 to 0.64 each", maker: "KNCKeys", type: "Tactile", bottom: 56, travel: 3.5, note: "A light tactile, made by JWK.", photo: {src: "https://us.maxgaming.com/bilder/artiklar/zoom/23047_1.jpg?m=1671028253", by: "MaxGaming"}},
   "Honey": {shop: "US$11.99 for 30", maker: "HMX", type: "Linear", act: 37, bottom: 45, travel: 3.8, note: "Pink top, dark brown base.", photo: {src: "https://weikav.com/wp-content/uploads/2025/08/04.jpg", by: "Weikav"}},
@@ -805,11 +805,11 @@ const KEYCAPS = {
   "GMK DOTS CYL R2": {shop: "US$130 in the group buy", name: "GMK CYL Dots R2", caps: ["#f1f1ee", "#f1f1ee", "#f1f1ee"], photo: {src: "https://cdn.shopify.com/s/files/1/2772/6534/products/GMK_Dots-kits_base-light.jpg?v=1612479415&width=1000", by: "Daily Clack", note: "Render of the light kit"}, blank: true, note: "White keys with coloured dots and dashes instead of letters."},
   "PBTFans Pyga": {shop: "US$99 for round 2", name: "PBTfans Pyga", caps: ["#6f3036", "#6f3036", "#6f3036"], photo: {src: "https://cdn.shopify.com/s/files/1/1473/3902/files/4_26808527-44c6-4460-86fa-fb80195c21a4.png?v=1658968069&width=960", by: "KBDfans", note: "Render, on a bigger board"}, note: "Garnet red with cream legends. Doubleshot ABS by Aiglatson Studio."},
   "PBTFans Spark Dark R2": {shop: "£75", name: "PBTfans Spark Dark R2", caps: ["#25324a", "#4a6a92", "#dfe6e4"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/19.webp?v=1704848821&width=900", by: "MechMods UK"}, note: "Navy with blue modifiers and neon accents."},
-  "PBTFans Spark Light": {shop: "£62.50", name: "PBTfans Spark Light", caps: ["#e9eee9", "#c8cfe4", "#c8cfe4"], photo: {src: "https://divinikey.com/cdn/shop/products/pbtfans-spark-light-keycap-set-doubleshot-pbt-412344.webp?v=1725573220&width=900", by: "Divinikey"}, note: "Pale green-white with lavender modifiers. Designed by BIIP."},
+  "PBTFans Spark Light": {shop: "£62.50 before tax", name: "PBTfans Spark Light", caps: ["#e9eee9", "#c8cfe4", "#c8cfe4"], photo: {src: "https://divinikey.com/cdn/shop/products/pbtfans-spark-light-keycap-set-doubleshot-pbt-412344.webp?v=1725573220&width=900", by: "Divinikey"}, note: "Pale green-white with lavender modifiers. Designed by BIIP."},
   "GMK Laser": {shop: "US$110", caps: ["#4338a8", "#3f2f66", "#3f2f66"], photo: {src: "https://massdrop-s3.imgix.net/product-images/drop-mito-gmk-laser-custom-keycap-set/FP/cCuFRNVRWOmLj0g1nikE_0671.jpg?auto=format&fm=jpg&fit=crop&w=1080&bg=f0f0f0&dpr=1&chromasub=444&q=70", by: "Drop", note: "The Cyberdeck kit"}, note: "Purple with cyan and hot pink legends. Designed by MiTo."},
   "GMK Analog Dreams": {shop: "US$125 in the round 2 group buy", caps: ["#d2cdc2", "#7fcfc3", "#7fcfc3"], photo: {src: "https://dailyclack.com/cdn/shop/products/Horizon_Top_1800x.png?v=1623039101", by: "Daily Clack", note: "Render of round 2"}, note: "Beige and teal with purple Japanese legends. Designed by PWade3."},
   "Lelelab Hokkaido": {shop: "US$45", name: "Lelelab Hokkaido White", caps: ["#f4f4f2", "#f4f4f2", "#d3d6da"], photo: {src: "https://divinikey.com/cdn/shop/files/lelelab-hokkaido-white-keycaps-246391.webp?v=1752007596&width=900", by: "Divinikey"}, note: "White on white, with a clear Esc and Return."},
-  "PBTFans Vior": {shop: "£71.67", name: "PBTfans Vior", caps: ["#571f40", "#571f40", "#571f40"], photo: {src: "https://divinikey.com/cdn/shop/files/PBTfans_Vior_4.webp?v=1689193574&width=900", by: "Divinikey"}, note: "One deep wine colour throughout. Doubleshot ABS."},
+  "PBTFans Vior": {shop: "US$75", name: "PBTfans Vior", caps: ["#571f40", "#571f40", "#571f40"], photo: {src: "https://divinikey.com/cdn/shop/files/PBTfans_Vior_4.webp?v=1689193574&width=900", by: "Divinikey"}, note: "One deep wine colour throughout. Doubleshot ABS."},
   "PBTFans Soul Blossom": {shop: "US$75", name: "PBTfans Soul Blossom", caps: ["#eceef8", "#aab8e2", "#c8243f"], photo: {src: "https://www.mechmods.co.uk/cdn/shop/files/Picture3.jpg?v=1704849416&width=900", by: "MechMods UK"}, note: "White and pale blue, with cherry blossom red accents."},
   "Stock": {name: "HHKB stock", caps: ["#ddd6c4", "#a8a8ae", "#a8a8ae"]},
   "nSA Cosmic Mocha": {caps: ["#d3c8bb", "#d3c8bb", "#7a4e39"], photo: {src: "https://cdn01.pinkoi.com/product/5jLXTPRq/0/800x0.jpg", by: "NuPhy Taiwan via Pinkoi"}, note: "Low, rounded keys with a brown Enter and Esc."},
@@ -819,11 +819,11 @@ const KEYCAPS = {
   "Aifei GMK Motif Clone": {name: "Aifei Motif", caps: ["#f0ddca", "#3c5bb0", "#d9393f"], photo: {src: "https://www.deskhero.ca/cdn/shop/files/GMK_CYL_Motif_Classic_TGR_Alice_Wide.webp?v=1738993177&width=900", by: "Deskhero", note: "The GMK original, not the Aifei version"}, note: "Cream letters with bright patterned modifiers."},
   "MW Asuka R2": {shop: "US$90", caps: ["#d42a25", "#f3f1ef", "#f0741f"], photo: {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/files/base.jpg?v=1721311793&width=900", by: "ProtoTypist", note: "The base and novelty kits"}, note: "Red keys with white and see-through orange accents, and hiragana legends. Made by Milkyway."},
   "MW Heresy": {shop: "US$95 to 99", caps: ["#1d1a1b", "#1d1a1b", "#d9262b"], photo: {src: "https://novelkeys.com/cdn/shop/files/MW_Heresy_16x9-TILE_1200x.jpg?v=1701283034", by: "NovelKeys"}, note: "Black with red gothic legends. Made by Milkyway."},
-  "DSA Dolch": {caps: ["#85836f", "#3b3c41", "#3b3c41"], photo: {src: "https://spkeyboards.com/cdn/shop/files/dolch-dsa-2014-45252381241-o_1baf4da4-edbe-4324-b195-bfa67d5db245_1800x1800.jpg?v=1692653586", by: "Signature Plastics"}, note: "Low, flat keys in the classic Dolch greys."},
+  "DSA Dolch": {shop: "US$25 for the letters, US$14 for the modifiers", caps: ["#85836f", "#3b3c41", "#3b3c41"], photo: {src: "https://spkeyboards.com/cdn/shop/files/dolch-dsa-2014-45252381241-o_1baf4da4-edbe-4324-b195-bfa67d5db245_1800x1800.jpg?v=1692653586", by: "Signature Plastics"}, note: "Low, flat keys in the classic Dolch greys."},
   "GMK Modern Japanese Desko": {shop: "US$135 in the group buy", caps: ["#f1ecdc", "#e8e9ea", "#e5484f"], photo: {src: "https://prototypist.net/cdn/shop/products/7_5feb9fe3-2c26-432d-a84f-bb3da331331e.webp?v=1673003623&width=1000", by: "ProtoTypist", note: "Render, on other boards"}, note: "White and grey, with red, green and blue accents. Designed by EnjoyMyInSec."},
   "Akko Dracula Castle": {stock: true, caps: ["#ebe6ee", "#2a2a2d", "#8a2433"], note: "ASA profile in doubleshot PBT. Came with the board."},
   "GMK Oblivion": {shop: "US$120 in the V3.1 group buy", caps: ["#838d95", "#4e5359", "#4e5359"], photo: {src: "https://prototypist.net/cdn/shop/files/GMK_Oblivion_V3.1_TGR_Jane_V2_CE_001_full.png?v=1682410606&width=900", by: "ProtoTypist", note: "V3.1 shown"}, note: "Grey on grey, with legends coloured like code."},
-  "MW Alfheim": {shop: "£68.33 in the group buy, £78.33 after", caps: ["#eef0f0", "#5fc4bf", "#6a4fb3"], photo: {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/products/alicedesk.webp?v=1673000653&width=900", by: "ProtoTypist", note: "On an Alice board and the matching deskmat"}, note: "White and teal with purple accents. Dye-sublimated PBT, made by Milkyway."},
+  "MW Alfheim": {shop: "£68.33 in the group buy, £78.33 after, before tax", caps: ["#eef0f0", "#5fc4bf", "#6a4fb3"], photo: {src: "https://cdn.shopify.com/s/files/1/0252/3958/4834/products/alicedesk.webp?v=1673000653&width=900", by: "ProtoTypist", note: "On an Alice board and the matching deskmat"}, note: "White and teal with purple accents. Dye-sublimated PBT, made by Milkyway."},
   "GMK Modern Dolch R2": {shop: "US$100 in the group buy", name: "GMK Modern Dolch R2", caps: ["#5b5e62", "#33353a", "#52cfc6"], photo: {src: "https://cdn.shopify.com/s/files/1/2772/6534/products/Kit_Standard_600x600.jpg?v=1591151126", by: "Daily Clack", note: "Render of the base kit"}, note: "Greys with a teal Enter and a red Esc. Doubleshot ABS, designed by Janglad."}
 };
 
@@ -834,7 +834,7 @@ const STABS = {
   "gdk": {name: "GDK", free: "Came with the NV70.", type: "PCB mount"},
   "cherry": {free: "Came with the Neo Ergo.", name: "Cherry"},
   "cherry-screw": {free: "Came with the Arisutea Alice.", name: "Cherry screw-in", type: "Screw-in", photo: {src: "https://cdn.shopify.com/s/files/1/0607/1563/0808/files/Cherry-mx-stabilizers-stabs-pcb-screw-in-mount-mechanical-keyboards-3.png?v=1705988096&width=900", by: "Thock King"}, note: "The original design, in black with silver wires."},
-  "cherry-clip": {name: "Cherry clip-in", type: "Clip-in", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/products/cherrystabilizers2u.jpg?v=1673041817&width=900", by: "CannonKeys"}, note: "Snaps into the PCB, with no screws.", alex: {text: "Ranks these 1st of 17, with 18/20. Cheap, easy, and they fit almost any PCB.", url: "https://www.alexotos.com/the-best-mechanical-keyboard-stabilizers/#cherry-clip-in-stabilizers"}},
+  "cherry-clip": {shop: "US$9.90", name: "Cherry clip-in", type: "Clip-in", photo: {src: "https://cdn.shopify.com/s/files/1/0238/7342/1376/products/cherrystabilizers2u.jpg?v=1673041817&width=900", by: "CannonKeys"}, note: "Snaps into the PCB, with no screws.", alex: {text: "Ranks these 1st of 17, with 18/20. Cheap, easy, and they fit almost any PCB.", url: "https://www.alexotos.com/the-best-mechanical-keyboard-stabilizers/#cherry-clip-in-stabilizers"}},
   "peach": {name: "Unknown brand", note: "Black housings, peach stems and silver wires."},
   "stock": {name: "Stock stabs", note: "Came with each board."}
 };
